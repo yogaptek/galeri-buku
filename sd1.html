@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kuis PAI Kelas 1 SD (40 Soal)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Fredoka & Nunito ramah anak -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@700;800&display=swap" rel="stylesheet">
+    <!-- Canvas Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <style>
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: linear-gradient(135deg, #E0F2FE 0%, #FEF9C3 50%, #DCFCE7 100%);
+            height: 100vh;
+            height: 100dvh;
+            overflow: hidden;
+        }
+
+        h1, h2, h3, .font-display {
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            15%, 45%, 75% { transform: translateX(-8px); }
+            30%, 60%, 90% { transform: translateX(8px); }
+        }
+        .animate-shake {
+            animation: shake 0.45s cubic-bezier(.36,.07,.19,.97) both;
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0.95); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .animate-pop {
+            animation: popIn 0.25s ease-out forwards;
+        }
+
+        .btn-3d {
+            transition: all 0.12s ease;
+            box-shadow: 0 3px 0 rgba(0, 0, 0, 0.12);
+        }
+        .btn-3d:active:not(:disabled) {
+            transform: translateY(2px);
+            box-shadow: 0 1px 0 rgba(0, 0, 0, 0.12);
+        }
+
+        .bg-pattern {
+            background-image: radial-gradient(#38BDF8 1.5px, transparent 1.5px), radial-gradient(#FACC15 1.5px, #ffffff00 1.5px);
+            background-size: 40px 40px;
+            background-position: 0 0, 20px 20px;
+        }
+
+        .thin-scroll::-webkit-scrollbar {
+            width: 5px;
+        }
+        .thin-scroll::-webkit-scrollbar-thumb {
+            background-color: #cbd5e1;
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+<body class="bg-pattern text-slate-800 flex flex-col items-center justify-between p-2 sm:p-4 select-none">
+
+    <!-- Header Kompak -->
+    <header class="w-full max-w-3xl shrink-0 bg-white/95 backdrop-blur-md rounded-2xl sm:rounded-3xl shadow-md border-2 sm:border-4 border-sky-300 px-2.5 py-2 sm:p-3.5 mb-2 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2 sm:gap-3 min-w-0">
+            <div class="w-9 h-9 sm:w-11 sm:h-11 shrink-0 rounded-xl sm:rounded-2xl bg-gradient-to-tr from-emerald-400 to-teal-500 flex items-center justify-center text-white text-lg sm:text-2xl shadow-sm">
+                🌟
+            </div>
+            <div class="truncate">
+                <span class="block text-[10px] sm:text-xs font-extrabold uppercase tracking-wider text-emerald-600 leading-none">PAI Kelas 1 SD/SDIT</span>
+                <h1 class="text-sm sm:text-lg font-bold text-slate-800 truncate">Kuis Seru Bab 1 - Bab 5</h1>
+            </div>
+        </div>
+
+        <!-- Tombol Audio -->
+        <div class="flex items-center gap-1 sm:gap-2 shrink-0">
+            <button onclick="playCorrectSound()" title="Suara Benar" class="btn-3d bg-emerald-100 hover:bg-emerald-200 text-emerald-800 border-2 border-emerald-300 text-xs font-bold px-2 py-1.5 sm:px-2.5 sm:py-2 rounded-xl flex items-center gap-1">
+                <span>🎵</span> <span class="hidden md:inline">Tes Benar</span>
+            </button>
+            <button onclick="playWrongSound()" title="Suara Salah" class="btn-3d bg-rose-100 hover:bg-rose-200 text-rose-800 border-2 border-rose-300 text-xs font-bold px-2 py-1.5 sm:px-2.5 sm:py-2 rounded-xl flex items-center gap-1">
+                <span>📢</span> <span class="hidden md:inline">Tes Salah</span>
+            </button>
+            <button id="mute-btn" onclick="toggleMute()" class="btn-3d bg-amber-300 hover:bg-amber-400 text-amber-950 border-2 border-amber-500 text-xs font-bold px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-xl flex items-center gap-1">
+                <span id="mute-icon">🔊</span>
+                <span id="mute-text" class="hidden sm:inline">Aktif</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Kontainer Utama 1 Layar Penuh -->
+    <main id="app-container" class="w-full max-w-3xl flex-1 min-h-0 flex flex-col justify-center overflow-hidden">
+
+        <!-- 1. LAYAR MULAI -->
+        <section id="start-screen" class="w-full h-full max-h-full bg-white rounded-2xl sm:rounded-3xl shadow-xl border-2 sm:border-4 border-amber-300 p-3.5 sm:p-6 flex flex-col justify-between text-center animate-pop overflow-hidden">
+            <div class="shrink-0">
+                <div class="inline-flex items-center justify-center gap-2 px-4 h-11 sm:h-14 rounded-full bg-amber-100 border-2 sm:border-4 border-amber-300 text-xl sm:text-3xl mb-1.5 shadow-inner">
+                    <span>📖</span>
+                    <span>🕌</span>
+                    <span>✨</span>
+                </div>
+                <h2 class="text-lg sm:text-2xl font-bold text-slate-800 leading-tight">
+                    Ayo Bermain Kuis <span class="text-emerald-600">PAI Kelas 1</span>
+                </h2>
+                <p class="text-slate-600 text-xs sm:text-sm max-w-md mx-auto mt-0.5">
+                    Pilih 1 bab (8 soal) atau <strong>Semua Bab (40 Soal)</strong>:
+                </p>
+            </div>
+
+            <!-- Pilihan Bab -->
+            <div class="w-full max-w-2xl mx-auto my-auto py-1 text-left">
+                <div id="category-selector" class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 sm:gap-2">
+                    <button type="button" onclick="selectCategory('ALL', this)" class="cat-choice-btn active-cat px-3 py-2 sm:p-2.5 rounded-xl border-2 border-emerald-500 bg-emerald-50 text-emerald-900 font-bold text-xs sm:text-sm flex items-center justify-between cursor-pointer transition-all">
+                        <span class="truncate">🌟 Semua Bab Lengkap</span>
+                        <span class="bg-emerald-600 text-white px-2 py-0.5 rounded-md text-[11px] shrink-0 ml-1">40 Soal</span>
+                    </button>
+                    <button type="button" onclick="selectCategory('Bab 1: Cinta Al-Qur\'an', this)" class="cat-choice-btn px-3 py-2 sm:p-2.5 rounded-xl border-2 border-slate-200 bg-white hover:bg-sky-50 text-slate-700 font-bold text-xs sm:text-sm flex items-center justify-between cursor-pointer transition-all">
+                        <span class="truncate">📖 Bab 1: Cinta Al-Qur'an</span>
+                        <span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded-md text-[11px] shrink-0 ml-1">8 Soal</span>
+                    </button>
+                    <button type="button" onclick="selectCategory('Bab 2: Iman kepada Allah & Rasul', this)" class="cat-choice-btn px-3 py-2 sm:p-2.5 rounded-xl border-2 border-slate-200 bg-white hover:bg-sky-50 text-slate-700 font-bold text-xs sm:text-sm flex items-center justify-between cursor-pointer transition-all">
+                        <span class="truncate">🌍 Bab 2: Iman Allah & Rasul</span>
+                        <span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded-md text-[11px] shrink-0 ml-1">8 Soal</span>
+                    </button>
+                    <button type="button" onclick="selectCategory('Bab 3: Kalimat Tayibah', this)" class="cat-choice-btn px-3 py-2 sm:p-2.5 rounded-xl border-2 border-slate-200 bg-white hover:bg-sky-50 text-slate-700 font-bold text-xs sm:text-sm flex items-center justify-between cursor-pointer transition-all">
+                        <span class="truncate">🤲 Bab 3: Kalimat Tayibah</span>
+                        <span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded-md text-[11px] shrink-0 ml-1">8 Soal</span>
+                    </button>
+                    <button type="button" onclick="selectCategory('Bab 4: Dua Kalimat Syahadat', this)" class="cat-choice-btn px-3 py-2 sm:p-2.5 rounded-xl border-2 border-slate-200 bg-white hover:bg-sky-50 text-slate-700 font-bold text-xs sm:text-sm flex items-center justify-between cursor-pointer transition-all">
+                        <span class="truncate">☝️ Bab 4: Kalimat Syahadat</span>
+                        <span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded-md text-[11px] shrink-0 ml-1">8 Soal</span>
+                    </button>
+                    <button type="button" onclick="selectCategory('Bab 5: Nabi, Rasul & Hidup Sederhana', this)" class="cat-choice-btn px-3 py-2 sm:p-2.5 rounded-xl border-2 border-slate-200 bg-white hover:bg-sky-50 text-slate-700 font-bold text-xs sm:text-sm flex items-center justify-between cursor-pointer transition-all">
+                        <span class="truncate">🕌 Bab 5: Nabi & Hidup Sederhana</span>
+                        <span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded-md text-[11px] shrink-0 ml-1">8 Soal</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="shrink-0 pt-1">
+                <button onclick="startQuiz()" class="btn-3d w-full sm:w-auto bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 text-white font-display text-base sm:text-xl font-bold px-8 py-3 rounded-2xl border-b-4 border-emerald-700 cursor-pointer">
+                    🚀 Mulai Kuis!
+                </button>
+            </div>
+        </section>
+
+        <!-- 2. LAYAR KUIS (1 LAYAR PENUH TANPA SCROLL) -->
+        <section id="quiz-screen" class="hidden w-full h-full max-h-full bg-white rounded-2xl sm:rounded-3xl shadow-xl border-2 sm:border-4 border-sky-300 p-3 sm:p-5 flex flex-col justify-between transition-all overflow-hidden">
+            <!-- Header Soal -->
+            <div class="shrink-0">
+                <div class="flex items-center justify-between gap-1.5 mb-2">
+                    <div class="flex items-center gap-1.5 min-w-0">
+                        <span class="bg-sky-100 text-sky-800 font-display font-bold px-2.5 py-1 rounded-xl border border-sky-200 text-xs sm:text-sm shrink-0">
+                            <span id="question-number">1</span>/<span id="total-questions">40</span>
+                        </span>
+                        <span id="category-badge" class="bg-emerald-100 text-emerald-800 font-display font-bold px-2.5 py-1 rounded-xl border border-emerald-200 text-[11px] sm:text-xs truncate">
+                            📖 Bab 1: Cinta Al-Qur'an
+                        </span>
+                    </div>
+                    <div class="flex items-center gap-1 bg-amber-100 text-amber-900 font-display font-bold px-2.5 py-1 rounded-xl border border-amber-300 text-xs sm:text-sm shrink-0">
+                        <span>⭐</span>
+                        <span id="current-score">0</span>
+                    </div>
+                </div>
+
+                <!-- Progress Bar -->
+                <div class="w-full h-2 sm:h-2.5 bg-slate-100 rounded-full overflow-hidden mb-2.5 border border-slate-200">
+                    <div id="progress-bar" class="h-full bg-gradient-to-r from-sky-400 to-emerald-400 transition-all duration-500 rounded-full" style="width: 5%;"></div>
+                </div>
+            </div>
+
+            <!-- Soal & Opsi A, B, C, D -->
+            <div class="flex-1 min-h-0 flex flex-col justify-center gap-2.5 sm:gap-3.5 overflow-hidden">
+                <div class="bg-sky-50/90 border-2 border-sky-200 rounded-2xl px-3.5 py-3 sm:p-4 shrink-0">
+                    <p id="question-text" class="text-base sm:text-xl font-bold text-slate-800 leading-snug">
+                        Memuat soal...
+                    </p>
+                </div>
+
+                <div id="options-container" class="grid grid-cols-1 gap-2 sm:gap-2.5">
+                    <!-- Opsi A, B, C, D dirender JS -->
+                </div>
+            </div>
+
+            <!-- Umpan Balik & Tombol Lanjut -->
+            <div class="shrink-0 mt-2">
+                <div id="feedback-box" class="hidden rounded-xl sm:rounded-2xl px-3 py-2 sm:p-3 mb-2 border-2 transition-all">
+                    <div class="flex items-start gap-2">
+                        <div id="feedback-emoji" class="text-xl sm:text-2xl select-none shrink-0">🎉</div>
+                        <div class="flex-1 min-w-0">
+                            <h3 id="feedback-title" class="font-display text-xs sm:text-base font-bold leading-tight">Hebat! Benar!</h3>
+                            <p id="feedback-explanation" class="text-xs sm:text-sm leading-snug mt-0.5 line-clamp-2"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <button id="next-btn" onclick="nextQuestion()" class="hidden btn-3d w-full bg-sky-500 hover:bg-sky-600 text-white font-display text-base sm:text-lg font-bold py-2.5 sm:py-3 rounded-xl sm:rounded-2xl border-b-4 border-sky-700 cursor-pointer">
+                    Soal Berikutnya ➡️
+                </button>
+            </div>
+        </section>
+
+        <!-- 3. LAYAR HASIL AKHIR -->
+        <section id="result-screen" class="hidden w-full h-full max-h-full bg-white rounded-2xl sm:rounded-3xl shadow-xl border-2 sm:border-4 border-emerald-300 p-3.5 sm:p-6 flex flex-col justify-between text-center animate-pop overflow-hidden">
+            <div class="shrink-0">
+                <div class="flex items-center justify-center gap-2 mb-1">
+                    <span id="result-badge" class="text-3xl sm:text-4xl">🏆</span>
+                    <h2 class="text-xl sm:text-2xl font-bold text-slate-800">Kuis Selesai!</h2>
+                    <span id="stars-container" class="text-xl sm:text-2xl">⭐⭐⭐</span>
+                </div>
+                <p id="result-predicate" class="text-xs sm:text-base font-display font-bold text-emerald-600 mb-2">
+                    Hebat! Anak Salih dan Salihah!
+                </p>
+
+                <!-- Kartu Skor -->
+                <div class="grid grid-cols-3 gap-2 max-w-md mx-auto mb-2">
+                    <div class="bg-sky-50 border border-sky-200 rounded-xl p-1.5 sm:p-2">
+                        <p class="text-[10px] font-bold text-sky-600 uppercase">Nilai</p>
+                        <p id="final-score" class="font-display text-lg sm:text-2xl font-bold text-sky-800 leading-tight">100</p>
+                    </div>
+                    <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-1.5 sm:p-2">
+                        <p class="text-[10px] font-bold text-emerald-600 uppercase">Benar</p>
+                        <p id="final-correct" class="font-display text-lg sm:text-2xl font-bold text-emerald-800 leading-tight">40</p>
+                    </div>
+                    <div class="bg-rose-50 border border-rose-200 rounded-xl p-1.5 sm:p-2">
+                        <p class="text-[10px] font-bold text-rose-600 uppercase">Salah</p>
+                        <p id="final-wrong" class="font-display text-lg sm:text-2xl font-bold text-rose-800 leading-tight">0</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Rincian Bab & Daftar Jawaban -->
+            <div class="flex-1 min-h-0 flex flex-col gap-2 my-1 overflow-hidden">
+                <div id="category-breakdown" class="grid grid-cols-2 sm:grid-cols-3 gap-1.5 shrink-0"></div>
+
+                <div class="flex-1 min-h-0 text-left bg-slate-50 border border-slate-200 rounded-xl p-2.5 sm:p-3 overflow-y-auto thin-scroll">
+                    <h3 class="font-display text-xs sm:text-sm font-bold text-slate-700 mb-2 flex items-center gap-1.5">
+                        <span>📖</span> Ringkasan Jawaban
+                    </h3>
+                    <div id="review-list" class="space-y-2"></div>
+                </div>
+            </div>
+
+            <div class="shrink-0 pt-1">
+                <button onclick="restartQuiz()" class="btn-3d w-full sm:w-auto bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-500 hover:to-orange-600 text-white font-display text-base sm:text-lg font-bold px-8 py-2.5 rounded-xl sm:rounded-2xl border-b-4 border-orange-700 cursor-pointer">
+                    🔄 Main Lagi
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="w-full max-w-3xl shrink-0 text-center text-[10px] sm:text-xs text-slate-500 mt-1.5 truncate">
+        Belajar PAI Kelas 1 jadi makin seru! <em>Alhamdulillah</em> 🌟
+    </footer>
+
+    <script>
+        // ==========================================
+        // 1. EFEK SUARA (WEB AUDIO API)
+        // ==========================================
+        let audioCtx = null;
+        let isMuted = false;
+
+        function initAudio() {
+            if (!audioCtx) {
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                audioCtx = new AudioContextClass();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        function toggleMute() {
+            isMuted = !isMuted;
+            const icon = document.getElementById('mute-icon');
+            const text = document.getElementById('mute-text');
+            const btn = document.getElementById('mute-btn');
+
+            if (isMuted) {
+                icon.textContent = '🔇';
+                text.textContent = 'Mati';
+                btn.classList.remove('bg-amber-300', 'hover:bg-amber-400', 'border-amber-500');
+                btn.classList.add('bg-slate-200', 'hover:bg-slate-300', 'border-slate-400');
+            } else {
+                icon.textContent = '🔊';
+                text.textContent = 'Aktif';
+                btn.classList.remove('bg-slate-200', 'hover:bg-slate-300', 'border-slate-400');
+                btn.classList.add('bg-amber-300', 'hover:bg-amber-400', 'border-amber-500');
+                initAudio();
+            }
+        }
+
+        function playCorrectSound() {
+            if (isMuted) return;
+            initAudio();
+            const now = audioCtx.currentTime;
+            const notes = [523.25, 659.25, 783.99, 1046.50];
+            notes.forEach((freq, i) => {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(freq, now + i * 0.09);
+
+                gain.gain.setValueAtTime(0.001, now + i * 0.09);
+                gain.gain.linearRampToValueAtTime(0.28, now + i * 0.09 + 0.02);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.09 + 0.35);
+
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(now + i * 0.09);
+                osc.stop(now + i * 0.09 + 0.36);
+            });
+        }
+
+        function playWrongSound() {
+            if (isMuted) return;
+            initAudio();
+            const now = audioCtx.currentTime;
+
+            const buzzerNotes = [
+                { freq: 145, start: 0, dur: 0.16 },
+                { freq: 112, start: 0.19, dur: 0.32 }
+            ];
+
+            buzzerNotes.forEach(item => {
+                const osc1 = audioCtx.createOscillator();
+                const osc2 = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+
+                osc1.type = 'sawtooth';
+                osc2.type = 'square';
+                osc1.frequency.setValueAtTime(item.freq, now + item.start);
+                osc2.frequency.setValueAtTime(item.freq * 1.07, now + item.start);
+                osc1.frequency.linearRampToValueAtTime(item.freq * 0.85, now + item.start + item.dur);
+
+                gain.gain.setValueAtTime(0.24, now + item.start);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + item.start + item.dur);
+
+                osc1.connect(gain);
+                osc2.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                osc1.start(now + item.start);
+                osc2.start(now + item.start);
+                osc1.stop(now + item.start + item.dur + 0.02);
+                osc2.stop(now + item.start + item.dur + 0.02);
+            });
+
+            const wahNotes = [
+                { f1: 311.13, f2: 293.66, start: 0.54, dur: 0.2 },
+                { f1: 293.66, f2: 277.18, start: 0.76, dur: 0.2 },
+                { f1: 277.18, f2: 261.63, start: 0.98, dur: 0.2 },
+                { f1: 261.63, f2: 220.00, start: 1.20, dur: 0.48 }
+            ];
+
+            wahNotes.forEach(w => {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(w.f1, now + w.start);
+                osc.frequency.linearRampToValueAtTime(w.f2, now + w.start + w.dur);
+
+                gain.gain.setValueAtTime(0.16, now + w.start);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + w.start + w.dur);
+
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(now + w.start);
+                osc.stop(now + w.start + w.dur + 0.02);
+            });
+        }
+
+        function playFinishFanfare() {
+            if (isMuted) return;
+            initAudio();
+            const now = audioCtx.currentTime;
+            const melody = [
+                { f: 523.25, t: 0, d: 0.14 },
+                { f: 523.25, t: 0.15, d: 0.14 },
+                { f: 523.25, t: 0.30, d: 0.14 },
+                { f: 659.25, t: 0.45, d: 0.30 },
+                { f: 587.33, t: 0.78, d: 0.25 },
+                { f: 659.25, t: 1.05, d: 0.25 },
+                { f: 783.99, t: 1.32, d: 0.55 }
+            ];
+
+            melody.forEach(m => {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(m.f, now + m.t);
+
+                gain.gain.setValueAtTime(0.25, now + m.t);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + m.t + m.d);
+
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(now + m.t);
+                osc.stop(now + m.t + m.d + 0.02);
+            });
+        }
+
+        // ==========================================
+        // 2. DATA 40 SOAL PAI KELAS 1 (BAB 1 - BAB 5)
+        // Kalimat singkat & mudah dipahami kelas 1 SD
+        // ==========================================
+        const categoryMeta = {
+            "Bab 1: Cinta Al-Qur'an": {
+                icon: "📖",
+                badgeClass: "bg-emerald-100 text-emerald-800 border-emerald-200",
+                cardClass: "bg-emerald-50 border-emerald-200 text-emerald-800"
+            },
+            "Bab 2: Iman kepada Allah & Rasul": {
+                icon: "🌍",
+                badgeClass: "bg-sky-100 text-sky-800 border-sky-200",
+                cardClass: "bg-sky-50 border-sky-200 text-sky-800"
+            },
+            "Bab 3: Kalimat Tayibah": {
+                icon: "🤲",
+                badgeClass: "bg-amber-100 text-amber-800 border-amber-200",
+                cardClass: "bg-amber-50 border-amber-200 text-amber-800"
+            },
+            "Bab 4: Dua Kalimat Syahadat": {
+                icon: "☝️",
+                badgeClass: "bg-purple-100 text-purple-800 border-purple-200",
+                cardClass: "bg-purple-50 border-purple-200 text-purple-800"
+            },
+            "Bab 5: Nabi, Rasul & Hidup Sederhana": {
+                icon: "🕌",
+                badgeClass: "bg-rose-100 text-rose-800 border-rose-200",
+                cardClass: "bg-rose-50 border-rose-200 text-rose-800"
+            }
+        };
+
+        const allQuizQuestions = [
+            // --- BAB 1: AKU CINTA AL-QUR'AN (8 Soal) ---
+            {
+                category: "Bab 1: Cinta Al-Qur'an",
+                question: "Kitab suci umat Islam adalah ....",
+                options: ["Al-Qur'an", "Kamus", "Buku cerita", "Majalah"],
+                correctIndex: 0,
+                explanation: "Al-Qur'an adalah kitab suci umat Islam dan petunjuk bagi manusia."
+            },
+            {
+                category: "Bab 1: Cinta Al-Qur'an",
+                question: "Al-Qur'an ditulis menggunakan huruf ....",
+                options: ["Hijaiyah", "Latin", "Angka", "Jawa"],
+                correctIndex: 0,
+                explanation: "Huruf hijaiyah adalah huruf yang dipakai dalam tulisan Arab dan Al-Qur'an."
+            },
+            {
+                category: "Bab 1: Cinta Al-Qur'an",
+                question: "Huruf hijaiyah yang pertama adalah ....",
+                options: ["Alif (ا)", "Ba (ب)", "Ta (ت)", "Jim (ج)"],
+                correctIndex: 0,
+                explanation: "Urutan pertama huruf hijaiyah adalah Alif (ا)."
+            },
+            {
+                category: "Bab 1: Cinta Al-Qur'an",
+                question: "Harakat fathah berbunyi ....",
+                options: ["a", "i", "u", "o"],
+                correctIndex: 0,
+                explanation: "Fathah adalah garis di atas huruf dan berbunyi 'a'."
+            },
+            {
+                category: "Bab 1: Cinta Al-Qur'an",
+                question: "Huruf ب (ba) diberi harakat kasrah (بِ) dibaca ....",
+                options: ["bi", "ba", "bu", "be"],
+                correctIndex: 0,
+                explanation: "Kasrah adalah garis di bawah huruf dan berbunyi 'i', jadi بِ dibaca bi."
+            },
+            {
+                category: "Bab 1: Cinta Al-Qur'an",
+                question: "Harakat dammah berbentuk wau kecil di atas huruf, berbunyi ....",
+                options: ["u", "a", "i", "e"],
+                correctIndex: 0,
+                explanation: "Dammah berbunyi 'u', contohnya بُ dibaca bu."
+            },
+            {
+                category: "Bab 1: Cinta Al-Qur'an",
+                question: "Surah pertama dalam Al-Qur'an adalah ....",
+                options: ["Al-Fatihah", "An-Nas", "Al-Falaq", "Al-Ikhlas"],
+                correctIndex: 0,
+                explanation: "Al-Fatihah adalah surah pertama dalam Al-Qur'an yang artinya pembukaan."
+            },
+            {
+                category: "Bab 1: Cinta Al-Qur'an",
+                question: "Saat membaca Al-Qur'an, sikap kita harus ....",
+                options: ["Duduk sopan dan tenang", "Bercanda dengan teman", "Berteriak keras", "Sambil berlari"],
+                correctIndex: 0,
+                explanation: "Kita harus menjaga kebersihan, duduk sopan, dan membaca Al-Qur'an dengan tenang."
+            },
+
+            // --- BAB 2: IMAN KEPADA ALLAH DAN RASUL (8 Soal) ---
+            {
+                category: "Bab 2: Iman kepada Allah & Rasul",
+                question: "Arti dari kata iman adalah ....",
+                options: ["Percaya dan yakin", "Ragu-ragu", "Takut", "Lupa"],
+                correctIndex: 0,
+                explanation: "Iman artinya percaya dan yakin di dalam hati."
+            },
+            {
+                category: "Bab 2: Iman kepada Allah & Rasul",
+                question: "Allah Swt. Maha Esa, artinya Allah itu ....",
+                options: ["Satu", "Dua", "Banyak", "Lemah"],
+                correctIndex: 0,
+                explanation: "Maha Esa artinya Allah itu satu dan tidak ada Tuhan selain Allah."
+            },
+            {
+                category: "Bab 2: Iman kepada Allah & Rasul",
+                question: "Matahari, bulan, hewan, dan tumbuhan adalah ciptaan ....",
+                options: ["Allah Swt.", "Manusia", "Malaikat", "Robot"],
+                correctIndex: 0,
+                explanation: "Allah Swt. Maha Pencipta yang menciptakan seluruh alam semesta."
+            },
+            {
+                category: "Bab 2: Iman kepada Allah & Rasul",
+                question: "Jumlah rukun iman ada ....",
+                options: ["Enam", "Lima", "Empat", "Tiga"],
+                correctIndex: 0,
+                explanation: "Rukun iman berjumlah enam, dimulai dari iman kepada Allah."
+            },
+            {
+                category: "Bab 2: Iman kepada Allah & Rasul",
+                question: "Rukun iman yang pertama adalah iman kepada ....",
+                options: ["Allah Swt.", "Malaikat", "Kitab", "Hari akhir"],
+                correctIndex: 0,
+                explanation: "Rukun iman pertama adalah percaya dan yakin kepada Allah Swt."
+            },
+            {
+                category: "Bab 2: Iman kepada Allah & Rasul",
+                question: "Manusia pilihan Allah yang menerima wahyu untuk disampaikan kepada umat disebut ....",
+                options: ["Rasul", "Guru", "Raja", "Pedagang"],
+                correctIndex: 0,
+                explanation: "Rasul adalah manusia pilihan Allah yang bertugas menyampaikan ajaran Allah."
+            },
+            {
+                category: "Bab 2: Iman kepada Allah & Rasul",
+                question: "Nabi Muhammad saw. selalu berkata benar. Sifat beliau adalah ....",
+                options: ["Jujur", "Pemarah", "Sombong", "Malas"],
+                correctIndex: 0,
+                explanation: "Nabi Muhammad saw. memiliki sifat jujur, dapat dipercaya, dan cerdas."
+            },
+            {
+                category: "Bab 2: Iman kepada Allah & Rasul",
+                question: "Contoh perilaku anak yang beriman kepada Allah adalah ....",
+                options: ["Rajin berdoa dan jujur", "Suka berbohong", "Malas belajar", "Mengganggu teman"],
+                correctIndex: 0,
+                explanation: "Orang yang beriman rajin beribadah, berdoa, berkata jujur, dan berbuat baik."
+            },
+
+            // --- BAB 3: KALIMAT TAYIBAH (8 Soal) ---
+            {
+                category: "Bab 3: Kalimat Tayibah",
+                question: "Kalimat tayibah artinya perkataan yang ....",
+                options: ["Baik", "Kasar", "Jelek", "Bohong"],
+                correctIndex: 0,
+                explanation: "Kalimat tayibah adalah perkataan yang baik untuk mengingat Allah Swt."
+            },
+            {
+                category: "Bab 3: Kalimat Tayibah",
+                question: "Bacaan basmalah adalah ....",
+                options: ["Bismillaahir rahmaanir rahiim", "Alhamdulillaahi rabbil 'aalamiin", "Subhaanallaah", "Allaahu akbar"],
+                correctIndex: 0,
+                explanation: "Basmalah berbunyi Bismillaahir rahmaanir rahiim."
+            },
+            {
+                category: "Bab 3: Kalimat Tayibah",
+                question: "Sebelum makan dan belajar, kita membaca ....",
+                options: ["Basmalah", "Hamdalah", "Istigfar", "Takbir"],
+                correctIndex: 0,
+                explanation: "Kita membaca basmalah sebelum memulai kegiatan yang baik."
+            },
+            {
+                category: "Bab 3: Kalimat Tayibah",
+                question: "Bacaan hamdalah berbunyi ....",
+                options: ["Alhamdulillaahi rabbil 'aalamiin", "Bismillaahir rahmaanir rahiim", "Astaghfirullaah", "Masyaa Allah"],
+                correctIndex: 0,
+                explanation: "Hamdalah berbunyi Alhamdulillaahi rabbil 'aalamiin."
+            },
+            {
+                category: "Bab 3: Kalimat Tayibah",
+                question: "Setelah selesai makan atau belajar, kita membaca ....",
+                options: ["Hamdalah", "Basmalah", "Doa tidur", "Doa masuk kamar mandi"],
+                correctIndex: 0,
+                explanation: "Hamdalah dibaca setelah selesai melakukan kegiatan atau mendapat nikmat."
+            },
+            {
+                category: "Bab 3: Kalimat Tayibah",
+                question: "Berterima kasih kepada Allah atas nikmat-Nya disebut ....",
+                options: ["Bersyukur", "Sabar", "Jujur", "Disiplin"],
+                correctIndex: 0,
+                explanation: "Bersyukur artinya berterima kasih kepada Allah atas segala nikmat yang diberikan."
+            },
+            {
+                category: "Bab 3: Kalimat Tayibah",
+                question: "Contoh sikap santun di sekolah adalah ....",
+                options: ["Mengucapkan salam kepada guru", "Berteriak di kelas", "Mendorong teman", "Membuang sampah sembarangan"],
+                correctIndex: 0,
+                explanation: "Santun berarti berbicara dan berperilaku baik kepada orang tua, guru, dan teman."
+            },
+            {
+                category: "Bab 3: Kalimat Tayibah",
+                question: "Cara bersyukur atas tubuh yang sehat adalah ....",
+                options: ["Menjaga kebersihan tubuh", "Jajan sembarangan", "Malas mandi", "Tidur larut malam"],
+                correctIndex: 0,
+                explanation: "Kita bersyukur dengan mengucapkan hamdalah dan merawat tubuh dengan baik."
+            },
+
+            // --- BAB 4: DUA KALIMAT SYAHADAT (8 Soal) ---
+            {
+                category: "Bab 4: Dua Kalimat Syahadat",
+                question: "Dua kalimat syahadat disebut juga ....",
+                options: ["Syahadatain", "Basmalah", "Hamdalah", "Tasbih"],
+                correctIndex: 0,
+                explanation: "Syahadatain berarti dua kalimat syahadat."
+            },
+            {
+                category: "Bab 4: Dua Kalimat Syahadat",
+                question: "Dua kalimat syahadat terdiri atas syahadat tauhid dan syahadat ....",
+                options: ["Rasul", "Malaikat", "Kitab", "Nabi Nuh"],
+                correctIndex: 0,
+                explanation: "Syahadatain terdiri dari syahadat tauhid dan syahadat rasul."
+            },
+            {
+                category: "Bab 4: Dua Kalimat Syahadat",
+                question: "Bunyi syahadat tauhid adalah ....",
+                options: ["Asyhadu an laa ilaaha illallaah", "Wa asyhadu anna Muhammadar rasuulullaah", "Alhamdulillaahi rabbil 'aalamiin", "Bismillaahir rahmaanir rahiim"],
+                correctIndex: 0,
+                explanation: "Syahadat tauhid berbunyi Asyhadu an laa ilaaha illallaah."
+            },
+            {
+                category: "Bab 4: Dua Kalimat Syahadat",
+                question: "Arti syahadat tauhid adalah aku bersaksi bahwa tidak ada Tuhan selain ....",
+                options: ["Allah", "Malaikat", "Matahari", "Bintang"],
+                correctIndex: 0,
+                explanation: "Syahadat tauhid berarti kita bersaksi tidak ada Tuhan selain Allah Swt."
+            },
+            {
+                category: "Bab 4: Dua Kalimat Syahadat",
+                question: "Bunyi syahadat rasul adalah ....",
+                options: ["Wa asyhadu anna Muhammadar rasuulullaah", "Asyhadu an laa ilaaha illallaah", "Subhaanallaahi wa bihamdih", "Allaahu akbar kabiiraa"],
+                correctIndex: 0,
+                explanation: "Syahadat rasul berbunyi Wa asyhadu anna Muhammadar rasuulullaah."
+            },
+            {
+                category: "Bab 4: Dua Kalimat Syahadat",
+                question: "Dalam syahadat rasul, kita bersaksi bahwa Nabi Muhammad saw. adalah ....",
+                options: ["Utusan Allah", "Malaikat", "Raja Makkah", "Sahabat"],
+                correctIndex: 0,
+                explanation: "Syahadat rasul artinya aku bersaksi bahwa Nabi Muhammad adalah utusan Allah."
+            },
+            {
+                category: "Bab 4: Dua Kalimat Syahadat",
+                question: "Tuhan yang wajib kita sembah hanya ....",
+                options: ["Allah Swt.", "Patung", "Pohon besar", "Gunung"],
+                correctIndex: 0,
+                explanation: "Syahadat tauhid mengajarkan bahwa hanya Allah yang wajib disembah."
+            },
+            {
+                category: "Bab 4: Dua Kalimat Syahadat",
+                question: "Cara mengamalkan syahadat rasul adalah ....",
+                options: ["Mencontoh akhlak Nabi Muhammad saw.", "Bermalas-malasan", "Tidak mau salat", "Suka bertengkar"],
+                correctIndex: 0,
+                explanation: "Kita mengamalkan syahadat dengan beribadah kepada Allah dan meneladani Nabi Muhammad saw."
+            },
+
+            // --- BAB 5: MENGENAL NABI & RASUL SERTA HIDUP SEDERHANA (8 Soal) ---
+            {
+                category: "Bab 5: Nabi, Rasul & Hidup Sederhana",
+                question: "Jumlah nabi dan rasul yang wajib kita ketahui ada ....",
+                options: ["25", "10", "15", "30"],
+                correctIndex: 0,
+                explanation: "Ada 25 nabi dan rasul yang wajib kita ketahui, mulai dari Nabi Adam a.s. hingga Nabi Muhammad saw."
+            },
+            {
+                category: "Bab 5: Nabi, Rasul & Hidup Sederhana",
+                question: "Nabi pertama yang diciptakan Allah Swt. adalah ....",
+                options: ["Nabi Adam a.s.", "Nabi Nuh a.s.", "Nabi Musa a.s.", "Nabi Isa a.s."],
+                correctIndex: 0,
+                explanation: "Nabi Adam a.s. adalah nabi dan manusia pertama."
+            },
+            {
+                category: "Bab 5: Nabi, Rasul & Hidup Sederhana",
+                question: "Nabi dan rasul terakhir penutup para nabi adalah ....",
+                options: ["Nabi Muhammad saw.", "Nabi Ibrahim a.s.", "Nabi Daud a.s.", "Nabi Yusuf a.s."],
+                correctIndex: 0,
+                explanation: "Nabi Muhammad saw. adalah nabi dan rasul yang terakhir."
+            },
+            {
+                category: "Bab 5: Nabi, Rasul & Hidup Sederhana",
+                question: "Kejadian luar biasa yang diberikan Allah kepada nabi dan rasul disebut ....",
+                options: ["Mukjizat", "Hadiah", "Mainan", "Sulap"],
+                correctIndex: 0,
+                explanation: "Mukjizat adalah kejadian luar biasa atas izin Allah sebagai bukti kenabian."
+            },
+            {
+                category: "Bab 5: Nabi, Rasul & Hidup Sederhana",
+                question: "Nabi yang diberi mukjizat membuat kapal besar atas perintah Allah adalah ....",
+                options: ["Nabi Nuh a.s.", "Nabi Sulaiman a.s.", "Nabi Yunus a.s.", "Nabi Ismail a.s."],
+                correctIndex: 0,
+                explanation: "Nabi Nuh a.s. membuat kapal besar untuk menyelamatkan umatnya yang beriman dari banjir besar."
+            },
+            {
+                category: "Bab 5: Nabi, Rasul & Hidup Sederhana",
+                question: "Hidup sederhana artinya hidup secukupnya dan tidak ....",
+                options: ["Boros", "Hemat", "Menabung", "Berbagi"],
+                correctIndex: 0,
+                explanation: "Hidup sederhana berarti menggunakan sesuatu sesuai kebutuhan, tidak boros, dan tidak pamer."
+            },
+            {
+                category: "Bab 5: Nabi, Rasul & Hidup Sederhana",
+                question: "Contoh hidup sederhana di rumah adalah ....",
+                options: ["Mematikan keran air setelah dipakai", "Membiarkan lampu menyala siang hari", "Membeli mainan setiap hari", "Membuang-buang makanan"],
+                correctIndex: 0,
+                explanation: "Menggunakan air dan listrik secukupnya adalah contoh sikap hidup sederhana."
+            },
+            {
+                category: "Bab 5: Nabi, Rasul & Hidup Sederhana",
+                question: "Makanan, pakaian, dan rumah termasuk kebutuhan utama yang disebut kebutuhan ....",
+                options: ["Primer", "Sekunder", "Tersier", "Mewah"],
+                correctIndex: 0,
+                explanation: "Kebutuhan primer adalah kebutuhan pokok atau utama seperti makanan, pakaian, dan tempat tinggal."
+            }
+        ];
+
+        // ==========================================
+        // 3. LOGIKA KUIS
+        // ==========================================
+        let selectedCategory = 'ALL';
+        let activeQuestions = [];
+        let currentQuestionIndex = 0;
+        let correctCount = 0;
+        let isAnswered = false;
+        let userAnswers = [];
+
+        const letters = ['A', 'B', 'C', 'D'];
+
+        function selectCategory(cat, btnElement) {
+            selectedCategory = cat;
+            const allBtns = document.querySelectorAll('.cat-choice-btn');
+            allBtns.forEach(b => {
+                b.className = "cat-choice-btn px-3 py-2 sm:p-2.5 rounded-xl border-2 border-slate-200 bg-white hover:bg-sky-50 text-slate-700 font-bold text-xs sm:text-sm flex items-center justify-between cursor-pointer transition-all";
+                const badge = b.querySelector('span:last-child');
+                if (badge) {
+                    badge.className = "bg-slate-100 text-slate-600 px-2 py-0.5 rounded-md text-[11px] shrink-0 ml-1";
+                }
+            });
+
+            btnElement.className = "cat-choice-btn active-cat px-3 py-2 sm:p-2.5 rounded-xl border-2 border-emerald-500 bg-emerald-50 text-emerald-900 font-bold text-xs sm:text-sm flex items-center justify-between cursor-pointer transition-all";
+            const activeBadge = btnElement.querySelector('span:last-child');
+            if (activeBadge) {
+                activeBadge.className = "bg-emerald-600 text-white px-2 py-0.5 rounded-md text-[11px] shrink-0 ml-1";
+            }
+        }
+
+        function startQuiz() {
+            initAudio();
+            if (selectedCategory === 'ALL') {
+                activeQuestions = [...allQuizQuestions];
+            } else {
+                activeQuestions = allQuizQuestions.filter(q => q.category === selectedCategory);
+            }
+
+            currentQuestionIndex = 0;
+            correctCount = 0;
+            isAnswered = false;
+            userAnswers = [];
+
+            document.getElementById('total-questions').textContent = activeQuestions.length;
+            document.getElementById('start-screen').classList.add('hidden');
+            document.getElementById('result-screen').classList.add('hidden');
+            document.getElementById('quiz-screen').classList.remove('hidden');
+
+            renderQuestion();
+        }
+
+        function renderQuestion() {
+            isAnswered = false;
+            const q = activeQuestions[currentQuestionIndex];
+
+            document.getElementById('question-number').textContent = currentQuestionIndex + 1;
+            const currentScore = Math.round((correctCount / activeQuestions.length) * 100);
+            document.getElementById('current-score').textContent = currentScore;
+
+            const meta = categoryMeta[q.category] || { icon: "📘", badgeClass: "bg-sky-100 text-sky-800 border-sky-200" };
+            const catBadge = document.getElementById('category-badge');
+            catBadge.textContent = `${meta.icon} ${q.category}`;
+            catBadge.className = `${meta.badgeClass} font-display font-bold px-2.5 py-1 rounded-xl border text-[11px] sm:text-xs truncate`;
+
+            const progressPercent = ((currentQuestionIndex + 1) / activeQuestions.length) * 100;
+            document.getElementById('progress-bar').style.width = `${progressPercent}%`;
+
+            document.getElementById('question-text').textContent = q.question;
+
+            document.getElementById('feedback-box').classList.add('hidden');
+            document.getElementById('next-btn').classList.add('hidden');
+
+            const optionsContainer = document.getElementById('options-container');
+            optionsContainer.innerHTML = '';
+
+            q.options.forEach((optionText, idx) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.onclick = () => selectAnswer(idx);
+                btn.id = `option-btn-${idx}`;
+                btn.className = `btn-3d w-full text-left px-3 py-2.5 sm:p-3 rounded-xl sm:rounded-2xl border-2 border-slate-200 bg-white hover:bg-sky-50 hover:border-sky-400 transition-all flex items-center gap-3 cursor-pointer group`;
+
+                btn.innerHTML = `
+                    <span id="badge-${idx}" class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-sky-100 group-hover:bg-sky-500 group-hover:text-white text-sky-800 font-display font-bold text-sm sm:text-base flex items-center justify-center shrink-0 transition-colors">
+                        ${letters[idx]}
+                    </span>
+                    <span class="font-bold text-slate-700 text-sm sm:text-base leading-snug">
+                        ${optionText}
+                    </span>
+                `;
+                optionsContainer.appendChild(btn);
+            });
+        }
+
+        function selectAnswer(selectedIndex) {
+            if (isAnswered) return;
+            isAnswered = true;
+
+            const q = activeQuestions[currentQuestionIndex];
+            const isCorrect = selectedIndex === q.correctIndex;
+            const quizScreen = document.getElementById('quiz-screen');
+            const feedbackBox = document.getElementById('feedback-box');
+            const feedbackEmoji = document.getElementById('feedback-emoji');
+            const feedbackTitle = document.getElementById('feedback-title');
+            const feedbackExplanation = document.getElementById('feedback-explanation');
+
+            userAnswers.push({
+                category: q.category,
+                question: q.question,
+                selected: q.options[selectedIndex],
+                correct: q.options[q.correctIndex],
+                isCorrect: isCorrect,
+                explanation: q.explanation
+            });
+
+            for (let i = 0; i < q.options.length; i++) {
+                const btn = document.getElementById(`option-btn-${i}`);
+                const badge = document.getElementById(`badge-${i}`);
+                btn.disabled = true;
+                btn.classList.remove('hover:bg-sky-50', 'hover:border-sky-400', 'cursor-pointer');
+                btn.classList.add('cursor-default');
+
+                if (i === q.correctIndex) {
+                    btn.classList.remove('border-slate-200', 'bg-white');
+                    btn.classList.add('border-emerald-500', 'bg-emerald-50');
+                    badge.classList.remove('bg-sky-100', 'text-sky-800');
+                    badge.classList.add('bg-emerald-500', 'text-white');
+                    badge.textContent = '✓';
+                } else if (i === selectedIndex && !isCorrect) {
+                    btn.classList.remove('border-slate-200', 'bg-white');
+                    btn.classList.add('border-rose-500', 'bg-rose-50');
+                    badge.classList.remove('bg-sky-100', 'text-sky-800');
+                    badge.classList.add('bg-rose-500', 'text-white');
+                    badge.textContent = '✗';
+                } else {
+                    btn.classList.add('opacity-50');
+                }
+            }
+
+            if (isCorrect) {
+                correctCount++;
+                const currentScore = Math.round((correctCount / activeQuestions.length) * 100);
+                document.getElementById('current-score').textContent = currentScore;
+
+                playCorrectSound();
+                if (typeof confetti === 'function') {
+                    confetti({
+                        particleCount: 50,
+                        spread: 60,
+                        origin: { y: 0.7 }
+                    });
+                }
+
+                feedbackBox.className = "rounded-xl sm:rounded-2xl px-3 py-2 sm:p-3 mb-2 border-2 border-emerald-400 bg-emerald-50 text-emerald-900 animate-pop";
+                feedbackEmoji.textContent = "🎉";
+                feedbackTitle.textContent = "Hebat! Jawabanmu Benar!";
+                feedbackTitle.className = "font-display text-xs sm:text-base font-bold text-emerald-700 leading-tight";
+            } else {
+                playWrongSound();
+
+                quizScreen.classList.remove('animate-shake');
+                void quizScreen.offsetWidth;
+                quizScreen.classList.add('animate-shake');
+
+                feedbackBox.className = "rounded-xl sm:rounded-2xl px-3 py-2 sm:p-3 mb-2 border-2 border-rose-400 bg-rose-50 text-rose-900 animate-pop";
+                feedbackEmoji.textContent = "🙊";
+                feedbackTitle.textContent = `Tet-tot! Jawaban tepat: ${letters[q.correctIndex]}`;
+                feedbackTitle.className = "font-display text-xs sm:text-base font-bold text-rose-700 leading-tight";
+            }
+
+            feedbackExplanation.textContent = q.explanation;
+            feedbackBox.classList.remove('hidden');
+
+            const nextBtn = document.getElementById('next-btn');
+            nextBtn.textContent = (currentQuestionIndex === activeQuestions.length - 1)
+                ? "🏆 Lihat Nilai"
+                : "Lanjut ➡️";
+            nextBtn.classList.remove('hidden');
+        }
+
+        function nextQuestion() {
+            currentQuestionIndex++;
+            if (currentQuestionIndex < activeQuestions.length) {
+                renderQuestion();
+            } else {
+                showResult();
+            }
+        }
+
+        function showResult() {
+            document.getElementById('quiz-screen').classList.add('hidden');
+            document.getElementById('result-screen').classList.remove('hidden');
+
+            const total = activeQuestions.length;
+            const wrongCount = total - correctCount;
+            const finalScore = Math.round((correctCount / total) * 100);
+
+            document.getElementById('final-score').textContent = finalScore;
+            document.getElementById('final-correct').textContent = correctCount;
+            document.getElementById('final-wrong').textContent = wrongCount;
+
+            const badge = document.getElementById('result-badge');
+            const stars = document.getElementById('stars-container');
+            const predicate = document.getElementById('result-predicate');
+
+            if (finalScore >= 90) {
+                badge.textContent = "🏆";
+                stars.textContent = "⭐⭐⭐";
+                predicate.textContent = "Luar Biasa! Anak Pintar & Salih!";
+                playFinishFanfare();
+                if (typeof confetti === 'function') {
+                    confetti({ particleCount: 90, spread: 80, origin: { y: 0.6 } });
+                }
+            } else if (finalScore >= 70) {
+                badge.textContent = "🥇";
+                stars.textContent = "⭐⭐";
+                predicate.textContent = "Bagus Sekali! Terus Belajar Ya!";
+                playFinishFanfare();
+            } else {
+                badge.textContent = "📖";
+                stars.textContent = "⭐";
+                predicate.textContent = "Semangat! Ayo Coba Lagi!";
+                playCorrectSound();
+            }
+
+            const breakdownEl = document.getElementById('category-breakdown');
+            breakdownEl.innerHTML = '';
+            const categoriesInQuiz = [...new Set(activeQuestions.map(q => q.category))];
+
+            categoriesInQuiz.forEach(catName => {
+                const catTotal = userAnswers.filter(a => a.category === catName).length;
+                const catCorrect = userAnswers.filter(a => a.category === catName && a.isCorrect).length;
+                const meta = categoryMeta[catName] || { icon: "📘", cardClass: "bg-slate-50 border-slate-200 text-slate-800" };
+
+                const card = document.createElement('div');
+                card.className = `${meta.cardClass} border rounded-xl px-2 py-1.5 flex items-center justify-between gap-1.5 min-w-0`;
+                card.innerHTML = `
+                    <div class="flex items-center gap-1 text-left min-w-0">
+                        <span class="text-sm sm:text-base shrink-0">${meta.icon}</span>
+                        <p class="font-display font-bold text-slate-800 text-[10px] sm:text-xs truncate">${catName}</p>
+                    </div>
+                    <span class="font-display font-bold text-xs sm:text-sm bg-white px-1.5 py-0.5 rounded-lg border border-slate-200 shrink-0">
+                        ${catCorrect}/${catTotal}
+                    </span>
+                `;
+                breakdownEl.appendChild(card);
+            });
+
+            const reviewList = document.getElementById('review-list');
+            reviewList.innerHTML = '';
+
+            userAnswers.forEach((item, index) => {
+                const card = document.createElement('div');
+                card.className = `p-2.5 rounded-xl border ${item.isCorrect ? 'bg-emerald-50/70 border-emerald-200' : 'bg-rose-50/70 border-rose-200'}`;
+                card.innerHTML = `
+                    <div class="flex items-start justify-between gap-2 mb-1">
+                        <span class="font-bold text-xs text-slate-800">
+                            ${index + 1}. ${item.question}
+                        </span>
+                        <span class="shrink-0 text-[10px] font-bold px-2 py-0.5 rounded-md ${item.isCorrect ? 'bg-emerald-200 text-emerald-900' : 'bg-rose-200 text-rose-900'}">
+                            ${item.isCorrect ? '✓ Benar' : '✗ Salah'}
+                        </span>
+                    </div>
+                    <p class="text-[11px] text-slate-600">
+                        Jawabanmu: <strong class="${item.isCorrect ? 'text-emerald-700' : 'text-rose-700'}">${item.selected}</strong>
+                        ${!item.isCorrect ? ` | Benar: <strong class="text-emerald-700">${item.correct}</strong>` : ''}
+                    </p>
+                `;
+                reviewList.appendChild(card);
+            });
+        }
+
+        function restartQuiz() {
+            document.getElementById('result-screen').classList.add('hidden');
+            document.getElementById('start-screen').classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
