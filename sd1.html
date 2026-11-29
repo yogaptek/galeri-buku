@@ -1158,6 +1158,9 @@
             selectedLeftId = null;
             activeDrag = null;
 
+            const pairs = matchingRoundsData[currentMatchRound];
+            const shuffledRight = shuffleArray(pairs);
+
             const totalForScore = isCombined50Mode ? 50 : 10;
             document.getElementById('match-round').textContent = currentMatchRound + 1;
             document.getElementById('match-score').textContent = Math.round((totalMatchedCorrect / totalForScore) * 100);
