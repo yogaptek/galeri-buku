@@ -822,6 +822,17 @@
             }
         }
 
+        function prepareShuffledQuestion(rawQuestion) {
+            const correctOptionText = rawQuestion.options[rawQuestion.correctIndex];
+            const shuffledOptions = shuffleArray(rawQuestion.options);
+            const newCorrectIndex = shuffledOptions.indexOf(correctOptionText);
+            return {
+                ...rawQuestion,
+                options: shuffledOptions,
+                correctIndex: newCorrectIndex
+            };
+        }
+
         function startQuiz() {
             initAudio();
             document.getElementById('start-screen').classList.add('hidden');
@@ -836,9 +847,11 @@
             }
 
             if (selectedCategory === 'ALL') {
-                activeQuestions = [...allQuizQuestions];
+                activeQuestions = allQuizQuestions.map(prepareShuffledQuestion);
             } else {
-                activeQuestions = allQuizQuestions.filter(q => q.category === selectedCategory);
+                activeQuestions = allQuizQuestions
+                    .filter(q => q.category === selectedCategory)
+                    .map(prepareShuffledQuestion);
             }
 
             currentQuestionIndex = 0;
@@ -1133,7 +1146,7 @@
                 }));
             } else {
                 activeQuestions = [
-                    ...allQuizQuestions,
+                    ...activeQuestions,
                     ...matchingRoundsData.flat().map(item => ({
                         category: "Tarik Garis (Mencocokkan)",
                         question: `${item.left} ➡️ ${item.right}`
