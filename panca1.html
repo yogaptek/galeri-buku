@@ -1,0 +1,1321 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kuis Pendidikan Pancasila Kelas 1 SD (40 Soal)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Fredoka & Nunito ramah anak -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@700;800&display=swap" rel="stylesheet">
+    <!-- Canvas Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <style>
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: linear-gradient(135deg, #FEE2E2 0%, #FEF3C7 50%, #E0F2FE 100%);
+            height: 100vh;
+            height: 100dvh;
+            overflow: hidden;
+        }
+
+        h1, h2, h3, .font-display {
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            15%, 45%, 75% { transform: translateX(-8px); }
+            30%, 60%, 90% { transform: translateX(8px); }
+        }
+        .animate-shake {
+            animation: shake 0.45s cubic-bezier(.36,.07,.19,.97) both;
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0.95); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .animate-pop {
+            animation: popIn 0.25s ease-out forwards;
+        }
+
+        .btn-3d {
+            transition: all 0.12s ease;
+            box-shadow: 0 3px 0 rgba(0, 0, 0, 0.12);
+        }
+        .btn-3d:active:not(:disabled) {
+            transform: translateY(2px);
+            box-shadow: 0 1px 0 rgba(0, 0, 0, 0.12);
+        }
+
+        .bg-pattern {
+            background-image: radial-gradient(#EF4444 1.5px, transparent 1.5px), radial-gradient(#F59E0B 1.5px, #ffffff00 1.5px);
+            background-size: 40px 40px;
+            background-position: 0 0, 20px 20px;
+        }
+
+        .thin-scroll::-webkit-scrollbar {
+            width: 5px;
+        }
+        .thin-scroll::-webkit-scrollbar-thumb {
+            background-color: #cbd5e1;
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+<body class="bg-pattern text-slate-800 flex flex-col items-center justify-between p-2 sm:p-4 select-none">
+
+    <!-- Header Kompak -->
+    <header class="w-full max-w-3xl shrink-0 bg-white/95 backdrop-blur-md rounded-2xl sm:rounded-3xl shadow-md border-2 sm:border-4 border-rose-300 px-2.5 py-2 sm:p-3.5 mb-2 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2 sm:gap-3 min-w-0">
+            <div class="w-9 h-9 sm:w-11 sm:h-11 shrink-0 rounded-xl sm:rounded-2xl bg-gradient-to-tr from-rose-500 to-amber-500 flex items-center justify-center text-white text-lg sm:text-2xl shadow-sm">
+                🇮🇩
+            </div>
+            <div class="truncate">
+                <span class="block text-[10px] sm:text-xs font-extrabold uppercase tracking-wider text-rose-600 leading-none">Pendidikan Pancasila • Kelas 1 SD</span>
+                <h1 class="text-sm sm:text-lg font-bold text-slate-800 truncate">Kuis Seru Bab 1 - Bab 3 (40 Soal)</h1>
+            </div>
+        </div>
+
+        <!-- Tombol Audio -->
+        <div class="flex items-center gap-1 sm:gap-2 shrink-0">
+            <button onclick="playCorrectSound()" title="Suara Benar" class="btn-3d bg-emerald-100 hover:bg-emerald-200 text-emerald-800 border-2 border-emerald-300 text-xs font-bold px-2 py-1.5 sm:px-2.5 sm:py-2 rounded-xl flex items-center gap-1">
+                <span>🎵</span> <span class="hidden md:inline">Tes Benar</span>
+            </button>
+            <button onclick="playWrongSound()" title="Suara Salah" class="btn-3d bg-rose-100 hover:bg-rose-200 text-rose-800 border-2 border-rose-300 text-xs font-bold px-2 py-1.5 sm:px-2.5 sm:py-2 rounded-xl flex items-center gap-1">
+                <span>📢</span> <span class="hidden md:inline">Tes Salah</span>
+            </button>
+            <button id="mute-btn" onclick="toggleMute()" class="btn-3d bg-amber-300 hover:bg-amber-400 text-amber-950 border-2 border-amber-500 text-xs font-bold px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-xl flex items-center gap-1">
+                <span id="mute-icon">🔊</span>
+                <span id="mute-text" class="hidden sm:inline">Aktif</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Kontainer Utama 1 Layar Penuh -->
+    <main id="app-container" class="w-full max-w-3xl flex-1 min-h-0 flex flex-col justify-center overflow-hidden">
+
+        <!-- 1. LAYAR MULAI -->
+        <section id="start-screen" class="w-full h-full max-h-full bg-white rounded-2xl sm:rounded-3xl shadow-xl border-2 sm:border-4 border-amber-300 p-3.5 sm:p-6 flex flex-col justify-between text-center animate-pop overflow-hidden">
+            <div class="shrink-0">
+                <div class="inline-flex items-center justify-center gap-2 px-4 h-11 sm:h-14 rounded-full bg-rose-100 border-2 sm:border-4 border-rose-300 text-xl sm:text-3xl mb-1.5 shadow-inner">
+                    <span>🇮🇩</span>
+                    <span>🦅</span>
+                    <span>🤝</span>
+                </div>
+                <h2 class="text-lg sm:text-2xl font-bold text-slate-800 leading-tight">
+                    Ayo Bermain Kuis <span class="text-rose-600">Pancasila Kelas 1</span>
+                </h2>
+                <p class="text-slate-600 text-xs sm:text-sm max-w-md mx-auto mt-0.5">
+                    Pilih 1 bab, tarik garis, atau <strong>Semua Lengkap (40 Soal)</strong>:
+                </p>
+            </div>
+
+            <!-- Pilihan Bab -->
+            <div class="w-full max-w-2xl mx-auto my-auto py-1 text-left">
+                <div id="category-selector" class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 sm:gap-2">
+                    <button type="button" data-full-width="true" onclick="selectCategory('ALL', this)" class="cat-choice-btn active-cat sm:col-span-2 px-3 py-2 sm:p-2.5 rounded-xl border-2 border-rose-500 bg-rose-50 text-rose-900 font-bold text-xs sm:text-sm flex items-center justify-between cursor-pointer transition-all">
+                        <span class="truncate">🌟 Semua Lengkap (30 PG + 10 Tarik Garis)</span>
+                        <span class="bg-rose-600 text-white px-2 py-0.5 rounded-md text-[11px] shrink-0 ml-1">40 Soal</span>
+                    </button>
+                    <button type="button" onclick="selectCategory('Bab 1: Aku Cinta Indonesia', this)" class="cat-choice-btn px-3 py-2 sm:p-2.5 rounded-xl border-2 border-slate-200 bg-white hover:bg-rose-50 text-slate-700 font-bold text-xs sm:text-sm flex items-center justify-between cursor-pointer transition-all">
+                        <span class="truncate">🇮🇩 Bab 1: Aku Cinta Indonesia</span>
+                        <span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded-md text-[11px] shrink-0 ml-1">10 Soal</span>
+                    </button>
+                    <button type="button" onclick="selectCategory('Bab 2: Ayo Patuhi Aturan', this)" class="cat-choice-btn px-3 py-2 sm:p-2.5 rounded-xl border-2 border-slate-200 bg-white hover:bg-rose-50 text-slate-700 font-bold text-xs sm:text-sm flex items-center justify-between cursor-pointer transition-all">
+                        <span class="truncate">📋 Bab 2: Ayo Patuhi Aturan</span>
+                        <span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded-md text-[11px] shrink-0 ml-1">10 Soal</span>
+                    </button>
+                    <button type="button" onclick="selectCategory('Bab 3: Aku dan Teman-Temanku', this)" class="cat-choice-btn px-3 py-2 sm:p-2.5 rounded-xl border-2 border-slate-200 bg-white hover:bg-rose-50 text-slate-700 font-bold text-xs sm:text-sm flex items-center justify-between cursor-pointer transition-all">
+                        <span class="truncate">🧒 Bab 3: Aku & Teman-Temanku</span>
+                        <span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded-md text-[11px] shrink-0 ml-1">10 Soal</span>
+                    </button>
+                    <button type="button" onclick="selectCategory('MATCHING', this)" class="cat-choice-btn px-3 py-2 sm:p-2.5 rounded-xl border-2 border-amber-300 bg-amber-50/70 hover:bg-amber-100 text-amber-900 font-bold text-xs sm:text-sm flex items-center justify-between cursor-pointer transition-all">
+                        <span class="truncate">✏️ Permainan Tarik Garis</span>
+                        <span class="bg-amber-500 text-white px-2 py-0.5 rounded-md text-[11px] shrink-0 ml-1">10 Soal</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="shrink-0 pt-1">
+                <button onclick="startQuiz()" class="btn-3d w-full sm:w-auto bg-gradient-to-r from-rose-500 to-amber-500 hover:from-rose-600 hover:to-amber-600 text-white font-display text-base sm:text-xl font-bold px-8 py-3 rounded-2xl border-b-4 border-rose-700 cursor-pointer">
+                    🚀 Mulai Kuis!
+                </button>
+            </div>
+        </section>
+
+        <!-- 2A. LAYAR KUIS PILIHAN GANDA (1 LAYAR PENUH TANPA SCROLL) -->
+        <section id="quiz-screen" class="hidden w-full h-full max-h-full bg-white rounded-2xl sm:rounded-3xl shadow-xl border-2 sm:border-4 border-sky-300 p-3 sm:p-5 flex flex-col justify-between transition-all overflow-hidden">
+            <!-- Header Soal -->
+            <div class="shrink-0">
+                <div class="flex items-center justify-between gap-1.5 mb-2">
+                    <div class="flex items-center gap-1.5 min-w-0">
+                        <span class="bg-rose-100 text-rose-800 font-display font-bold px-2.5 py-1 rounded-xl border border-rose-200 text-xs sm:text-sm shrink-0">
+                            <span id="question-number">1</span>/<span id="total-questions">40</span>
+                        </span>
+                        <span id="category-badge" class="bg-rose-100 text-rose-800 font-display font-bold px-2.5 py-1 rounded-xl border border-rose-200 text-[11px] sm:text-xs truncate">
+                            🇮🇩 Bab 1: Aku Cinta Indonesia
+                        </span>
+                    </div>
+                    <div class="flex items-center gap-1 bg-amber-100 text-amber-900 font-display font-bold px-2.5 py-1 rounded-xl border border-amber-300 text-xs sm:text-sm shrink-0">
+                        <span>⭐</span>
+                        <span id="current-score">0</span>
+                    </div>
+                </div>
+
+                <!-- Progress Bar -->
+                <div class="w-full h-2 sm:h-2.5 bg-slate-100 rounded-full overflow-hidden mb-2.5 border border-slate-200">
+                    <div id="progress-bar" class="h-full bg-gradient-to-r from-rose-400 via-amber-400 to-emerald-400 transition-all duration-500 rounded-full" style="width: 5%;"></div>
+                </div>
+            </div>
+
+            <!-- Soal & Opsi A, B, C, D -->
+            <div class="flex-1 min-h-0 flex flex-col justify-center gap-2.5 sm:gap-3.5 overflow-hidden">
+                <div class="bg-sky-50/90 border-2 border-sky-200 rounded-2xl px-3.5 py-3 sm:p-4 shrink-0">
+                    <p id="question-text" class="text-base sm:text-xl font-bold text-slate-800 leading-snug">
+                        Memuat soal...
+                    </p>
+                </div>
+
+                <div id="options-container" class="grid grid-cols-1 gap-2 sm:gap-2.5">
+                    <!-- Opsi A, B, C, D dirender JS -->
+                </div>
+            </div>
+
+            <!-- Umpan Balik & Tombol Lanjut -->
+            <div class="shrink-0 mt-2">
+                <div id="feedback-box" class="hidden rounded-xl sm:rounded-2xl px-3 py-2 sm:p-3 mb-2 border-2 transition-all">
+                    <div class="flex items-start gap-2">
+                        <div id="feedback-emoji" class="text-xl sm:text-2xl select-none shrink-0">🎉</div>
+                        <div class="flex-1 min-w-0">
+                            <h3 id="feedback-title" class="font-display text-xs sm:text-base font-bold leading-tight">Hebat! Benar!</h3>
+                            <p id="feedback-explanation" class="text-xs sm:text-sm leading-snug mt-0.5 line-clamp-2"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <button id="next-btn" onclick="nextQuestion()" class="hidden btn-3d w-full bg-sky-500 hover:bg-sky-600 text-white font-display text-base sm:text-lg font-bold py-2.5 sm:py-3 rounded-xl sm:rounded-2xl border-b-4 border-sky-700 cursor-pointer">
+                    Soal Berikutnya ➡️
+                </button>
+            </div>
+        </section>
+
+        <!-- 2B. LAYAR PERMAINAN TARIK GARIS (MENCOCOKKAN 10 SOAL) -->
+        <section id="matching-screen" class="hidden w-full h-full max-h-full bg-white rounded-2xl sm:rounded-3xl shadow-xl border-2 sm:border-4 border-amber-300 p-3 sm:p-5 flex flex-col justify-between transition-all overflow-hidden">
+            <!-- Header Tarik Garis -->
+            <div class="shrink-0">
+                <div class="flex items-center justify-between gap-1.5 mb-2">
+                    <div class="flex items-center gap-1.5 min-w-0">
+                        <span class="bg-amber-100 text-amber-900 font-display font-bold px-2.5 py-1 rounded-xl border border-amber-300 text-xs sm:text-sm shrink-0">
+                            Ronde <span id="match-round">1</span>/2
+                        </span>
+                        <span class="bg-emerald-100 text-emerald-800 font-display font-bold px-2.5 py-1 rounded-xl border border-emerald-200 text-[11px] sm:text-xs truncate">
+                            ✏️ Tarik Garis Kiri ke Kanan
+                        </span>
+                    </div>
+                    <div class="flex items-center gap-1 bg-sky-100 text-sky-900 font-display font-bold px-2.5 py-1 rounded-xl border border-sky-300 text-xs sm:text-sm shrink-0">
+                        <span>⭐</span>
+                        <span id="match-score">0</span>
+                    </div>
+                </div>
+
+                <div class="bg-amber-50 border border-amber-200 rounded-xl px-3 py-1.5 text-center mb-2">
+                    <p id="match-instruction" class="text-xs sm:text-sm font-bold text-amber-900">
+                        Sentuh & tarik garis dari kotak kiri ke pasangannya di kanan!
+                    </p>
+                </div>
+            </div>
+
+            <!-- Area Papan Tarik Garis + SVG Garis -->
+            <div id="matching-board" class="relative flex-1 min-h-0 flex items-stretch justify-between gap-8 sm:gap-20 py-1 select-none touch-none">
+                <svg id="matching-svg" class="absolute inset-0 w-full h-full pointer-events-none z-10"></svg>
+
+                <!-- Kolom Kiri -->
+                <div id="match-left-col" class="w-1/2 flex flex-col justify-around gap-2 z-20"></div>
+
+                <!-- Kolom Kanan -->
+                <div id="match-right-col" class="w-1/2 flex flex-col justify-around gap-2 z-20"></div>
+            </div>
+
+            <!-- Tombol Lanjut Ronde / Selesai -->
+            <div class="shrink-0 mt-2">
+                <button id="match-next-btn" onclick="nextMatchingRound()" class="hidden btn-3d w-full bg-emerald-500 hover:bg-emerald-600 text-white font-display text-base sm:text-lg font-bold py-2.5 sm:py-3 rounded-xl sm:rounded-2xl border-b-4 border-emerald-700 cursor-pointer animate-pop">
+                    Lanjut Ronde 2 ➡️
+                </button>
+            </div>
+        </section>
+
+        <!-- 3. LAYAR HASIL AKHIR -->
+        <section id="result-screen" class="hidden w-full h-full max-h-full bg-white rounded-2xl sm:rounded-3xl shadow-xl border-2 sm:border-4 border-emerald-300 p-3.5 sm:p-6 flex flex-col justify-between text-center animate-pop overflow-hidden">
+            <div class="shrink-0">
+                <div class="flex items-center justify-center gap-2 mb-1">
+                    <span id="result-badge" class="text-3xl sm:text-4xl">🏆</span>
+                    <h2 class="text-xl sm:text-2xl font-bold text-slate-800">Kuis Selesai!</h2>
+                    <span id="stars-container" class="text-xl sm:text-2xl">⭐⭐⭐</span>
+                </div>
+                <p id="result-predicate" class="text-xs sm:text-base font-display font-bold text-emerald-600 mb-2">
+                    Hebat! Anak Indonesia Pintar & Santun!
+                </p>
+
+                <!-- Kartu Skor -->
+                <div class="grid grid-cols-3 gap-2 max-w-md mx-auto mb-2">
+                    <div class="bg-sky-50 border border-sky-200 rounded-xl p-1.5 sm:p-2">
+                        <p class="text-[10px] font-bold text-sky-600 uppercase">Nilai</p>
+                        <p id="final-score" class="font-display text-lg sm:text-2xl font-bold text-sky-800 leading-tight">100</p>
+                    </div>
+                    <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-1.5 sm:p-2">
+                        <p class="text-[10px] font-bold text-emerald-600 uppercase">Benar</p>
+                        <p id="final-correct" class="font-display text-lg sm:text-2xl font-bold text-emerald-800 leading-tight">40</p>
+                    </div>
+                    <div class="bg-rose-50 border border-rose-200 rounded-xl p-1.5 sm:p-2">
+                        <p class="text-[10px] font-bold text-rose-600 uppercase">Salah</p>
+                        <p id="final-wrong" class="font-display text-lg sm:text-2xl font-bold text-rose-800 leading-tight">0</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Rincian Bab & Daftar Jawaban -->
+            <div class="flex-1 min-h-0 flex flex-col gap-2 my-1 overflow-hidden">
+                <div id="category-breakdown" class="grid grid-cols-2 gap-1.5 shrink-0"></div>
+
+                <div class="flex-1 min-h-0 text-left bg-slate-50 border border-slate-200 rounded-xl p-2.5 sm:p-3 overflow-y-auto thin-scroll">
+                    <h3 class="font-display text-xs sm:text-sm font-bold text-slate-700 mb-2 flex items-center gap-1.5">
+                        <span>📖</span> Ringkasan Jawaban
+                    </h3>
+                    <div id="review-list" class="space-y-2"></div>
+                </div>
+            </div>
+
+            <div class="shrink-0 pt-1">
+                <button onclick="restartQuiz()" class="btn-3d w-full sm:w-auto bg-gradient-to-r from-amber-400 to-rose-500 hover:from-amber-500 hover:to-rose-600 text-white font-display text-base sm:text-lg font-bold px-8 py-2.5 rounded-xl sm:rounded-2xl border-b-4 border-rose-700 cursor-pointer">
+                    🔄 Main Lagi
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="w-full max-w-3xl shrink-0 text-center text-[10px] sm:text-xs text-slate-500 mt-1.5 truncate">
+        Aku Cinta Indonesia • Anak Hebat Patuh Aturan 🇮🇩
+    </footer>
+
+    <script>
+        // ==========================================
+        // 1. EFEK SUARA (WEB AUDIO API)
+        // ==========================================
+        let audioCtx = null;
+        let isMuted = false;
+
+        function initAudio() {
+            if (!audioCtx) {
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                audioCtx = new AudioContextClass();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        function toggleMute() {
+            isMuted = !isMuted;
+            const icon = document.getElementById('mute-icon');
+            const text = document.getElementById('mute-text');
+            const btn = document.getElementById('mute-btn');
+
+            if (isMuted) {
+                icon.textContent = '🔇';
+                text.textContent = 'Mati';
+                btn.classList.remove('bg-amber-300', 'hover:bg-amber-400', 'border-amber-500');
+                btn.classList.add('bg-slate-200', 'hover:bg-slate-300', 'border-slate-400');
+            } else {
+                icon.textContent = '🔊';
+                text.textContent = 'Aktif';
+                btn.classList.remove('bg-slate-200', 'hover:bg-slate-300', 'border-slate-400');
+                btn.classList.add('bg-amber-300', 'hover:bg-amber-400', 'border-amber-500');
+                initAudio();
+            }
+        }
+
+        function playCorrectSound() {
+            if (isMuted) return;
+            initAudio();
+            const now = audioCtx.currentTime;
+            const notes = [523.25, 659.25, 783.99, 1046.50];
+            notes.forEach((freq, i) => {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(freq, now + i * 0.09);
+
+                gain.gain.setValueAtTime(0.001, now + i * 0.09);
+                gain.gain.linearRampToValueAtTime(0.28, now + i * 0.09 + 0.02);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.09 + 0.35);
+
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(now + i * 0.09);
+                osc.stop(now + i * 0.09 + 0.36);
+            });
+        }
+
+        function playWrongSound() {
+            if (isMuted) return;
+            initAudio();
+            const now = audioCtx.currentTime;
+
+            const buzzerNotes = [
+                { freq: 145, start: 0, dur: 0.16 },
+                { freq: 112, start: 0.19, dur: 0.32 }
+            ];
+
+            buzzerNotes.forEach(item => {
+                const osc1 = audioCtx.createOscillator();
+                const osc2 = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+
+                osc1.type = 'sawtooth';
+                osc2.type = 'square';
+                osc1.frequency.setValueAtTime(item.freq, now + item.start);
+                osc2.frequency.setValueAtTime(item.freq * 1.07, now + item.start);
+                osc1.frequency.linearRampToValueAtTime(item.freq * 0.85, now + item.start + item.dur);
+
+                gain.gain.setValueAtTime(0.24, now + item.start);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + item.start + item.dur);
+
+                osc1.connect(gain);
+                osc2.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                osc1.start(now + item.start);
+                osc2.start(now + item.start);
+                osc1.stop(now + item.start + item.dur + 0.02);
+                osc2.stop(now + item.start + item.dur + 0.02);
+            });
+
+            const wahNotes = [
+                { f1: 311.13, f2: 293.66, start: 0.54, dur: 0.2 },
+                { f1: 293.66, f2: 277.18, start: 0.76, dur: 0.2 },
+                { f1: 277.18, f2: 261.63, start: 0.98, dur: 0.2 },
+                { f1: 261.63, f2: 220.00, start: 1.20, dur: 0.48 }
+            ];
+
+            wahNotes.forEach(w => {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(w.f1, now + w.start);
+                osc.frequency.linearRampToValueAtTime(w.f2, now + w.start + w.dur);
+
+                gain.gain.setValueAtTime(0.16, now + w.start);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + w.start + w.dur);
+
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(now + w.start);
+                osc.stop(now + w.start + w.dur + 0.02);
+            });
+        }
+
+        function playFinishFanfare() {
+            if (isMuted) return;
+            initAudio();
+            const now = audioCtx.currentTime;
+            const melody = [
+                { f: 523.25, t: 0, d: 0.14 },
+                { f: 523.25, t: 0.15, d: 0.14 },
+                { f: 523.25, t: 0.30, d: 0.14 },
+                { f: 659.25, t: 0.45, d: 0.30 },
+                { f: 587.33, t: 0.78, d: 0.25 },
+                { f: 659.25, t: 1.05, d: 0.25 },
+                { f: 783.99, t: 1.32, d: 0.55 }
+            ];
+
+            melody.forEach(m => {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(m.f, now + m.t);
+
+                gain.gain.setValueAtTime(0.25, now + m.t);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + m.t + m.d);
+
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(now + m.t);
+                osc.stop(now + m.t + m.d + 0.02);
+            });
+        }
+
+        // ==========================================
+        // 2. DATA 30 SOAL PILIHAN GANDA KELAS 1 (BAB 1 - BAB 3)
+        // Kalimat singkat & ramah anak kelas 1 SD
+        // ==========================================
+        const categoryMeta = {
+            "Bab 1: Aku Cinta Indonesia": {
+                icon: "🇮🇩",
+                badgeClass: "bg-rose-100 text-rose-800 border-rose-200",
+                cardClass: "bg-rose-50 border-rose-200 text-rose-800"
+            },
+            "Bab 2: Ayo Patuhi Aturan": {
+                icon: "📋",
+                badgeClass: "bg-sky-100 text-sky-800 border-sky-200",
+                cardClass: "bg-sky-50 border-sky-200 text-sky-800"
+            },
+            "Bab 3: Aku dan Teman-Temanku": {
+                icon: "🧒",
+                badgeClass: "bg-emerald-100 text-emerald-800 border-emerald-200",
+                cardClass: "bg-emerald-50 border-emerald-200 text-emerald-800"
+            },
+            "Tarik Garis (Mencocokkan)": {
+                icon: "✏️",
+                badgeClass: "bg-amber-100 text-amber-800 border-amber-200",
+                cardClass: "bg-amber-50 border-amber-200 text-amber-800"
+            }
+        };
+
+        const allQuizQuestions = [
+            // --- BAB 1: AKU CINTA INDONESIA (10 Soal) ---
+            {
+                category: "Bab 1: Aku Cinta Indonesia",
+                question: "Lambang negara Indonesia adalah ....",
+                options: ["Garuda Pancasila", "Pohon kelapa", "Harimau", "Bunga melati"],
+                correctIndex: 0,
+                explanation: "Lambang negara kita adalah Garuda Pancasila."
+            },
+            {
+                category: "Bab 1: Aku Cinta Indonesia",
+                question: "Jumlah sila pada Pancasila ada ....",
+                options: ["Lima", "Tiga", "Empat", "Enam"],
+                correctIndex: 0,
+                explanation: "Pancasila memiliki lima sila dan lima simbol."
+            },
+            {
+                category: "Bab 1: Aku Cinta Indonesia",
+                question: "Simbol sila pertama Pancasila adalah ....",
+                options: ["Bintang", "Rantai", "Pohon beringin", "Kepala banteng"],
+                correctIndex: 0,
+                explanation: "Sila pertama berbunyi Ketuhanan Yang Maha Esa simbolnya Bintang."
+            },
+            {
+                category: "Bab 1: Aku Cinta Indonesia",
+                question: "Simbol rantai melambangkan sila Pancasila yang ke- ....",
+                options: ["Dua", "Satu", "Tiga", "Lima"],
+                correctIndex: 0,
+                explanation: "Rantai adalah simbol sila kedua: Kemanusiaan yang Adil dan Beradab."
+            },
+            {
+                category: "Bab 1: Aku Cinta Indonesia",
+                question: "Simbol sila ketiga (Persatuan Indonesia) adalah ....",
+                options: ["Pohon beringin", "Bintang", "Kepala banteng", "Padi dan kapas"],
+                correctIndex: 0,
+                explanation: "Pohon beringin melambangkan sila ketiga Pancasila."
+            },
+            {
+                category: "Bab 1: Aku Cinta Indonesia",
+                question: "Kepala banteng adalah simbol sila Pancasila yang ke- ....",
+                options: ["Empat", "Satu", "Dua", "Tiga"],
+                correctIndex: 0,
+                explanation: "Kepala banteng adalah simbol sila keempat Pancasila."
+            },
+            {
+                category: "Bab 1: Aku Cinta Indonesia",
+                question: "Simbol sila kelima (Keadilan Sosial bagi Seluruh Rakyat Indonesia) adalah ....",
+                options: ["Padi dan kapas", "Rantai", "Bintang", "Pohon beringin"],
+                correctIndex: 0,
+                explanation: "Padi dan kapas melambangkan sila kelima Pancasila."
+            },
+            {
+                category: "Bab 1: Aku Cinta Indonesia",
+                question: "Berdoa sebelum belajar adalah contoh sikap sila ke- ....",
+                options: ["Satu", "Tiga", "Empat", "Lima"],
+                correctIndex: 0,
+                explanation: "Berdoa dan beribadah sesuai agama adalah pengamalan sila pertama."
+            },
+            {
+                category: "Bab 1: Aku Cinta Indonesia",
+                question: "Warna bendera negara Indonesia adalah ....",
+                options: ["Merah Putih", "Merah Kuning", "Biru Putih", "Hijau Putih"],
+                correctIndex: 0,
+                explanation: "Bendera negara kita berwarna Merah dan Putih."
+            },
+            {
+                category: "Bab 1: Aku Cinta Indonesia",
+                question: "Judul lagu kebangsaan Indonesia adalah ....",
+                options: ["Indonesia Raya", "Balonku", "Pelangi", "Cicak di Dinding"],
+                correctIndex: 0,
+                explanation: "Indonesia Raya adalah lagu kebangsaan negara Indonesia."
+            },
+
+            // --- BAB 2: AYO, PATUHI ATURAN (10 Soal) ---
+            {
+                category: "Bab 2: Ayo Patuhi Aturan",
+                question: "Aturan dibuat agar hidup kita menjadi ....",
+                options: ["Tertib dan aman", "Kacau", "Berantakan", "Susah"],
+                correctIndex: 0,
+                explanation: "Aturan membantu kita hidup tertib, aman, dan nyaman."
+            },
+            {
+                category: "Bab 2: Ayo Patuhi Aturan",
+                question: "Setelah bangun tidur di pagi hari, kita sebaiknya ....",
+                options: ["Merapikan tempat tidur", "Tidur lagi", "Menonton TV", "Bermain bola"],
+                correctIndex: 0,
+                explanation: "Merapikan tempat tidur adalah aturan baik di rumah."
+            },
+            {
+                category: "Bab 2: Ayo Patuhi Aturan",
+                question: "Sepatu yang selesai dipakai disimpan di ....",
+                options: ["Rak sepatu", "Atas meja", "Tempat tidur", "Dapur"],
+                correctIndex: 0,
+                explanation: "Menyimpan sepatu di rak membuat rumah rapi."
+            },
+            {
+                category: "Bab 2: Ayo Patuhi Aturan",
+                question: "Sebelum keluar rumah untuk bermain, kita harus ....",
+                options: ["Berpamitan kepada orang tua", "Langsung berlari", "Diam saja", "Bersembunyi"],
+                correctIndex: 0,
+                explanation: "Kita wajib berpamitan dan meminta izin kepada orang tua."
+            },
+            {
+                category: "Bab 2: Ayo Patuhi Aturan",
+                question: "Saat datang ke sekolah, kita harus datang ....",
+                options: ["Tepat waktu", "Terlambat", "Siang hari", "Sesuka hati"],
+                correctIndex: 0,
+                explanation: "Datang tepat waktu sebelum bel masuk adalah aturan di sekolah."
+            },
+            {
+                category: "Bab 2: Ayo Patuhi Aturan",
+                question: "Sampah bungkus makanan harus dibuang di ....",
+                options: ["Tempat sampah", "Laci meja", "Halaman", "Kolong kursi"],
+                correctIndex: 0,
+                explanation: "Membuang sampah pada tempatnya menjaga kebersihan sekolah."
+            },
+            {
+                category: "Bab 2: Ayo Patuhi Aturan",
+                question: "Sebelum makan, kita harus mencuci tangan memakai ....",
+                options: ["Sabun dan air bersih", "Tanah", "Tisu saja", "Kertas"],
+                correctIndex: 0,
+                explanation: "Mencuci tangan dengan sabun membuat tangan bersih dari kuman."
+            },
+            {
+                category: "Bab 2: Ayo Patuhi Aturan",
+                question: "Saat makan bersama keluarga, sikap kita harus ....",
+                options: ["Duduk dengan santun", "Berlari-lari", "Berteriak keras", "Berdiri di kursi"],
+                correctIndex: 0,
+                explanation: "Saat makan kita duduk dengan santun, berdoa, dan berbicara seperlunya."
+            },
+            {
+                category: "Bab 2: Ayo Patuhi Aturan",
+                question: "Saat bermain lompat tali bersama teman, kita harus bermain secara ....",
+                options: ["Bergiliran", "Berebut", "Bertengkar", "Curang"],
+                correctIndex: 0,
+                explanation: "Bermain secara bergiliran dan tidak menyerobot membuat permainan rukun."
+            },
+            {
+                category: "Bab 2: Ayo Patuhi Aturan",
+                question: "Permainan tradisional yang dimainkan dengan memindahkan biji secara bergantian adalah ....",
+                options: ["Congklak", "Sepak bola", "Kasti", "Petak umpet"],
+                correctIndex: 0,
+                explanation: "Congklak dimainkan dengan memindahkan biji congklak secara bergantian."
+            },
+
+            // --- BAB 3: AKU DAN TEMAN-TEMANKU (10 Soal) ---
+            {
+                category: "Bab 3: Aku dan Teman-Temanku",
+                question: "Keterangan tentang diri kita seperti nama dan hobi disebut ....",
+                options: ["Identitas diri", "Aturan", "Pelajaran", "Mainan"],
+                correctIndex: 0,
+                explanation: "Identitas diri adalah keterangan tentang diri kita."
+            },
+            {
+                category: "Bab 3: Aku dan Teman-Temanku",
+                question: "Saat berkenalan dengan teman baru, kita menggunakan kata-kata yang ....",
+                options: ["Santun", "Kasar", "Keras", "Jelek"],
+                correctIndex: 0,
+                explanation: "Saat memperkenalkan diri gunakan kata-kata yang sopan dan santun."
+            },
+            {
+                category: "Bab 3: Aku dan Teman-Temanku",
+                question: "Bentuk rambut, warna kulit, dan tinggi badan termasuk ....",
+                options: ["Ciri fisik", "Hobi", "Makanan kesukaan", "Nama panggilan"],
+                correctIndex: 0,
+                explanation: "Rambut, mata, hidung, warna kulit, dan tinggi badan adalah ciri fisik."
+            },
+            {
+                category: "Bab 3: Aku dan Teman-Temanku",
+                question: "Sebelum tidur di malam hari, kegiatan baik yang kita lakukan adalah ....",
+                options: ["Menyikat gigi dan berdoa", "Makan permen", "Bermain bola", "Menonton TV sampai pagi"],
+                correctIndex: 0,
+                explanation: "Sebelum tidur kita menyikat gigi agar bersih dan berdoa."
+            },
+            {
+                category: "Bab 3: Aku dan Teman-Temanku",
+                question: "Kegiatan yang sangat kita sukai disebut ....",
+                options: ["Hobi", "Aturan", "Tugas", "Sanksi"],
+                correctIndex: 0,
+                explanation: "Hobi adalah kegiatan yang disukai, misalnya membaca atau menggambar."
+            },
+            {
+                category: "Bab 3: Aku dan Teman-Temanku",
+                question: "Sunda, Jawa, Bali, dan Dayak adalah contoh keragaman ....",
+                options: ["Suku bangsa", "Alat tulis", "Buah-buahan", "Kendaraan"],
+                correctIndex: 0,
+                explanation: "Indonesia memiliki banyak suku bangsa seperti Sunda, Jawa, Bali, Dayak, dan Bugis."
+            },
+            {
+                category: "Bab 3: Aku dan Teman-Temanku",
+                question: "Jika ada teman yang ciri fisiknya berbeda dengan kita, kita tidak boleh ....",
+                options: ["Mengejek", "Berteman", "Menolong", "Menyapa"],
+                correctIndex: 0,
+                explanation: "Kita tidak boleh mengejek atau merendahkan siapa pun."
+            },
+            {
+                category: "Bab 3: Aku dan Teman-Temanku",
+                question: "Walaupun berbeda hobi dan suku, dengan teman kita harus hidup ....",
+                options: ["Rukun", "Bermusuhan", "Bertengkar", "Sombong"],
+                correctIndex: 0,
+                explanation: "Perbedaan bukan alasan bertengkar; kita harus hidup rukun."
+            },
+            {
+                category: "Bab 3: Aku dan Teman-Temanku",
+                question: "Saat bermain bersama di sekolah, kita harus bermain tanpa ....",
+                options: ["Membeda-bedakan teman", "Tertawa senang", "Bergantian", "Berbagi"],
+                correctIndex: 0,
+                explanation: "Kita bermain bersama semua teman tanpa membeda-bedakan."
+            },
+            {
+                category: "Bab 3: Aku dan Teman-Temanku",
+                question: "Jika teman terjatuh saat bermain, sikap kita sebaiknya ....",
+                options: ["Segera menolongnya", "Menertawakannya", "Membiarkannya", "Berlari pergi"],
+                correctIndex: 0,
+                explanation: "Saling membantu dan menyayangi teman adalah sikap terpuji."
+            }
+        ];
+
+        // ==========================================
+        // 3. LOGIKA KUIS PILIHAN GANDA (OPSI RANDOM A, B, C, D)
+        // ==========================================
+        let selectedCategory = 'ALL';
+        let activeQuestions = [];
+        let currentQuestionIndex = 0;
+        let correctCount = 0;
+        let isAnswered = false;
+        let userAnswers = [];
+        let isCombined40Mode = false;
+
+        const letters = ['A', 'B', 'C', 'D'];
+
+        function shuffleArray(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        function prepareShuffledQuestion(rawQuestion) {
+            const correctOptionText = rawQuestion.options[rawQuestion.correctIndex];
+            const shuffledOptions = shuffleArray(rawQuestion.options);
+            const newCorrectIndex = shuffledOptions.indexOf(correctOptionText);
+            return {
+                ...rawQuestion,
+                options: shuffledOptions,
+                correctIndex: newCorrectIndex
+            };
+        }
+
+        function selectCategory(cat, btnElement) {
+            selectedCategory = cat;
+            const allBtns = document.querySelectorAll('.cat-choice-btn');
+            allBtns.forEach(b => {
+                b.className = "cat-choice-btn px-3 py-2 sm:p-2.5 rounded-xl border-2 border-slate-200 bg-white hover:bg-rose-50 text-slate-700 font-bold text-xs sm:text-sm flex items-center justify-between cursor-pointer transition-all";
+                if (b.dataset.fullWidth === "true") {
+                    b.classList.add('sm:col-span-2');
+                }
+                const badge = b.querySelector('span:last-child');
+                if (badge) {
+                    badge.className = "bg-slate-100 text-slate-600 px-2 py-0.5 rounded-md text-[11px] shrink-0 ml-1";
+                }
+            });
+
+            btnElement.className = "cat-choice-btn active-cat px-3 py-2 sm:p-2.5 rounded-xl border-2 border-rose-500 bg-rose-50 text-rose-900 font-bold text-xs sm:text-sm flex items-center justify-between cursor-pointer transition-all";
+            if (btnElement.dataset.fullWidth === "true") {
+                btnElement.classList.add('sm:col-span-2');
+            }
+            const activeBadge = btnElement.querySelector('span:last-child');
+            if (activeBadge) {
+                activeBadge.className = "bg-rose-600 text-white px-2 py-0.5 rounded-md text-[11px] shrink-0 ml-1";
+            }
+        }
+
+        function startQuiz() {
+            initAudio();
+            document.getElementById('start-screen').classList.add('hidden');
+            document.getElementById('result-screen').classList.add('hidden');
+            isCombined40Mode = (selectedCategory === 'ALL');
+
+            if (selectedCategory === 'MATCHING') {
+                document.getElementById('quiz-screen').classList.add('hidden');
+                document.getElementById('matching-screen').classList.remove('hidden');
+                startMatchingGame(false);
+                return;
+            }
+
+            if (selectedCategory === 'ALL') {
+                activeQuestions = allQuizQuestions.map(prepareShuffledQuestion);
+            } else {
+                activeQuestions = allQuizQuestions
+                    .filter(q => q.category === selectedCategory)
+                    .map(prepareShuffledQuestion);
+            }
+
+            currentQuestionIndex = 0;
+            correctCount = 0;
+            isAnswered = false;
+            userAnswers = [];
+
+            document.getElementById('total-questions').textContent = isCombined40Mode ? 40 : activeQuestions.length;
+            document.getElementById('matching-screen').classList.add('hidden');
+            document.getElementById('quiz-screen').classList.remove('hidden');
+
+            renderQuestion();
+        }
+
+        function renderQuestion() {
+            isAnswered = false;
+            const q = activeQuestions[currentQuestionIndex];
+            const totalForScore = isCombined40Mode ? 40 : activeQuestions.length;
+
+            document.getElementById('question-number').textContent = currentQuestionIndex + 1;
+            const currentScore = Math.round((correctCount / totalForScore) * 100);
+            document.getElementById('current-score').textContent = currentScore;
+
+            const meta = categoryMeta[q.category] || { icon: "📘", badgeClass: "bg-sky-100 text-sky-800 border-sky-200" };
+            const catBadge = document.getElementById('category-badge');
+            catBadge.textContent = `${meta.icon} ${q.category}`;
+            catBadge.className = `${meta.badgeClass} font-display font-bold px-2.5 py-1 rounded-xl border text-[11px] sm:text-xs truncate`;
+
+            const progressPercent = ((currentQuestionIndex + 1) / totalForScore) * 100;
+            document.getElementById('progress-bar').style.width = `${progressPercent}%`;
+
+            document.getElementById('question-text').textContent = q.question;
+
+            document.getElementById('feedback-box').classList.add('hidden');
+            document.getElementById('next-btn').classList.add('hidden');
+
+            const optionsContainer = document.getElementById('options-container');
+            optionsContainer.innerHTML = '';
+
+            q.options.forEach((optionText, idx) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.onclick = () => selectAnswer(idx);
+                btn.id = `option-btn-${idx}`;
+                btn.className = `btn-3d w-full text-left px-3 py-2.5 sm:p-3 rounded-xl sm:rounded-2xl border-2 border-slate-200 bg-white hover:bg-sky-50 hover:border-sky-400 transition-all flex items-center gap-3 cursor-pointer group`;
+
+                btn.innerHTML = `
+                    <span id="badge-${idx}" class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-sky-100 group-hover:bg-sky-500 group-hover:text-white text-sky-800 font-display font-bold text-sm sm:text-base flex items-center justify-center shrink-0 transition-colors">
+                        ${letters[idx]}
+                    </span>
+                    <span class="font-bold text-slate-700 text-sm sm:text-base leading-snug">
+                        ${optionText}
+                    </span>
+                `;
+                optionsContainer.appendChild(btn);
+            });
+        }
+
+        function selectAnswer(selectedIndex) {
+            if (isAnswered) return;
+            isAnswered = true;
+
+            const q = activeQuestions[currentQuestionIndex];
+            const isCorrect = selectedIndex === q.correctIndex;
+            const quizScreen = document.getElementById('quiz-screen');
+            const feedbackBox = document.getElementById('feedback-box');
+            const feedbackEmoji = document.getElementById('feedback-emoji');
+            const feedbackTitle = document.getElementById('feedback-title');
+            const feedbackExplanation = document.getElementById('feedback-explanation');
+
+            userAnswers.push({
+                category: q.category,
+                question: q.question,
+                selected: q.options[selectedIndex],
+                correct: q.options[q.correctIndex],
+                isCorrect: isCorrect,
+                explanation: q.explanation
+            });
+
+            for (let i = 0; i < q.options.length; i++) {
+                const btn = document.getElementById(`option-btn-${i}`);
+                const badge = document.getElementById(`badge-${i}`);
+                btn.disabled = true;
+                btn.classList.remove('hover:bg-sky-50', 'hover:border-sky-400', 'cursor-pointer');
+                btn.classList.add('cursor-default');
+
+                if (i === q.correctIndex) {
+                    btn.classList.remove('border-slate-200', 'bg-white');
+                    btn.classList.add('border-emerald-500', 'bg-emerald-50');
+                    badge.classList.remove('bg-sky-100', 'text-sky-800');
+                    badge.classList.add('bg-emerald-500', 'text-white');
+                    badge.textContent = '✓';
+                } else if (i === selectedIndex && !isCorrect) {
+                    btn.classList.remove('border-slate-200', 'bg-white');
+                    btn.classList.add('border-rose-500', 'bg-rose-50');
+                    badge.classList.remove('bg-sky-100', 'text-sky-800');
+                    badge.classList.add('bg-rose-500', 'text-white');
+                    badge.textContent = '✗';
+                } else {
+                    btn.classList.add('opacity-50');
+                }
+            }
+
+            if (isCorrect) {
+                correctCount++;
+                const totalForScore = isCombined40Mode ? 40 : activeQuestions.length;
+                const currentScore = Math.round((correctCount / totalForScore) * 100);
+                document.getElementById('current-score').textContent = currentScore;
+
+                playCorrectSound();
+                if (typeof confetti === 'function') {
+                    confetti({
+                        particleCount: 50,
+                        spread: 60,
+                        origin: { y: 0.7 }
+                    });
+                }
+
+                feedbackBox.className = "rounded-xl sm:rounded-2xl px-3 py-2 sm:p-3 mb-2 border-2 border-emerald-400 bg-emerald-50 text-emerald-900 animate-pop";
+                feedbackEmoji.textContent = "🎉";
+                feedbackTitle.textContent = "Hebat! Jawabanmu Benar!";
+                feedbackTitle.className = "font-display text-xs sm:text-base font-bold text-emerald-700 leading-tight";
+            } else {
+                playWrongSound();
+
+                quizScreen.classList.remove('animate-shake');
+                void quizScreen.offsetWidth;
+                quizScreen.classList.add('animate-shake');
+
+                feedbackBox.className = "rounded-xl sm:rounded-2xl px-3 py-2 sm:p-3 mb-2 border-2 border-rose-400 bg-rose-50 text-rose-900 animate-pop";
+                feedbackEmoji.textContent = "🙊";
+                feedbackTitle.textContent = `Tet-tot! Jawaban tepat: ${letters[q.correctIndex]}`;
+                feedbackTitle.className = "font-display text-xs sm:text-base font-bold text-rose-700 leading-tight";
+            }
+
+            feedbackExplanation.textContent = q.explanation;
+            feedbackBox.classList.remove('hidden');
+
+            const nextBtn = document.getElementById('next-btn');
+            if (currentQuestionIndex === activeQuestions.length - 1) {
+                nextBtn.textContent = isCombined40Mode
+                    ? "✏️ Lanjut Soal 31-40 (Tarik Garis) ➡️"
+                    : "🏆 Lihat Nilai";
+            } else {
+                nextBtn.textContent = "Lanjut ➡️";
+            }
+            nextBtn.classList.remove('hidden');
+        }
+
+        function nextQuestion() {
+            currentQuestionIndex++;
+            if (currentQuestionIndex < activeQuestions.length) {
+                renderQuestion();
+            } else if (isCombined40Mode) {
+                document.getElementById('quiz-screen').classList.add('hidden');
+                document.getElementById('matching-screen').classList.remove('hidden');
+                startMatchingGame(true);
+            } else {
+                showResult();
+            }
+        }
+
+        function showResult() {
+            document.getElementById('quiz-screen').classList.add('hidden');
+            document.getElementById('matching-screen').classList.add('hidden');
+            document.getElementById('result-screen').classList.remove('hidden');
+
+            const total = activeQuestions.length;
+            const wrongCount = total - correctCount;
+            const finalScore = Math.round((correctCount / total) * 100);
+
+            document.getElementById('final-score').textContent = finalScore;
+            document.getElementById('final-correct').textContent = correctCount;
+            document.getElementById('final-wrong').textContent = wrongCount;
+
+            const badge = document.getElementById('result-badge');
+            const stars = document.getElementById('stars-container');
+            const predicate = document.getElementById('result-predicate');
+
+            if (finalScore >= 90) {
+                badge.textContent = "🏆";
+                stars.textContent = "⭐⭐⭐";
+                predicate.textContent = "Luar Biasa! Anak Indonesia Hebat!";
+                playFinishFanfare();
+                if (typeof confetti === 'function') {
+                    confetti({ particleCount: 90, spread: 80, origin: { y: 0.6 } });
+                }
+            } else if (finalScore >= 70) {
+                badge.textContent = "🥇";
+                stars.textContent = "⭐⭐";
+                predicate.textContent = "Bagus Sekali! Terus Belajar Ya!";
+                playFinishFanfare();
+            } else {
+                badge.textContent = "📖";
+                stars.textContent = "⭐";
+                predicate.textContent = "Semangat! Ayo Coba Lagi!";
+                playCorrectSound();
+            }
+
+            const breakdownEl = document.getElementById('category-breakdown');
+            breakdownEl.innerHTML = '';
+            const categoriesInQuiz = [...new Set(activeQuestions.map(q => q.category))];
+
+            categoriesInQuiz.forEach(catName => {
+                const catTotal = userAnswers.filter(a => a.category === catName).length;
+                const catCorrect = userAnswers.filter(a => a.category === catName && a.isCorrect).length;
+                const meta = categoryMeta[catName] || { icon: "📘", cardClass: "bg-slate-50 border-slate-200 text-slate-800" };
+
+                const card = document.createElement('div');
+                card.className = `${meta.cardClass} border rounded-xl px-2 py-1.5 flex items-center justify-between gap-1.5 min-w-0`;
+                card.innerHTML = `
+                    <div class="flex items-center gap-1 text-left min-w-0">
+                        <span class="text-sm sm:text-base shrink-0">${meta.icon}</span>
+                        <p class="font-display font-bold text-slate-800 text-[10px] sm:text-xs truncate">${catName}</p>
+                    </div>
+                    <span class="font-display font-bold text-xs sm:text-sm bg-white px-1.5 py-0.5 rounded-lg border border-slate-200 shrink-0">
+                        ${catCorrect}/${catTotal}
+                    </span>
+                `;
+                breakdownEl.appendChild(card);
+            });
+
+            const reviewList = document.getElementById('review-list');
+            reviewList.innerHTML = '';
+
+            userAnswers.forEach((item, index) => {
+                const card = document.createElement('div');
+                card.className = `p-2.5 rounded-xl border ${item.isCorrect ? 'bg-emerald-50/70 border-emerald-200' : 'bg-rose-50/70 border-rose-200'}`;
+                card.innerHTML = `
+                    <div class="flex items-start justify-between gap-2 mb-1">
+                        <span class="font-bold text-xs text-slate-800">
+                            ${index + 1}. ${item.question}
+                        </span>
+                        <span class="shrink-0 text-[10px] font-bold px-2 py-0.5 rounded-md ${item.isCorrect ? 'bg-emerald-200 text-emerald-900' : 'bg-rose-200 text-rose-900'}">
+                            ${item.isCorrect ? '✓ Benar' : '✗ Salah'}
+                        </span>
+                    </div>
+                    <p class="text-[11px] text-slate-600">
+                        Jawabanmu: <strong class="${item.isCorrect ? 'text-emerald-700' : 'text-rose-700'}">${item.selected}</strong>
+                        ${!item.isCorrect ? ` | Benar: <strong class="text-emerald-700">${item.correct}</strong>` : ''}
+                    </p>
+                `;
+                reviewList.appendChild(card);
+            });
+        }
+
+        function restartQuiz() {
+            document.getElementById('result-screen').classList.add('hidden');
+            document.getElementById('matching-screen').classList.add('hidden');
+            document.getElementById('start-screen').classList.remove('hidden');
+        }
+
+        // ==========================================
+        // 4. LOGIKA PERMAINAN TARIK GARIS (10 SOAL)
+        // ==========================================
+        const matchingRoundsData = [
+            // Ronde 1 (5 Soal: Simbol Pancasila & Indonesia)
+            [
+                { id: 1, category: "Bab 1: Aku Cinta Indonesia", left: "⭐ Simbol sila ke-1", right: "Bintang" },
+                { id: 2, category: "Bab 1: Aku Cinta Indonesia", left: "⛓️ Simbol sila ke-2", right: "Rantai" },
+                { id: 3, category: "Bab 1: Aku Cinta Indonesia", left: "🌳 Simbol sila ke-3", right: "Pohon beringin" },
+                { id: 4, category: "Bab 1: Aku Cinta Indonesia", left: "🐂 Simbol sila ke-4", right: "Kepala banteng" },
+                { id: 5, category: "Bab 1: Aku Cinta Indonesia", left: "🌾 Simbol sila ke-5", right: "Padi dan kapas" }
+            ],
+            // Ronde 2 (5 Soal: Aturan & Keragaman)
+            [
+                { id: 6, category: "Bab 1: Aku Cinta Indonesia", left: "🇮🇩 Bendera Indonesia", right: "Merah Putih" },
+                { id: 7, category: "Bab 1: Aku Cinta Indonesia", left: "🎵 Lagu kebangsaan kita", right: "Indonesia Raya" },
+                { id: 8, category: "Bab 2: Ayo Patuhi Aturan", left: "🧼 Sebelum makan kita", right: "Cuci tangan" },
+                { id: 9, category: "Bab 2: Ayo Patuhi Aturan", left: "🗑️ Membuang sampah di", right: "Tempat sampah" },
+                { id: 10, category: "Bab 3: Aku dan Teman-Temanku", left: "🤝 Kepada teman berbeda kita", right: "Saling menghargai" }
+            ]
+        ];
+
+        const lineColors = ['#10B981', '#0EA5E9', '#F59E0B', '#8B5CF6', '#EC4899'];
+        let currentMatchRound = 0;
+        let matchedPairsCount = 0;
+        let totalMatchedCorrect = 0;
+        let roundConnections = [];
+        let activeDrag = null;
+        let selectedLeftId = null;
+
+        function startMatchingGame(continueFromQuiz = false) {
+            currentMatchRound = 0;
+            totalMatchedCorrect = continueFromQuiz ? correctCount : 0;
+            if (!continueFromQuiz) {
+                userAnswers = [];
+                activeQuestions = matchingRoundsData.flat().map(item => ({
+                    category: "Tarik Garis (Mencocokkan)",
+                    question: `${item.left} ➡️ ${item.right}`
+                }));
+            } else {
+                activeQuestions = [
+                    ...activeQuestions,
+                    ...matchingRoundsData.flat().map(item => ({
+                        category: "Tarik Garis (Mencocokkan)",
+                        question: `${item.left} ➡️ ${item.right}`
+                    }))
+                ];
+            }
+            renderMatchingRound();
+        }
+
+        function renderMatchingRound() {
+            matchedPairsCount = 0;
+            roundConnections = [];
+            selectedLeftId = null;
+            activeDrag = null;
+
+            const pairs = matchingRoundsData[currentMatchRound];
+            const shuffledRight = shuffleArray(pairs);
+
+            const totalForScore = isCombined40Mode ? 40 : 10;
+            document.getElementById('match-round').textContent = currentMatchRound + 1;
+            document.getElementById('match-score').textContent = Math.round((totalMatchedCorrect / totalForScore) * 100);
+            document.getElementById('match-next-btn').classList.add('hidden');
+            document.getElementById('match-instruction').textContent = isCombined40Mode
+                ? `Soal ${31 + currentMatchRound * 5}–${35 + currentMatchRound * 5}: Tarik garis dari kiri ke kanan!`
+                : "Tarik garis dari bulatan kiri ke bulatan kanan yang tepat!";
+
+            const leftCol = document.getElementById('match-left-col');
+            const rightCol = document.getElementById('match-right-col');
+            leftCol.innerHTML = '';
+            rightCol.innerHTML = '';
+
+            pairs.forEach((item, index) => {
+                const leftEl = document.createElement('div');
+                leftEl.id = `match-left-${item.id}`;
+                leftEl.dataset.id = item.id;
+                leftEl.dataset.color = lineColors[index % lineColors.length];
+                leftEl.className = "match-left-item relative bg-sky-50 hover:bg-sky-100 border-2 border-sky-300 rounded-xl sm:rounded-2xl px-2.5 py-2 sm:p-3 flex items-center justify-between gap-2 cursor-grab active:cursor-grabbing shadow-sm transition-all";
+                leftEl.innerHTML = `
+                    <span class="font-bold text-slate-800 text-xs sm:text-sm leading-tight">${item.left}</span>
+                    <span id="dot-left-${item.id}" class="w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-sky-500 border-2 border-white shadow shrink-0"></span>
+                `;
+                leftEl.addEventListener('pointerdown', (e) => handleLeftPointerDown(e, item.id));
+                leftCol.appendChild(leftEl);
+            });
+
+            shuffledRight.forEach((item) => {
+                const rightEl = document.createElement('div');
+                rightEl.id = `match-right-${item.id}`;
+                rightEl.dataset.id = item.id;
+                rightEl.className = "match-right-item relative bg-amber-50 hover:bg-amber-100 border-2 border-amber-300 rounded-xl sm:rounded-2xl px-2.5 py-2 sm:p-3 flex items-center gap-2 cursor-pointer shadow-sm transition-all";
+                rightEl.innerHTML = `
+                    <span id="dot-right-${item.id}" class="w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-amber-500 border-2 border-white shadow shrink-0"></span>
+                    <span class="font-bold text-slate-800 text-xs sm:text-sm leading-tight">${item.right}</span>
+                `;
+                rightEl.addEventListener('click', () => handleRightClickFallback(item.id));
+                rightCol.appendChild(rightEl);
+            });
+
+            redrawMatchingLines();
+        }
+
+        function getDotCenter(dotEl) {
+            const boardRect = document.getElementById('matching-board').getBoundingClientRect();
+            const dotRect = dotEl.getBoundingClientRect();
+            return {
+                x: dotRect.left + dotRect.width / 2 - boardRect.left,
+                y: dotRect.top + dotRect.height / 2 - boardRect.top
+            };
+        }
+
+        function handleLeftPointerDown(e, leftId) {
+            const leftEl = document.getElementById(`match-left-${leftId}`);
+            if (!leftEl || leftEl.dataset.matched === "true") return;
+
+            initAudio();
+            e.preventDefault();
+
+            document.querySelectorAll('.match-left-item').forEach(el => {
+                if (el.dataset.matched !== "true") {
+                    el.classList.remove('ring-4', 'ring-sky-300');
+                }
+            });
+            leftEl.classList.add('ring-4', 'ring-sky-300');
+            selectedLeftId = leftId;
+
+            const dotEl = document.getElementById(`dot-left-${leftId}`);
+            const startPos = getDotCenter(dotEl);
+            activeDrag = {
+                leftId: leftId,
+                startX: startPos.x,
+                startY: startPos.y,
+                currX: startPos.x,
+                currY: startPos.y,
+                color: leftEl.dataset.color
+            };
+
+            window.addEventListener('pointermove', handleWindowPointerMove);
+            window.addEventListener('pointerup', handleWindowPointerUp);
+            redrawMatchingLines();
+        }
+
+        function handleWindowPointerMove(e) {
+            if (!activeDrag) return;
+            const boardRect = document.getElementById('matching-board').getBoundingClientRect();
+            activeDrag.currX = e.clientX - boardRect.left;
+            activeDrag.currY = e.clientY - boardRect.top;
+            redrawMatchingLines();
+        }
+
+        function handleWindowPointerUp(e) {
+            if (!activeDrag) return;
+            window.removeEventListener('pointermove', handleWindowPointerMove);
+            window.removeEventListener('pointerup', handleWindowPointerUp);
+
+            const targetEl = document.elementFromPoint(e.clientX, e.clientY);
+            const rightCard = targetEl ? targetEl.closest('.match-right-item') : null;
+
+            if (rightCard && rightCard.dataset.matched !== "true") {
+                const rightId = parseInt(rightCard.dataset.id, 10);
+                evaluateMatchPair(activeDrag.leftId, rightId, activeDrag.color);
+            }
+
+            activeDrag = null;
+            redrawMatchingLines();
+        }
+
+        function handleRightClickFallback(rightId) {
+            if (selectedLeftId === null) return;
+            const rightCard = document.getElementById(`match-right-${rightId}`);
+            const leftCard = document.getElementById(`match-left-${selectedLeftId}`);
+            if (!rightCard || !leftCard || rightCard.dataset.matched === "true" || leftCard.dataset.matched === "true") return;
+
+            evaluateMatchPair(selectedLeftId, rightId, leftCard.dataset.color);
+        }
+
+        function evaluateMatchPair(leftId, rightId, color) {
+            const leftCard = document.getElementById(`match-left-${leftId}`);
+            const rightCard = document.getElementById(`match-right-${rightId}`);
+
+            if (leftId === rightId) {
+                leftCard.dataset.matched = "true";
+                rightCard.dataset.matched = "true";
+                selectedLeftId = null;
+
+                leftCard.className = "match-left-item relative bg-emerald-50 border-2 border-emerald-500 rounded-xl sm:rounded-2xl px-2.5 py-2 sm:p-3 flex items-center justify-between gap-2 opacity-90";
+                rightCard.className = "match-right-item relative bg-emerald-50 border-2 border-emerald-500 rounded-xl sm:rounded-2xl px-2.5 py-2 sm:p-3 flex items-center gap-2 opacity-90";
+
+                const dotL = document.getElementById(`dot-left-${leftId}`);
+                const dotR = document.getElementById(`dot-right-${rightId}`);
+                dotL.className = "w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-emerald-500 border-2 border-white shadow shrink-0";
+                dotR.className = "w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-emerald-500 border-2 border-white shadow shrink-0";
+
+                roundConnections.push({ leftId, rightId, color });
+                matchedPairsCount++;
+                totalMatchedCorrect++;
+                const totalForScore = isCombined40Mode ? 40 : 10;
+                document.getElementById('match-score').textContent = Math.round((totalMatchedCorrect / totalForScore) * 100);
+
+                const pairObj = matchingRoundsData[currentMatchRound].find(p => p.id === leftId);
+                if (pairObj) {
+                    userAnswers.push({
+                        category: "Tarik Garis (Mencocokkan)",
+                        question: pairObj.left,
+                        selected: pairObj.right,
+                        correct: pairObj.right,
+                        isCorrect: true
+                    });
+                }
+
+                playCorrectSound();
+                if (typeof confetti === 'function') {
+                    confetti({ particleCount: 35, spread: 50, origin: { y: 0.7 } });
+                }
+
+                if (matchedPairsCount === matchingRoundsData[currentMatchRound].length) {
+                    document.getElementById('match-instruction').textContent = "🎉 Hebat! Semua garis sudah terpasang dengan benar!";
+                    const nextBtn = document.getElementById('match-next-btn');
+                    const nextRoundLabel = isCombined40Mode
+                        ? "Lanjut Ronde 2 (Soal 36-40) ➡️"
+                        : "Lanjut Ronde 2 (Soal 6-10) ➡️";
+                    nextBtn.textContent = (currentMatchRound === matchingRoundsData.length - 1)
+                        ? "🏆 Lihat Nilai Akhir"
+                        : nextRoundLabel;
+                    nextBtn.classList.remove('hidden');
+                }
+            } else {
+                playWrongSound();
+                const board = document.getElementById('matching-board');
+                board.classList.remove('animate-shake');
+                void board.offsetWidth;
+                board.classList.add('animate-shake');
+
+                rightCard.classList.add('border-rose-500', 'bg-rose-50');
+                setTimeout(() => {
+                    if (rightCard.dataset.matched !== "true") {
+                        rightCard.classList.remove('border-rose-500', 'bg-rose-50');
+                    }
+                }, 500);
+            }
+
+            redrawMatchingLines();
+        }
+
+        function redrawMatchingLines() {
+            const svg = document.getElementById('matching-svg');
+            if (!svg) return;
+            svg.innerHTML = '';
+
+            roundConnections.forEach(conn => {
+                const dotL = document.getElementById(`dot-left-${conn.leftId}`);
+                const dotR = document.getElementById(`dot-right-${conn.rightId}`);
+                if (dotL && dotR) {
+                    const p1 = getDotCenter(dotL);
+                    const p2 = getDotCenter(dotR);
+                    const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+                    const midX = (p1.x + p2.x) / 2;
+                    path.setAttribute('d', `M ${p1.x} ${p1.y} C ${midX} ${p1.y}, ${midX} ${p2.y}, ${p2.x} ${p2.y}`);
+                    path.setAttribute('stroke', conn.color);
+                    path.setAttribute('stroke-width', '4');
+                    path.setAttribute('stroke-linecap', 'round');
+                    path.setAttribute('fill', 'none');
+                    svg.appendChild(path);
+                }
+            });
+
+            if (activeDrag) {
+                const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+                const midX = (activeDrag.startX + activeDrag.currX) / 2;
+                path.setAttribute('d', `M ${activeDrag.startX} ${activeDrag.startY} C ${midX} ${activeDrag.startY}, ${midX} ${activeDrag.currY}, ${activeDrag.currX} ${activeDrag.currY}`);
+                path.setAttribute('stroke', activeDrag.color);
+                path.setAttribute('stroke-width', '4');
+                path.setAttribute('stroke-dasharray', '6,4');
+                path.setAttribute('stroke-linecap', 'round');
+                path.setAttribute('fill', 'none');
+                svg.appendChild(path);
+            }
+        }
+
+        function nextMatchingRound() {
+            currentMatchRound++;
+            if (currentMatchRound < matchingRoundsData.length) {
+                renderMatchingRound();
+            } else {
+                correctCount = totalMatchedCorrect;
+                showResult();
+            }
+        }
+
+        window.addEventListener('resize', () => {
+            if (!document.getElementById('matching-screen').classList.contains('hidden')) {
+                redrawMatchingLines();
+            }
+        });
+    </script>
+</body>
+</html>

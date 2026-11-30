@@ -1,0 +1,1632 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kuis Pendidikan Pancasila Kelas 3 SD (60 Soal)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Fredoka & Nunito ramah anak -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Canvas Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <style>
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: linear-gradient(135deg, #FEE2E2 0%, #FEF3C7 50%, #E0F2FE 100%);
+            height: 100vh;
+            height: 100dvh;
+            overflow: hidden;
+        }
+
+        h1, h2, h3, .font-display {
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            15%, 45%, 75% { transform: translateX(-8px); }
+            30%, 60%, 90% { transform: translateX(8px); }
+        }
+        .animate-shake {
+            animation: shake 0.45s cubic-bezier(.36,.07,.19,.97) both;
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0.95); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .animate-pop {
+            animation: popIn 0.25s ease-out forwards;
+        }
+
+        .btn-3d {
+            transition: all 0.12s ease;
+            box-shadow: 0 3px 0 rgba(0, 0, 0, 0.12);
+        }
+        .btn-3d:active:not(:disabled) {
+            transform: translateY(2px);
+            box-shadow: 0 1px 0 rgba(0, 0, 0, 0.12);
+        }
+
+        .bg-pattern {
+            background-image: radial-gradient(#EF4444 1.5px, transparent 1.5px), radial-gradient(#F59E0B 1.5px, #ffffff00 1.5px);
+            background-size: 40px 40px;
+            background-position: 0 0, 20px 20px;
+        }
+
+        .thin-scroll::-webkit-scrollbar {
+            width: 5px;
+        }
+        .thin-scroll::-webkit-scrollbar-thumb {
+            background-color: #cbd5e1;
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+<body class="bg-pattern text-slate-800 flex flex-col items-center justify-between p-2 sm:p-4 select-none">
+
+    <!-- Header Kompak -->
+    <header class="w-full max-w-3xl shrink-0 bg-white/95 backdrop-blur-md rounded-2xl sm:rounded-3xl shadow-md border-2 sm:border-4 border-rose-300 px-2.5 py-2 sm:p-3.5 mb-2 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2 sm:gap-3 min-w-0">
+            <div class="w-9 h-9 sm:w-11 sm:h-11 shrink-0 rounded-xl sm:rounded-2xl bg-gradient-to-tr from-rose-500 to-amber-500 flex items-center justify-center text-white text-lg sm:text-2xl shadow-sm">
+                🇮🇩
+            </div>
+            <div class="truncate">
+                <span class="block text-[10px] sm:text-xs font-extrabold uppercase tracking-wider text-rose-600 leading-none">Pendidikan Pancasila • Kelas 3 SD</span>
+                <h1 class="text-sm sm:text-lg font-bold text-slate-800 truncate">Aku Anak Indonesia & Aturan (70 Soal)</h1>
+            </div>
+        </div>
+
+        <!-- Tombol Audio -->
+        <div class="flex items-center gap-1 sm:gap-2 shrink-0">
+            <button onclick="playCorrectSound()" title="Suara Benar" class="btn-3d bg-emerald-100 hover:bg-emerald-200 text-emerald-800 border-2 border-emerald-300 text-xs font-bold px-2 py-1.5 sm:px-2.5 sm:py-2 rounded-xl flex items-center gap-1">
+                <span>🎵</span> <span class="hidden md:inline">Tes Benar</span>
+            </button>
+            <button onclick="playWrongSound()" title="Suara Salah" class="btn-3d bg-rose-100 hover:bg-rose-200 text-rose-800 border-2 border-rose-300 text-xs font-bold px-2 py-1.5 sm:px-2.5 sm:py-2 rounded-xl flex items-center gap-1">
+                <span>📢</span> <span class="hidden md:inline">Tes Salah</span>
+            </button>
+            <button id="mute-btn" onclick="toggleMute()" class="btn-3d bg-amber-300 hover:bg-amber-400 text-amber-950 border-2 border-amber-500 text-xs font-bold px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-xl flex items-center gap-1">
+                <span id="mute-icon">🔊</span>
+                <span id="mute-text" class="hidden sm:inline">Aktif</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Kontainer Utama 1 Layar Penuh -->
+    <main id="app-container" class="w-full max-w-3xl flex-1 min-h-0 flex flex-col justify-center overflow-hidden">
+
+        <!-- 1. LAYAR MULAI -->
+        <section id="start-screen" class="w-full h-full max-h-full bg-white rounded-2xl sm:rounded-3xl shadow-xl border-2 sm:border-4 border-amber-300 p-3.5 sm:p-6 flex flex-col justify-between text-center animate-pop overflow-hidden">
+            <div class="shrink-0">
+                <div class="inline-flex items-center justify-center gap-2 px-4 h-11 sm:h-14 rounded-full bg-rose-100 border-2 sm:border-4 border-rose-300 text-xl sm:text-3xl mb-1.5 shadow-inner">
+                    <span>🇮🇩</span>
+                    <span>🦅</span>
+                    <span>📜</span>
+                </div>
+                <h2 class="text-lg sm:text-2xl font-bold text-slate-800 leading-tight">
+                    Kuis Seru <span class="text-rose-600">Pendidikan Pancasila</span>
+                </h2>
+                <p class="text-slate-600 text-xs sm:text-sm max-w-xl mx-auto mt-0.5">
+                    Pilih 1 sub-materi, kalimat rumpang, atau <strong>Semua Lengkap (70 Soal)</strong>:
+                </p>
+            </div>
+
+            <!-- Pilihan Kategori -->
+            <div class="w-full max-w-2xl mx-auto my-auto py-1 text-left">
+                <div id="category-selector" class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 sm:gap-2">
+                    <button type="button" onclick="selectCategory('ALL', this)" class="cat-choice-btn active-cat px-3 py-2 sm:p-2 rounded-xl border-2 border-rose-500 bg-rose-50 text-rose-900 font-bold text-xs sm:text-sm flex items-center justify-between cursor-pointer transition-all">
+                        <span class="truncate">🌟 Semua Lengkap (PG + Rumpang)</span>
+                        <span class="bg-rose-600 text-white px-2 py-0.5 rounded-md text-[11px] shrink-0 ml-1">70 Soal</span>
+                    </button>
+                    <button type="button" onclick="selectCategory('Identitas Diri & Anak Indonesia', this)" class="cat-choice-btn px-3 py-2 sm:p-2 rounded-xl border-2 border-slate-200 bg-white hover:bg-rose-50 text-slate-700 font-bold text-xs sm:text-sm flex items-center justify-between cursor-pointer transition-all">
+                        <span class="truncate">🧒 Identitas Diri & Anak Indonesia</span>
+                        <span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded-md text-[11px] shrink-0 ml-1">10 Soal</span>
+                    </button>
+                    <button type="button" onclick="selectCategory('Toleransi & Bhinneka Tunggal Ika', this)" class="cat-choice-btn px-3 py-2 sm:p-2 rounded-xl border-2 border-slate-200 bg-white hover:bg-rose-50 text-slate-700 font-bold text-xs sm:text-sm flex items-center justify-between cursor-pointer transition-all">
+                        <span class="truncate">🤝 Toleransi & Bhinneka Tunggal Ika</span>
+                        <span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded-md text-[11px] shrink-0 ml-1">10 Soal</span>
+                    </button>
+                    <button type="button" onclick="selectCategory('Lingkungan Tempat Tinggal & NKRI', this)" class="cat-choice-btn px-3 py-2 sm:p-2 rounded-xl border-2 border-slate-200 bg-white hover:bg-rose-50 text-slate-700 font-bold text-xs sm:text-sm flex items-center justify-between cursor-pointer transition-all">
+                        <span class="truncate">🗺️ Lingkungan & Wilayah NKRI</span>
+                        <span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded-md text-[11px] shrink-0 ml-1">10 Soal</span>
+                    </button>
+                    <button type="button" onclick="selectCategory('Aturan Tertulis & Tidak Tertulis', this)" class="cat-choice-btn px-3 py-2 sm:p-2 rounded-xl border-2 border-slate-200 bg-white hover:bg-rose-50 text-slate-700 font-bold text-xs sm:text-sm flex items-center justify-between cursor-pointer transition-all">
+                        <span class="truncate">📋 Aturan Tertulis & Tidak Tertulis</span>
+                        <span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded-md text-[11px] shrink-0 ml-1">10 Soal</span>
+                    </button>
+                    <button type="button" onclick="selectCategory('Hak dan Kewajiban', this)" class="cat-choice-btn px-3 py-2 sm:p-2 rounded-xl border-2 border-slate-200 bg-white hover:bg-rose-50 text-slate-700 font-bold text-xs sm:text-sm flex items-center justify-between cursor-pointer transition-all">
+                        <span class="truncate">⚖️ Hak dan Kewajiban</span>
+                        <span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded-md text-[11px] shrink-0 ml-1">10 Soal</span>
+                    </button>
+                    <button type="button" onclick="selectCategory('Kesepakatan Kelas, Pelanggaran & Sanksi', this)" class="cat-choice-btn px-3 py-2 sm:p-2 rounded-xl border-2 border-slate-200 bg-white hover:bg-rose-50 text-slate-700 font-bold text-xs sm:text-sm flex items-center justify-between cursor-pointer transition-all">
+                        <span class="truncate">🏫 Kesepakatan Kelas & Sanksi</span>
+                        <span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded-md text-[11px] shrink-0 ml-1">10 Soal</span>
+                    </button>
+                    <button type="button" onclick="selectCategory('Lengkapi Kalimat Rumpang', this)" class="cat-choice-btn px-3 py-2 sm:p-2 rounded-xl border-2 border-amber-300 bg-amber-50/70 hover:bg-amber-100 text-amber-900 font-bold text-xs sm:text-sm flex items-center justify-between cursor-pointer transition-all">
+                        <span class="truncate">🧩 Lengkapi Kalimat Rumpang</span>
+                        <span class="bg-amber-500 text-white px-2 py-0.5 rounded-md text-[11px] shrink-0 ml-1">10 Soal</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="shrink-0 pt-1">
+                <button onclick="startQuiz()" class="btn-3d w-full sm:w-auto bg-gradient-to-r from-rose-500 to-amber-500 hover:from-rose-600 hover:to-amber-600 text-white font-display text-base sm:text-xl font-bold px-8 py-3 rounded-2xl border-b-4 border-rose-700 cursor-pointer">
+                    🚀 Mulai Kuis Sekarang!
+                </button>
+            </div>
+        </section>
+
+        <!-- 2. LAYAR KUIS (1 LAYAR PENUH TANPA SCROLL) -->
+        <section id="quiz-screen" class="hidden w-full h-full max-h-full bg-white rounded-2xl sm:rounded-3xl shadow-xl border-2 sm:border-4 border-sky-300 p-3 sm:p-5 flex flex-col justify-between transition-all overflow-hidden">
+            <!-- Bagian Atas -->
+            <div class="shrink-0">
+                <div class="flex items-center justify-between gap-1.5 mb-2">
+                    <div class="flex items-center gap-1.5 min-w-0">
+                        <span class="bg-rose-100 text-rose-800 font-display font-bold px-2.5 py-1 rounded-xl border border-rose-200 text-xs sm:text-sm shrink-0">
+                            <span id="question-number">1</span>/<span id="total-questions">60</span>
+                        </span>
+                        <span id="category-badge" class="bg-emerald-100 text-emerald-800 font-display font-bold px-2.5 py-1 rounded-xl border border-emerald-200 text-[11px] sm:text-xs truncate">
+                            🧒 Identitas Diri & Anak Indonesia
+                        </span>
+                    </div>
+                    <div class="flex items-center gap-1 bg-amber-100 text-amber-900 font-display font-bold px-2.5 py-1 rounded-xl border border-amber-300 text-xs sm:text-sm shrink-0">
+                        <span>⭐</span>
+                        <span id="current-score">0</span>
+                    </div>
+                </div>
+
+                <!-- Progress Bar -->
+                <div class="w-full h-2 sm:h-2.5 bg-slate-100 rounded-full overflow-hidden mb-2.5 border border-slate-200">
+                    <div id="progress-bar" class="h-full bg-gradient-to-r from-rose-400 via-amber-400 to-emerald-400 transition-all duration-500 rounded-full" style="width: 5%;"></div>
+                </div>
+            </div>
+
+            <!-- Bagian Tengah: Pertanyaan & Pilihan Jawaban -->
+            <div class="flex-1 min-h-0 flex flex-col justify-center gap-2 sm:gap-3 overflow-hidden">
+                <div class="bg-sky-50/90 border-2 border-sky-200 rounded-2xl px-3 py-2.5 sm:p-4 shrink-0">
+                    <div id="question-text" class="text-sm sm:text-lg font-bold text-slate-800 leading-snug sm:leading-relaxed whitespace-pre-line">
+                        Memuat pertanyaan...
+                    </div>
+                </div>
+
+                <!-- Container Pilihan Ganda -->
+                <div id="options-container" class="grid grid-cols-1 gap-1.5 sm:gap-2.5">
+                    <!-- Opsi A, B, C, D dirender JS -->
+                </div>
+
+                <!-- Container Permainan Kalimat Rumpang (Tap-to-Fill) -->
+                <div id="cloze-container" class="hidden flex flex-col items-center gap-2.5 sm:gap-3">
+                    <p class="text-[11px] sm:text-xs font-bold text-slate-500 text-center">
+                        Ketuk kotak kata di bawah untuk mengisi bagian kosong (ketuk kotak di kalimat jika ingin menghapus):
+                    </p>
+                    <div id="word-bank" class="flex flex-wrap items-center justify-center gap-2 w-full">
+                        <!-- Tombol kata acak dirender JS -->
+                    </div>
+                    <button id="check-cloze-btn" onclick="checkClozeAnswer()" class="hidden btn-3d bg-emerald-500 hover:bg-emerald-600 text-white font-display text-sm sm:text-base font-bold px-6 py-2 rounded-xl border-b-4 border-emerald-700 cursor-pointer animate-pop">
+                        ✅ Cek Jawaban
+                    </button>
+                </div>
+            </div>
+
+            <!-- Bagian Bawah: Umpan Balik & Tombol Lanjut -->
+            <div class="shrink-0 mt-2">
+                <div id="feedback-box" class="hidden rounded-xl sm:rounded-2xl px-3 py-2 sm:p-3 mb-2 border-2 transition-all">
+                    <div class="flex items-start gap-2">
+                        <div id="feedback-emoji" class="text-xl sm:text-2xl select-none shrink-0">🎉</div>
+                        <div class="flex-1 min-w-0">
+                            <h3 id="feedback-title" class="font-display text-xs sm:text-base font-bold leading-tight">Hebat! Jawabanmu Benar!</h3>
+                            <p id="feedback-explanation" class="text-[11px] sm:text-xs leading-snug mt-0.5 line-clamp-2 sm:line-clamp-3"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <button id="next-btn" onclick="nextQuestion()" class="hidden btn-3d w-full bg-sky-500 hover:bg-sky-600 text-white font-display text-sm sm:text-lg font-bold py-2.5 sm:py-3 rounded-xl sm:rounded-2xl border-b-4 border-sky-700 cursor-pointer">
+                    Soal Berikutnya ➡️
+                </button>
+            </div>
+        </section>
+
+        <!-- 3. LAYAR HASIL AKHIR -->
+        <section id="result-screen" class="hidden w-full h-full max-h-full bg-white rounded-2xl sm:rounded-3xl shadow-xl border-2 sm:border-4 border-emerald-300 p-3.5 sm:p-6 flex flex-col justify-between text-center animate-pop overflow-hidden">
+            <div class="shrink-0">
+                <div class="flex items-center justify-center gap-2 mb-1">
+                    <span id="result-badge" class="text-3xl sm:text-4xl">🏆</span>
+                    <h2 class="text-xl sm:text-2xl font-bold text-slate-800">Kuis Selesai!</h2>
+                    <span id="stars-container" class="text-xl sm:text-2xl">⭐⭐⭐</span>
+                </div>
+                <p id="result-predicate" class="text-xs sm:text-base font-display font-bold text-emerald-600 mb-2">
+                    Hebat! Anak Indonesia Pelajar Pancasila!
+                </p>
+
+                <!-- Kartu Skor -->
+                <div class="grid grid-cols-3 gap-2 max-w-md mx-auto mb-2">
+                    <div class="bg-sky-50 border border-sky-200 rounded-xl p-1.5 sm:p-2">
+                        <p class="text-[10px] font-bold text-sky-600 uppercase">Nilai</p>
+                        <p id="final-score" class="font-display text-lg sm:text-2xl font-bold text-sky-800 leading-tight">100</p>
+                    </div>
+                    <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-1.5 sm:p-2">
+                        <p class="text-[10px] font-bold text-emerald-600 uppercase">Benar</p>
+                        <p id="final-correct" class="font-display text-lg sm:text-2xl font-bold text-emerald-800 leading-tight">60</p>
+                    </div>
+                    <div class="bg-rose-50 border border-rose-200 rounded-xl p-1.5 sm:p-2">
+                        <p class="text-[10px] font-bold text-rose-600 uppercase">Salah</p>
+                        <p id="final-wrong" class="font-display text-lg sm:text-2xl font-bold text-rose-800 leading-tight">0</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Rincian Bab & Daftar Jawaban -->
+            <div class="flex-1 min-h-0 flex flex-col gap-2 my-1 overflow-hidden">
+                <div id="category-breakdown" class="grid grid-cols-2 sm:grid-cols-3 gap-1.5 shrink-0"></div>
+
+                <div class="flex-1 min-h-0 text-left bg-slate-50 border border-slate-200 rounded-xl p-2.5 sm:p-3 overflow-y-auto thin-scroll">
+                    <h3 class="font-display text-xs sm:text-sm font-bold text-slate-700 mb-2 flex items-center gap-1.5">
+                        <span>📖</span> Ringkasan Jawaban & Pembahasan
+                    </h3>
+                    <div id="review-list" class="space-y-2"></div>
+                </div>
+            </div>
+
+            <div class="shrink-0 pt-1">
+                <button onclick="restartQuiz()" class="btn-3d w-full sm:w-auto bg-gradient-to-r from-amber-400 to-rose-500 hover:from-amber-500 hover:to-rose-600 text-white font-display text-base sm:text-lg font-bold px-8 py-2.5 rounded-xl sm:rounded-2xl border-b-4 border-rose-700 cursor-pointer">
+                    🔄 Main Lagi
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="w-full max-w-3xl shrink-0 text-center text-[10px] sm:text-xs text-slate-500 mt-1.5 truncate">
+        Aku Bangga Menjadi Anak Indonesia • Bhinneka Tunggal Ika 🇮🇩
+    </footer>
+
+    <script>
+        // ==========================================
+        // 1. SISTEM EFEK SUARA (WEB AUDIO API)
+        // ==========================================
+        let audioCtx = null;
+        let isMuted = false;
+
+        function initAudio() {
+            if (!audioCtx) {
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                audioCtx = new AudioContextClass();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        function toggleMute() {
+            isMuted = !isMuted;
+            const icon = document.getElementById('mute-icon');
+            const text = document.getElementById('mute-text');
+            const btn = document.getElementById('mute-btn');
+
+            if (isMuted) {
+                icon.textContent = '🔇';
+                text.textContent = 'Mati';
+                btn.classList.remove('bg-amber-300', 'hover:bg-amber-400', 'border-amber-500');
+                btn.classList.add('bg-slate-200', 'hover:bg-slate-300', 'border-slate-400');
+            } else {
+                icon.textContent = '🔊';
+                text.textContent = 'Aktif';
+                btn.classList.remove('bg-slate-200', 'hover:bg-slate-300', 'border-slate-400');
+                btn.classList.add('bg-amber-300', 'hover:bg-amber-400', 'border-amber-500');
+                initAudio();
+            }
+        }
+
+        function playCorrectSound() {
+            if (isMuted) return;
+            initAudio();
+            const now = audioCtx.currentTime;
+            const notes = [523.25, 659.25, 783.99, 1046.50];
+            notes.forEach((freq, i) => {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(freq, now + i * 0.09);
+
+                gain.gain.setValueAtTime(0.001, now + i * 0.09);
+                gain.gain.linearRampToValueAtTime(0.28, now + i * 0.09 + 0.02);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.09 + 0.35);
+
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(now + i * 0.09);
+                osc.stop(now + i * 0.09 + 0.36);
+            });
+        }
+
+        function playWrongSound() {
+            if (isMuted) return;
+            initAudio();
+            const now = audioCtx.currentTime;
+
+            const buzzerNotes = [
+                { freq: 145, start: 0, dur: 0.16 },
+                { freq: 112, start: 0.19, dur: 0.32 }
+            ];
+
+            buzzerNotes.forEach(item => {
+                const osc1 = audioCtx.createOscillator();
+                const osc2 = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+
+                osc1.type = 'sawtooth';
+                osc2.type = 'square';
+                osc1.frequency.setValueAtTime(item.freq, now + item.start);
+                osc2.frequency.setValueAtTime(item.freq * 1.07, now + item.start);
+                osc1.frequency.linearRampToValueAtTime(item.freq * 0.85, now + item.start + item.dur);
+
+                gain.gain.setValueAtTime(0.24, now + item.start);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + item.start + item.dur);
+
+                osc1.connect(gain);
+                osc2.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                osc1.start(now + item.start);
+                osc2.start(now + item.start);
+                osc1.stop(now + item.start + item.dur + 0.02);
+                osc2.stop(now + item.start + item.dur + 0.02);
+            });
+
+            const wahNotes = [
+                { f1: 311.13, f2: 293.66, start: 0.54, dur: 0.2 },
+                { f1: 293.66, f2: 277.18, start: 0.76, dur: 0.2 },
+                { f1: 277.18, f2: 261.63, start: 0.98, dur: 0.2 },
+                { f1: 261.63, f2: 220.00, start: 1.20, dur: 0.48 }
+            ];
+
+            wahNotes.forEach(w => {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(w.f1, now + w.start);
+                osc.frequency.linearRampToValueAtTime(w.f2, now + w.start + w.dur);
+
+                gain.gain.setValueAtTime(0.16, now + w.start);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + w.start + w.dur);
+
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(now + w.start);
+                osc.stop(now + w.start + w.dur + 0.02);
+            });
+        }
+
+        function playFinishFanfare() {
+            if (isMuted) return;
+            initAudio();
+            const now = audioCtx.currentTime;
+            const melody = [
+                { f: 523.25, t: 0, d: 0.14 },
+                { f: 523.25, t: 0.15, d: 0.14 },
+                { f: 523.25, t: 0.30, d: 0.14 },
+                { f: 659.25, t: 0.45, d: 0.30 },
+                { f: 587.33, t: 0.78, d: 0.25 },
+                { f: 659.25, t: 1.05, d: 0.25 },
+                { f: 783.99, t: 1.32, d: 0.55 }
+            ];
+
+            melody.forEach(m => {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(m.f, now + m.t);
+
+                gain.gain.setValueAtTime(0.25, now + m.t);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + m.t + m.d);
+
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(now + m.t);
+                osc.stop(now + m.t + m.d + 0.02);
+            });
+        }
+
+        // ==========================================
+        // 2. DATA 60 SOAL PENDIDIKAN PANCASILA KELAS 3 SD
+        // ==========================================
+        const categoryMeta = {
+            "Identitas Diri & Anak Indonesia": {
+                icon: "🧒",
+                badgeClass: "bg-rose-100 text-rose-800 border-rose-200",
+                cardClass: "bg-rose-50 border-rose-200 text-rose-800"
+            },
+            "Toleransi & Bhinneka Tunggal Ika": {
+                icon: "🤝",
+                badgeClass: "bg-amber-100 text-amber-800 border-amber-200",
+                cardClass: "bg-amber-50 border-amber-200 text-amber-800"
+            },
+            "Lingkungan Tempat Tinggal & NKRI": {
+                icon: "🗺️",
+                badgeClass: "bg-emerald-100 text-emerald-800 border-emerald-200",
+                cardClass: "bg-emerald-50 border-emerald-200 text-emerald-800"
+            },
+            "Aturan Tertulis & Tidak Tertulis": {
+                icon: "📋",
+                badgeClass: "bg-sky-100 text-sky-800 border-sky-200",
+                cardClass: "bg-sky-50 border-sky-200 text-sky-800"
+            },
+            "Hak dan Kewajiban": {
+                icon: "⚖️",
+                badgeClass: "bg-purple-100 text-purple-800 border-purple-200",
+                cardClass: "bg-purple-50 border-purple-200 text-purple-800"
+            },
+            "Kesepakatan Kelas, Pelanggaran & Sanksi": {
+                icon: "🏫",
+                badgeClass: "bg-indigo-100 text-indigo-800 border-indigo-200",
+                cardClass: "bg-indigo-50 border-indigo-200 text-indigo-800"
+            },
+            "Lengkapi Kalimat Rumpang": {
+                icon: "🧩",
+                badgeClass: "bg-teal-100 text-teal-800 border-teal-200",
+                cardClass: "bg-teal-50 border-teal-200 text-teal-800"
+            }
+        };
+
+        const allQuizQuestions = [
+            // --- BAGIAN 1: AKU ANAK INDONESIA & KONSEP IDENTITAS DIRI (1-10) ---
+            {
+                category: "Identitas Diri & Anak Indonesia",
+                question: "Ciri khas, jati diri, atau keterangan khusus yang membedakan seseorang dengan orang lain disebut ....",
+                options: ["Identitas diri", "Cita-cita", "Kesepakatan", "Kewajiban"],
+                correctIndex: 0,
+                explanation: "Identitas diri adalah jati diri atau ciri khusus seseorang, seperti nama lengkap, alamat, suku bangsa, dan kegemaran."
+            },
+            {
+                category: "Identitas Diri & Anak Indonesia",
+                question: "Berikut ini yang merupakan contoh identitas diri yang berasal dari keturunan orang tua adalah ....",
+                options: ["Suku bangsa dan warna kulit", "Seragam sekolah yang dipakai", "Buku tulis di dalam tas", "Sepeda yang dikendarai"],
+                correctIndex: 0,
+                explanation: "Suku bangsa, bentuk rambut, dan warna kulit merupakan identitas fisik dan budaya yang diwariskan orang tua."
+            },
+            {
+                category: "Identitas Diri & Anak Indonesia",
+                question: "Saat berkenalan dengan teman baru di kelas, hal pertama yang biasanya kita sebutkan untuk mengenalkan identitas diri adalah ....",
+                options: ["Nama lengkap dan nama panggilan", "Jumlah uang jajan hari ini", "Harga sepatu baru kita", "Nilai ulangan teman sebelah"],
+                correctIndex: 0,
+                explanation: "Menyebutkan nama lengkap, nama panggilan, dan alamat rumah membantu teman baru mengenal diri kita dengan baik."
+            },
+            {
+                category: "Identitas Diri & Anak Indonesia",
+                question: "Rani berasal dari Suku Jawa, sedangkan Made berasal dari Suku Bali. Meskipun berbeda suku bangsa, mereka berdua adalah satu bangsa, yaitu bangsa ....",
+                options: ["Indonesia", "Malaysia", "Singapura", "Thailand"],
+                correctIndex: 0,
+                explanation: "Semua suku bangsa dari Sabang sampai Merauke merupakan bagian dari satu bangsa, yaitu bangsa Indonesia."
+            },
+            {
+                category: "Identitas Diri & Anak Indonesia",
+                question: "Bahasa persatuan yang digunakan agar anak-anak dari berbagai daerah di Indonesia dapat saling berkomunikasi adalah ....",
+                options: ["Bahasa Indonesia", "Bahasa daerah masing-masing", "Bahasa isyarat saja", "Bahasa asing"],
+                correctIndex: 0,
+                explanation: "Bahasa Indonesia adalah bahasa persatuan yang memudahkan komunikasi antarsuku di seluruh Indonesia."
+            },
+            {
+                category: "Identitas Diri & Anak Indonesia",
+                question: "Perwujudan rasa bangga sebagai anak Indonesia dalam kehidupan sehari-hari di sekolah adalah ....",
+                options: [
+                    "Mengikuti upacara bendera dengan khidmat dan tertib",
+                    "Mengobrol saat lagu Indonesia Raya dinyanyikan",
+                    "Mencoret-coret tembok ruang kelas",
+                    "Mengejek logat bahasa daerah teman"
+                ],
+                correctIndex: 0,
+                explanation: "Mengikuti upacara bendera dengan khidmat merupakan bentuk cinta tanah air dan bangga menjadi anak Indonesia."
+            },
+            {
+                category: "Identitas Diri & Anak Indonesia",
+                question: "Identitas diri setiap anak di kelas berbeda-beda, ada yang berambut keriting dan ada yang berambut lurus. Sikap kita terhadap perbedaan fisik tersebut adalah ....",
+                options: [
+                    "Mensyukuri ciptaan Tuhan dan saling menghormati",
+                    "Menertawakan teman yang berbeda",
+                    "Memilih teman yang wajahnya mirip saja",
+                    "Merasa diri paling hebat di kelas"
+                ],
+                correctIndex: 0,
+                explanation: "Perbedaan ciri fisik adalah anugerah Tuhan Yang Maha Esa yang harus kita syukuri dan hormati."
+            },
+            {
+                category: "Identitas Diri & Anak Indonesia",
+                question: "Selain nama dan alamat rumah, dokumen resmi yang memuat identitas diri seorang anak sejak lahir adalah ....",
+                options: ["Akta kelahiran dan Kartu Identitas Anak (KIA)", "Kartu perpustakaan saja", "Tiket masuk taman bermain", "Struk belanja minimarket"],
+                correctIndex: 0,
+                explanation: "Akta kelahiran dan Kartu Identitas Anak (KIA) adalah dokumen resmi negara yang mencatat identitas diri anak."
+            },
+            {
+                category: "Identitas Diri & Anak Indonesia",
+                question: "Udin gemar bermain sepak bola, sedangkan Edo gemar melukis. Perbedaan kegemaran termasuk bagian dari identitas ....",
+                options: ["Minat dan bakat diri", "Ciri fisik tubuh", "Asal provinsi", "Agama yang dianut"],
+                correctIndex: 0,
+                explanation: "Hobi, minat, dan bakat merupakan bagian dari identitas diri yang membuat setiap anak istimewa."
+            },
+            {
+                category: "Identitas Diri & Anak Indonesia",
+                question: "Jika ada teman baru dari luar pulau yang logat bicaranya terdengar berbeda saat memperkenalkan diri, sikapmu sebaiknya ....",
+                options: [
+                    "Mendengarkan dengan ramah dan mengajaknya berteman",
+                    "Menirukan logatnya untuk bahan tertawaan",
+                    "Menjauhinya karena tidak satu daerah",
+                    "Menyuruhnya diam dan tidak usah bercerita"
+                ],
+                correctIndex: 0,
+                explanation: "Menyambut teman baru dengan ramah mencerminkan sikap anak Indonesia yang santun dan bersahabat."
+            },
+
+            // --- BAGIAN 2: TOLERANSI KEBERAGAMAN & BHINNEKA TUNGGAL IKA (11-20) ---
+            {
+                category: "Toleransi & Bhinneka Tunggal Ika",
+                question: "Semboyan negara Indonesia yang tertulis pada pita yang dicengkeram kaki Burung Garuda Pancasila adalah ....",
+                options: ["Bhinneka Tunggal Ika", "Tut Wuri Handayani", "Ing Ngarsa Sung Tuladha", "Bersatu Kita Teguh"],
+                correctIndex: 0,
+                explanation: "Pada lambang negara Garuda Pancasila terdapat pita bertuliskan semboyan 'Bhinneka Tunggal Ika'."
+            },
+            {
+                category: "Toleransi & Bhinneka Tunggal Ika",
+                question: "Arti dari semboyan bangsa Indonesia \"Bhinneka Tunggal Ika\" adalah ....",
+                options: [
+                    "Berbeda-beda tetapi tetap satu jua",
+                    "Sama rata dan sama rasa",
+                    "Satu untuk semua selamanya",
+                    "Maju terus pantang mundur"
+                ],
+                correctIndex: 0,
+                explanation: "Bhinneka Tunggal Ika berasal dari bahasa Jawa Kuno yang berarti 'Berbeda-beda tetapi tetap satu jua'."
+            },
+            {
+                category: "Toleransi & Bhinneka Tunggal Ika",
+                question: "Sikap saling menghargai, menghormati, dan menerima perbedaan agama, suku, maupun budaya antarwarga disebut ....",
+                options: ["Toleransi", "Kompetisi", "Individu", "Egois"],
+                correctIndex: 0,
+                explanation: "Toleransi adalah sikap tenggang rasa dan saling menghargai keberagaman agar hidup rukun dan damai."
+            },
+            {
+                category: "Toleransi & Bhinneka Tunggal Ika",
+                question: "Di Indonesia terdapat enam agama yang diakui secara resmi. Tempat ibadah umat beragama Kristen dan Katolik adalah ....",
+                options: ["Gereja", "Masjid", "Pura", "Vihara"],
+                correctIndex: 0,
+                explanation: "Umat Kristen dan Katolik beribadah di Gereja, umat Islam di Masjid, umat Hindu di Pura, umat Buddha di Vihara, dan Konghucu di Kelenteng."
+            },
+            {
+                category: "Toleransi & Bhinneka Tunggal Ika",
+                question: "Ketika sedang bermain bersama di halaman rumah, terdengar suara azan dan temanmu yang beragama Islam meminta izin untuk salat. Sikap toleransi yang tepat adalah ....",
+                options: [
+                    "Mempersilakannya beribadah dan melanjutkan permainan setelah ia selesai",
+                    "Melarangnya pulang karena permainan belum selesai",
+                    "Mengejeknya karena meninggalkan permainan",
+                    "Memaksanya tetap bermain sampai sore"
+                ],
+                correctIndex: 0,
+                explanation: "Memberi kesempatan teman untuk menjalankan ibadah sesuai agamanya adalah wujud nyata toleransi beragama."
+            },
+            {
+                category: "Toleransi & Bhinneka Tunggal Ika",
+                question: "Hari raya keagamaan umat beragama Hindu yang dirayakan dengan menyepi dan berdiam diri di rumah adalah hari raya ....",
+                options: ["Nyepi", "Idulfitri", "Natal", "Waisak"],
+                correctIndex: 0,
+                explanation: "Nyepi adalah hari raya umat Hindu; Idulfitri umat Islam; Natal umat Kristen/Katolik; Waisak umat Buddha; Imlek umat Konghucu."
+            },
+            {
+                category: "Toleransi & Bhinneka Tunggal Ika",
+                question: "Sekolah mengadakan pentas seni pakaian adat daerah. Siti memakai kebaya, sedangkan Lani memakai baju bodo. Manfaat kegiatan tersebut adalah ....",
+                options: [
+                    "Menumbuhkan rasa bangga dan saling mengenal budaya Nusantara",
+                    "Membanding-bandingkan pakaian siapa yang paling mahal",
+                    "Membuat siswa lupa dengan budaya daerahnya",
+                    "Menimbulkan persaingan antarsuku di sekolah"
+                ],
+                correctIndex: 0,
+                explanation: "Mengenal pakaian adat daerah lain menumbuhkan rasa cinta dan saling menghargai kekayaan budaya Indonesia."
+            },
+            {
+                category: "Toleransi & Bhinneka Tunggal Ika",
+                question: "Rumah adat Gadang dan makanan khas Rendang berasal dari provinsi ....",
+                options: ["Sumatra Barat", "Jawa Tengah", "Kalimantan Timur", "Papua"],
+                correctIndex: 0,
+                explanation: "Rumah Gadang dan Rendang merupakan kekayaan budaya masyarakat Minangkabau di Provinsi Sumatra Barat."
+            },
+            {
+                category: "Toleransi & Bhinneka Tunggal Ika",
+                question: "Apabila seluruh warga masyarakat menerapkan sikap toleransi dalam keberagaman, maka suasana lingkungan akan menjadi ....",
+                options: [
+                    "Rukun, damai, aman, dan penuh persaudaraan",
+                    "Sepi dan tidak ada yang saling menyapa",
+                    "Sering terjadi pertengkaran antarwarga",
+                    "Saling curiga satu sama lain"
+                ],
+                correctIndex: 0,
+                explanation: "Toleransi menciptakan kerukunan, mempererat persatuan, dan mencegah terjadinya perpecahan."
+            },
+            {
+                category: "Toleransi & Bhinneka Tunggal Ika",
+                question: "Contoh perilaku menjaga persatuan di lingkungan rumah yang warganya berbeda-beda asal daerah adalah ....",
+                options: [
+                    "Ikut kerja bakti membersihkan selokan bersama warga",
+                    "Hanya mau menolong tetangga yang satu suku saja",
+                    "Menyetel musik keras-keras saat tetangga sedang beribadah",
+                    "Membuang sampah di depan halaman rumah tetangga"
+                ],
+                correctIndex: 0,
+                explanation: "Kerja bakti tanpa membeda-bedakan suku atau agama memperkuat persatuan sesuai semboyan Bhinneka Tunggal Ika."
+            },
+
+            // --- BAGIAN 3: LINGKUNGAN TEMPAT TINGGAL SEBAGAI BAGIAN WILAYAH NKRI (21-30) ---
+            {
+                category: "Lingkungan Tempat Tinggal & NKRI",
+                question: "Singkatan dari NKRI adalah ....",
+                options: [
+                    "Negara Kesatuan Republik Indonesia",
+                    "Negara Kebangsaan Rakyat Indonesia",
+                    "Nasional Kesatuan Rakyat Indonesia",
+                    "Negara Kedaulatan Raya Indonesia"
+                ],
+                correctIndex: 0,
+                explanation: "NKRI adalah singkatan dari Negara Kesatuan Republik Indonesia yang membentang dari Sabang sampai Merauke."
+            },
+            {
+                category: "Lingkungan Tempat Tinggal & NKRI",
+                question: "Dalam susunan wilayah tempat tinggal, beberapa keluarga yang tinggal berdekatan membentuk sebuah ....",
+                options: ["Rukun Tetangga (RT)", "Provinsi", "Kabupaten", "Kecamatan"],
+                correctIndex: 0,
+                explanation: "Rukun Tetangga (RT) adalah bagian terkecil di lingkungan masyarakat yang terdiri dari beberapa kepala keluarga."
+            },
+            {
+                category: "Lingkungan Tempat Tinggal & NKRI",
+                question: "Gabungan dari beberapa Rukun Tetangga (RT) di suatu lingkungan tempat tinggal disebut ....",
+                options: ["Rukun Warga (RW)", "Kelurahan", "Kecamatan", "Kota"],
+                correctIndex: 0,
+                explanation: "Beberapa RT bergabung membentuk satu Rukun Warga (RW), dan gabungan RW membentuk Desa atau Kelurahan."
+            },
+            {
+                category: "Lingkungan Tempat Tinggal & NKRI",
+                question: "Wilayah pemerintahan yang merupakan gabungan dari beberapa desa atau kelurahan dipimpin oleh seorang camat disebut ....",
+                options: ["Kecamatan", "Kabupaten", "Provinsi", "Rukun Warga"],
+                correctIndex: 0,
+                explanation: "Kecamatan adalah wilayah gabungan dari beberapa desa/kelurahan yang dipimpin oleh seorang camat."
+            },
+            {
+                category: "Lingkungan Tempat Tinggal & NKRI",
+                question: "Wilayah yang dipimpin oleh seorang gubernur dan merupakan gabungan dari beberapa kabupaten atau kota disebut ....",
+                options: ["Provinsi", "Kecamatan", "Kelurahan", "Rukun Tetangga"],
+                correctIndex: 0,
+                explanation: "Provinsi adalah wilayah administratif di bawah negara yang dipimpin oleh seorang gubernur."
+            },
+            {
+                category: "Lingkungan Tempat Tinggal & NKRI",
+                question: "Batas wilayah negara Indonesia yang terletak di ujung paling barat adalah Kota Sabang (Aceh), sedangkan ujung paling timur adalah ....",
+                options: ["Merauke (Papua)", "Denpasar (Bali)", "Makassar (Sulawesi)", "Pontianak (Kalimantan)"],
+                correctIndex: 0,
+                explanation: "Wilayah NKRI membentang luas dari Sabang di bagian barat hingga Merauke di bagian timur."
+            },
+            {
+                category: "Lingkungan Tempat Tinggal & NKRI",
+                question: "Indonesia disebut sebagai negara kepulauan karena wilayah NKRI terdiri atas ribuan pulau yang dihubungkan oleh ....",
+                options: ["Lautan dan selat", "Padang pasir luas", "Terowongan bawah tanah", "Tembok pembatas"],
+                correctIndex: 0,
+                explanation: "Indonesia memiliki lebih dari 17.000 pulau yang dipersatukan oleh lautan yang luas."
+            },
+            {
+                category: "Lingkungan Tempat Tinggal & NKRI",
+                question: "Mengetahui alamat lengkap rumah sendiri (nama jalan, nomor rumah, RT/RW, kelurahan, kecamatan) sangat penting bagi anak kelas 3 SD agar ....",
+                options: [
+                    "Mudah memberi tahu petugas atau orang dewasa jika tersesat",
+                    "Bisa pamer rumah besar kepada teman",
+                    "Tidak perlu diantar orang tua ke mana pun",
+                    "Bisa pergi bermain jauh tanpa izin"
+                ],
+                correctIndex: 0,
+                explanation: "Menghafal alamat lengkap merupakan bagian dari mengenal lingkungan tempat tinggal sekaligus menjaga keselamatan diri."
+            },
+            {
+                category: "Lingkungan Tempat Tinggal & NKRI",
+                question: "Lingkungan sekitar tempat tinggal kita seperti taman desa, jalan kampung, dan sungai merupakan bagian dari wilayah NKRI. Cara menjaganya adalah ....",
+                options: [
+                    "Membuang sampah pada tempatnya dan merawat tanaman",
+                    "Membuang sampah plastik ke sungai agar terbawa arus",
+                    "Memetik bunga di taman umum sembarangan",
+                    "Mencoret-coret papan nama jalan"
+                ],
+                correctIndex: 0,
+                explanation: "Menjaga kebersihan dan kelestarian lingkungan sekitar berarti ikut menjaga sebagian wilayah NKRI."
+            },
+            {
+                category: "Lingkungan Tempat Tinggal & NKRI",
+                question: "Gambar sederhana yang menunjukkan letak rumah, sekolah, jalan, dan tempat-tempat di sekitar lingkungan tempat tinggal disebut ....",
+                options: ["Denah", "Poster", "Komik", "Kalender"],
+                correctIndex: 0,
+                explanation: "Denah membantu kita mengetahui arah mata angin dan lokasi tempat-tempat penting di lingkungan sekitar."
+            },
+
+            // --- BAGIAN 4: ATURAN, ATURAN TERTULIS, DAN ATURAN TIDAK TERTULIS (31-40) ---
+            {
+                category: "Aturan Tertulis & Tidak Tertulis",
+                question: "Petunjuk, perintah, atau ketentuan yang dibuat untuk mengatur perilaku manusia agar kehidupan menjadi tertib dan teratur disebut ....",
+                options: ["Aturan", "Hadiah", "Liburan", "Pujian"],
+                correctIndex: 0,
+                explanation: "Aturan dibuat di rumah, sekolah, maupun masyarakat agar tercipta ketertiban, keamanan, dan kenyamanan bersama."
+            },
+            {
+                category: "Aturan Tertulis & Tidak Tertulis",
+                question: "Aturan yang disusun secara resmi, dicatat dalam bentuk tulisan, dan biasanya dipajang atau dibukukan disebut ....",
+                options: ["Aturan tertulis", "Aturan tidak tertulis", "Kebiasaan pribadi", "Cerita rakyat"],
+                correctIndex: 0,
+                explanation: "Aturan tertulis dicantumkan dalam bentuk tulisan resmi, misalnya tata tertib sekolah dan rambu lalu lintas."
+            },
+            {
+                category: "Aturan Tertulis & Tidak Tertulis",
+                question: "Berikut ini yang merupakan contoh aturan tertulis di lingkungan sekolah adalah ....",
+                options: [
+                    "Tata tertib memakai seragam sekolah sesuai jadwal hari",
+                    "Mengetuk pintu dan mengucap salam sebelum masuk rumah",
+                    "Mencium tangan orang tua sebelum berangkat sekolah",
+                    "Membantu ibu menyapu halaman di pagi hari"
+                ],
+                correctIndex: 0,
+                explanation: "Tata tertib seragam sekolah dicatat resmi oleh pihak sekolah dan wajib dipatuhi seluruh siswa."
+            },
+            {
+                category: "Aturan Tertulis & Tidak Tertulis",
+                question: "Aturan yang tidak dicatat secara resmi dalam buku, tetapi tumbuh dari kebiasaan baik dan sopan santun masyarakat disebut ....",
+                options: ["Aturan tidak tertulis", "Aturan tertulis", "Undang-undang negara", "Pengumuman lomba"],
+                correctIndex: 0,
+                explanation: "Aturan tidak tertulis berupa norma kesopanan dan kebiasaan baik yang disepakati bersama dalam keluarga atau masyarakat."
+            },
+            {
+                category: "Aturan Tertulis & Tidak Tertulis",
+                question: "Manakah di bawah ini yang termasuk contoh aturan tidak tertulis di lingkungan rumah dan masyarakat?",
+                options: [
+                    "Mengucapkan permisi sambil membungkuk saat lewat di depan orang tua",
+                    "Rambu dilarang parkir di tepi jalan raya",
+                    "Papan larangan membuang sampah di taman kota",
+                    "Jadwal piket kebersihan yang tertempel di dinding kelas"
+                ],
+                correctIndex: 0,
+                explanation: "Mengucap permisi saat lewat di depan orang yang lebih tua adalah aturan sopan santun tidak tertulis."
+            },
+            {
+                category: "Aturan Tertulis & Tidak Tertulis",
+                question: "Di perpustakaan sekolah tertempel tulisan \"Dilarang Berbicara Keras\". Tulisan tersebut termasuk jenis aturan ....",
+                options: ["Aturan tertulis di sekolah", "Aturan tidak tertulis di rumah", "Permainan tradisional", "Jadwal pelajaran"],
+                correctIndex: 0,
+                explanation: "Papan larangan di perpustakaan adalah aturan tertulis agar suasana ruang baca tetap tenang."
+            },
+            {
+                category: "Aturan Tertulis & Tidak Tertulis",
+                question: "Saat makan bersama keluarga di meja makan, kita tidak boleh berbicara sambil mengunyah makanan. Kebiasaan baik ini merupakan contoh ....",
+                options: ["Aturan tidak tertulis di rumah", "Aturan lalu lintas jalan raya", "Tata tertib upacara bendera", "Peraturan pertandingan olahraga"],
+                correctIndex: 0,
+                explanation: "Adab makan yang sopan diajarkan dalam keluarga sebagai aturan tidak tertulis."
+            },
+            {
+                category: "Aturan Tertulis & Tidak Tertulis",
+                question: "Tujuan utama dibuatnya aturan di rumah, sekolah, maupun di jalan raya adalah ....",
+                options: [
+                    "Menciptakan ketertiban, keamanan, dan kenyamanan bersama",
+                    "Membatasi anak-anak agar tidak boleh bermain",
+                    "Membuat suasana menjadi tegang dan menakutkan",
+                    "Menghukum orang yang tidak disukai"
+                ],
+                correctIndex: 0,
+                explanation: "Aturan menjaga agar hak setiap orang terlindungi dan semua kegiatan berjalan tertib serta aman."
+            },
+            {
+                category: "Aturan Tertulis & Tidak Tertulis",
+                question: "Pengendara sepeda motor wajib memakai helm dan berhenti saat lampu lalu lintas berwarna merah. Peraturan ini merupakan contoh aturan tertulis di ....",
+                options: ["Masyarakat / jalan raya", "Kamar tidur", "Ruang tamu rumah", "Taman bermain sekolah"],
+                correctIndex: 0,
+                explanation: "Peraturan lalu lintas adalah aturan tertulis yang berlaku untuk seluruh pengguna jalan demi keselamatan."
+            },
+            {
+                category: "Aturan Tertulis & Tidak Tertulis",
+                question: "Jika semua warga sekolah mematuhi aturan tertulis maupun tidak tertulis dengan penuh kesadaran, maka kegiatan belajar akan berlangsung dengan ....",
+                options: ["Nyaman, tertib, dan menyenangkan", "Kacau dan berisik", "Lambat dan membosankan", "Penuh pertengkaran"],
+                correctIndex: 0,
+                explanation: "Kepatuhan terhadap aturan membuat suasana belajar menjadi kondusif, aman, dan menyenangkan."
+            },
+
+            // --- BAGIAN 5: HAK DAN KEWAJIBAN (41-50) ---
+            {
+                category: "Hak dan Kewajiban",
+                question: "Sesuatu yang harus kita lakukan dengan penuh rasa tanggung jawab disebut ....",
+                options: ["Kewajiban", "Hak", "Hadiah", "Keinginan"],
+                correctIndex: 0,
+                explanation: "Kewajiban adalah segala sesuatu yang wajib atau harus dilaksanakan dengan penuh tanggung jawab."
+            },
+            {
+                category: "Hak dan Kewajiban",
+                question: "Sesuatu yang mutlak menjadi milik kita dan pantas kita terima setelah melaksanakan kewajiban disebut ....",
+                options: ["Hak", "Kewajiban", "Sanksi", "Pelanggaran"],
+                correctIndex: 0,
+                explanation: "Hak adalah sesuatu yang seharusnya diterima atau didapatkan oleh setiap orang."
+            },
+            {
+                category: "Hak dan Kewajiban",
+                question: "Di bawah ini yang merupakan contoh kewajiban seorang anak di rumah adalah ....",
+                options: [
+                    "Membantu orang tua merapikan tempat tidur dan belajar",
+                    "Mendapatkan kasih sayang dari ayah dan ibu",
+                    "Memperoleh makanan bergizi setiap hari",
+                    "Mendapatkan perlindungan dan tempat tinggal yang nyaman"
+                ],
+                correctIndex: 0,
+                explanation: "Membantu orang tua dan belajar adalah kewajiban anak; sedangkan kasih sayang, makanan, dan perlindungan adalah hak anak."
+            },
+            {
+                category: "Hak dan Kewajiban",
+                question: "Setelah rajin belajar dan membantu orang tua di rumah, seorang anak berhak untuk mendapatkan ....",
+                options: [
+                    "Kasih sayang, perhatian, dan waktu bermain yang cukup",
+                    "Tugas tambahan yang sangat berat",
+                    "Teguran setiap hari",
+                    "Hukuman karena rajin belajar"
+                ],
+                correctIndex: 0,
+                explanation: "Kasih sayang orang tua, kesehatan, pendidikan, dan waktu bermain adalah hak dasar setiap anak."
+            },
+            {
+                category: "Hak dan Kewajiban",
+                question: "Manakah di bawah ini yang termasuk kewajiban siswa di lingkungan sekolah?",
+                options: [
+                    "Mematuhi tata tertib sekolah dan menghormati guru",
+                    "Mendapatkan nilai rapor dari guru",
+                    "Meminjam buku bacaan di perpustakaan",
+                    "Menggunakan fasilitas ruang kelas yang bersih"
+                ],
+                correctIndex: 0,
+                explanation: "Mematuhi tata tertib dan menghormati guru adalah kewajiban siswa; menggunakan fasilitas dan mendapat nilai adalah hak siswa."
+            },
+            {
+                category: "Hak dan Kewajiban",
+                question: "Setiap siswa berhak mendapatkan pelajaran dan bimbingan dari bapak/ibu guru di kelas. Agar hak tersebut berjalan baik, kewajiban siswa adalah ....",
+                options: [
+                    "Mendengarkan penjelasan guru dengan tenang dan tertib",
+                    "Mengobrol dengan teman saat guru menerangkan",
+                    "Bermain bola di dalam ruang kelas",
+                    "Tidur di atas meja saat jam pelajaran"
+                ],
+                correctIndex: 0,
+                explanation: "Hak dan kewajiban harus berjalan seimbang: siswa menyimak dengan tertib agar semua teman mendapat hak belajar yang nyaman."
+            },
+            {
+                category: "Hak dan Kewajiban",
+                question: "Dalam kehidupan sehari-hari, antara pelaksanaan hak dan kewajiban harus dilakukan secara ....",
+                options: [
+                    "Seimbang dengan mendahulukan kewajiban",
+                    "Menuntut hak terus tanpa melakukan kewajiban",
+                    "Melupakan hak dan kewajiban teman",
+                    "Sesuka hati kita sendiri"
+                ],
+                correctIndex: 0,
+                explanation: "Kita harus mendahulukan kewajiban sebelum menuntut hak agar tercipta keadilan dan keharmonisan."
+            },
+            {
+                category: "Hak dan Kewajiban",
+                question: "Warga masyarakat berhak menikmati lingkungan desa yang bersih, sehat, dan bebas banjir. Kewajiban warga untuk mewujudkan hal itu adalah ....",
+                options: [
+                    "Menjaga kebersihan dan tidak membuang sampah sembarangan",
+                    "Menyuruh petugas kebersihan bekerja sendirian",
+                    "Menumpuk sampah di pinggir jalan umum",
+                    "Membiarkan selokan tersumbat daun kering"
+                ],
+                correctIndex: 0,
+                explanation: "Lingkungan bersih adalah hak bersama yang hanya terwujud jika warga melaksanakan kewajiban menjaga kebersihan."
+            },
+            {
+                category: "Hak dan Kewajiban",
+                question: "Ketika berdiskusi kelompok di kelas, setiap anggota kelompok memiliki hak untuk ....",
+                options: [
+                    "Menyampaikan pendapat dan didengarkan teman",
+                    "Memaksakan kehendaknya kepada semua anggota",
+                    "Mengejek pendapat teman yang berbeda",
+                    "Tidak ikut mengerjakan tugas kelompok"
+                ],
+                correctIndex: 0,
+                explanation: "Setiap anak berhak menyampaikan pendapat dalam diskusi, dan berkewajiban menghargai pendapat teman lain."
+            },
+            {
+                category: "Hak dan Kewajiban",
+                question: "Jika seseorang hanya mau menuntut haknya tetapi malas melaksanakan kewajibannya, akibat yang akan terjadi adalah ....",
+                options: [
+                    "Timbul perselisihan dan merugikan orang lain",
+                    "Disukai oleh semua teman di kelas",
+                    "Lingkungan menjadi sangat tertib",
+                    "Mendapat penghargaan dari masyarakat"
+                ],
+                correctIndex: 0,
+                explanation: "Mengabaikan kewajiban dapat merampas hak orang lain sehingga memicu perselisihan."
+            },
+
+            // --- BAGIAN 6: KESEPAKATAN KELAS, PELANGGARAN, DAN SANKSI (51-60) ---
+            {
+                category: "Kesepakatan Kelas, Pelanggaran & Sanksi",
+                question: "Aturan bersama yang disusun dan disetujui oleh seluruh siswa bersama wali kelas melalui musyawarah disebut ....",
+                options: ["Kesepakatan kelas", "Pengumuman sekolah", "Jadwal ujian", "Daftar hadir"],
+                correctIndex: 0,
+                explanation: "Kesepakatan kelas dibuat bersama-sama oleh warga kelas agar semua merasa memiliki dan bertanggung jawab mematuhinya."
+            },
+            {
+                category: "Kesepakatan Kelas, Pelanggaran & Sanksi",
+                question: "Cara terbaik yang dilakukan warga kelas saat menyusun kesepakatan kelas di awal tahun ajaran adalah ....",
+                options: [
+                    "Musyawarah untuk mencapai mufakat bersama",
+                    "Ditentukan oleh satu siswa yang paling kuat",
+                    "Meniru aturan kelas lain tanpa berdiskusi",
+                    "Bertengkar memperebutkan usulan masing-masing"
+                ],
+                correctIndex: 0,
+                explanation: "Musyawarah mencerminkan pengamalan sila keempat Pancasila sehingga kesepakatan diterima dengan ikhlas."
+            },
+            {
+                category: "Kesepakatan Kelas, Pelanggaran & Sanksi",
+                question: "Perbuatan tidak mematuhi, menyimpang, atau melanggar aturan maupun kesepakatan yang telah ditetapkan disebut ....",
+                options: ["Pelanggaran", "Prestasi", "Kepatuhan", "Penghargaan"],
+                correctIndex: 0,
+                explanation: "Pelanggaran terjadi ketika seseorang tidak menaati aturan yang berlaku di rumah, sekolah, atau masyarakat."
+            },
+            {
+                category: "Kesepakatan Kelas, Pelanggaran & Sanksi",
+                question: "Konsekuensi atau hukuman yang bersifat mendidik yang diberikan kepada seseorang karena melakukan pelanggaran aturan disebut ....",
+                options: ["Sanksi", "Pujian", "Hadiah", "Bonus"],
+                correctIndex: 0,
+                explanation: "Sanksi diberikan agar pelanggar menyadari kesalahannya, bertanggung jawab, dan tidak mengulanginya lagi."
+            },
+            {
+                category: "Kesepakatan Kelas, Pelanggaran & Sanksi",
+                question: "Contoh sanksi yang bersifat mendidik di kelas apabila seorang siswa lupa melaksanakan tugas piket kebersihan sesuai kesepakatan adalah ....",
+                options: [
+                    "Membersihkan kelas pada hari berikutnya sesuai kesepakatan kelas",
+                    "Dimarahi dan diejek oleh seluruh teman sekelas",
+                    "Dilarang masuk kelas selama satu minggu",
+                    "Disuruh membayar uang denda yang mahal"
+                ],
+                correctIndex: 0,
+                explanation: "Sanksi di sekolah harus mendidik dan melatih tanggung jawab, bukan mempermalukan atau menyakiti."
+            },
+            {
+                category: "Kesepakatan Kelas, Pelanggaran & Sanksi",
+                question: "Berikut ini yang merupakan contoh perilaku pelanggaran terhadap kesepakatan kelas adalah ....",
+                options: [
+                    "Membuang sampah bungkus makanan di laci meja",
+                    "Datang ke sekolah tepat waktu sebelum bel berbunyi",
+                    "Menyapa guru dan teman dengan ramah",
+                    "Mengembalikan buku perpustakaan tepat waktu"
+                ],
+                correctIndex: 0,
+                explanation: "Membuang sampah di laci meja melanggar kesepakatan menjaga kebersihan kelas dan membuat kelas kotor."
+            },
+            {
+                category: "Kesepakatan Kelas, Pelanggaran & Sanksi",
+                question: "Jika kamu tidak sengaja melakukan pelanggaran kesepakatan kelas, seperti datang terlambat ke sekolah, sikap terpuji yang harus dilakukan adalah ....",
+                options: [
+                    "Mengakui kesalahan dengan jujur, meminta maaf, dan menerima sanksi",
+                    "Mencari-cari alasan bohong agar tidak ditegur guru",
+                    "Menyalahkan adik atau orang tua di rumah",
+                    "Bersembunyi di luar kelas sampai jam istirahat"
+                ],
+                correctIndex: 0,
+                explanation: "Mengakui kesalahan dengan jujur dan siap menerima konsekuensi menunjukkan sikap kesatria dan bertanggung jawab."
+            },
+            {
+                category: "Kesepakatan Kelas, Pelanggaran & Sanksi",
+                question: "Pengendara kendaraan bermotor di jalan raya yang menerobos lampu merah melakukan pelanggaran lalu lintas dan akan mendapat sanksi berupa ....",
+                options: ["Tilang dari polisi lalu lintas", "Piala penghargaan", "Hadiah sepeda baru", "Surat ucapan terima kasih"],
+                correctIndex: 0,
+                explanation: "Pelanggaran aturan lalu lintas di jalan raya dikenai sanksi tilang oleh petugas kepolisian demi keselamatan bersama."
+            },
+            {
+                category: "Kesepakatan Kelas, Pelanggaran & Sanksi",
+                question: "Mengapa kesepakatan kelas sebaiknya ditulis dengan rapi dan ditempel di dinding kelas?",
+                options: [
+                    "Agar mudah dibaca dan selalu diingat oleh seluruh warga kelas",
+                    "Hanya untuk hiasan dinding supaya berwarna-warni",
+                    "Agar tamu yang datang tahu nama ketua kelas",
+                    "Supaya papan tulis terlihat penuh"
+                ],
+                correctIndex: 0,
+                explanation: "Menempelkan kesepakatan kelas di tempat yang mudah terlihat menjadi pengingat bersama setiap hari."
+            },
+            {
+                category: "Kesepakatan Kelas, Pelanggaran & Sanksi",
+                question: "Manfaat utama dari adanya kesepakatan kelas yang dipatuhi oleh seluruh siswa adalah ....",
+                options: [
+                    "Suasana kelas menjadi rukun, tertib, nyaman, dan disiplin",
+                    "Siswa menjadi takut berbicara dengan guru",
+                    "Ketua kelas bisa berkuasa sesuka hati",
+                    "Tidak ada lagi tugas belajar di kelas"
+                ],
+                correctIndex: 0,
+                explanation: "Kesepakatan kelas membangun disiplin diri, rasa tanggung jawab, dan kenyamanan belajar bagi semua siswa."
+            },
+
+            // --- BAGIAN 7: 10 SOAL LENGKAPI KALIMAT RUMPANG (61-70) ---
+            {
+                type: "cloze",
+                category: "Lengkapi Kalimat Rumpang",
+                parts: ["Semboyan negara Indonesia yang berarti berbeda-beda tetapi tetap satu jua adalah ", " ", " ", "."],
+                answers: ["Bhinneka", "Tunggal", "Ika"],
+                distractors: ["Pancasila", "Merdeka"],
+                explanation: "Semboyan Bhinneka Tunggal Ika tertulis pada pita lambang negara Garuda Pancasila."
+            },
+            {
+                type: "cloze",
+                category: "Lengkapi Kalimat Rumpang",
+                parts: ["Bahasa persatuan yang menyatukan seluruh suku bangsa di Indonesia adalah ", " ", "."],
+                answers: ["Bahasa", "Indonesia"],
+                distractors: ["Daerah", "Asing", "Inggris"],
+                explanation: "Bahasa Indonesia adalah bahasa persatuan yang memudahkan komunikasi antarwarga dari berbagai daerah."
+            },
+            {
+                type: "cloze",
+                category: "Lengkapi Kalimat Rumpang",
+                parts: ["Gabungan dari beberapa Rukun Tetangga (RT) di lingkungan tempat tinggal disebut ", " ", "."],
+                answers: ["Rukun", "Warga"],
+                distractors: ["Provinsi", "Camat", "Negara"],
+                explanation: "Beberapa RT bergabung membentuk satu Rukun Warga (RW)."
+            },
+            {
+                type: "cloze",
+                category: "Lengkapi Kalimat Rumpang",
+                parts: ["Wilayah negara Indonesia membentang luas dari ujung barat di ", " hingga ujung timur di ", "."],
+                answers: ["Sabang", "Merauke"],
+                distractors: ["Jakarta", "Surabaya", "Bandung"],
+                explanation: "Wilayah NKRI membentang dari Sabang (Aceh) sampai Merauke (Papua)."
+            },
+            {
+                type: "cloze",
+                category: "Lengkapi Kalimat Rumpang",
+                parts: ["Tata tertib sekolah yang dicatat resmi dan dipajang di dinding termasuk jenis aturan ", "."],
+                answers: ["tertulis"],
+                distractors: ["tidak tertulis", "rahasia", "pribadi"],
+                explanation: "Aturan tertulis dicantumkan secara resmi dalam bentuk tulisan agar mudah dibaca dan dipatuhi."
+            },
+            {
+                type: "cloze",
+                category: "Lengkapi Kalimat Rumpang",
+                parts: ["Mengucapkan permisi sambil membungkuk saat berjalan di depan orang tua adalah contoh aturan ", " ", "."],
+                answers: ["tidak", "tertulis"],
+                distractors: ["lalu lintas", "negara", "resmi"],
+                explanation: "Sopan santun dalam keluarga dan masyarakat merupakan aturan tidak tertulis."
+            },
+            {
+                type: "cloze",
+                category: "Lengkapi Kalimat Rumpang",
+                parts: ["Segala sesuatu yang harus kita laksanakan dengan penuh tanggung jawab disebut ", "."],
+                answers: ["kewajiban"],
+                distractors: ["hak", "hadiah", "sanksi"],
+                explanation: "Kewajiban harus didahulukan dengan penuh tanggung jawab sebelum menuntut hak."
+            },
+            {
+                type: "cloze",
+                category: "Lengkapi Kalimat Rumpang",
+                parts: ["Mendapatkan kasih sayang dari orang tua dan pelajaran dari guru merupakan ", " setiap anak."],
+                answers: ["hak"],
+                distractors: ["kewajiban", "sanksi", "pelanggaran"],
+                explanation: "Kasih sayang orang tua dan pendidikan adalah hak dasar yang harus diterima anak."
+            },
+            {
+                type: "cloze",
+                category: "Lengkapi Kalimat Rumpang",
+                parts: ["Aturan bersama yang disusun melalui musyawarah oleh seluruh siswa dan wali kelas disebut ", " ", "."],
+                answers: ["kesepakatan", "kelas"],
+                distractors: ["jadwal", "piket", "lomba"],
+                explanation: "Kesepakatan kelas dibuat bersama melalui musyawarah agar tercipta kelas yang tertib."
+            },
+            {
+                type: "cloze",
+                category: "Lengkapi Kalimat Rumpang",
+                parts: ["Perbuatan tidak mematuhi aturan disebut pelanggaran, dan pelanggar akan menerima ", " yang mendidik."],
+                answers: ["sanksi"],
+                distractors: ["pujian", "hadiah", "bonus"],
+                explanation: "Sanksi diberikan agar pelanggar menyadari kesalahannya dan belajar bertanggung jawab."
+            }
+        ];
+
+        // ==========================================
+        // 3. STATE & LOGIKA PERMAINAN KUIS (OPSI RANDOM + KALIMAT RUMPANG)
+        // ==========================================
+        let selectedCategory = 'ALL';
+        let activeQuestions = [];
+        let currentQuestionIndex = 0;
+        let correctCount = 0;
+        let isAnswered = false;
+        let userAnswers = [];
+
+        // State khusus soal kalimat rumpang
+        let clozeUserSlots = [];
+        let clozeBankItems = [];
+
+        const letters = ['A', 'B', 'C', 'D'];
+
+        function shuffleArray(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        function prepareShuffledQuestion(rawQuestion) {
+            if (rawQuestion.type === 'cloze') {
+                return { ...rawQuestion };
+            }
+            const correctOptionText = rawQuestion.options[rawQuestion.correctIndex];
+            const shuffledOptions = shuffleArray(rawQuestion.options);
+            const newCorrectIndex = shuffledOptions.indexOf(correctOptionText);
+            return {
+                ...rawQuestion,
+                options: shuffledOptions,
+                correctIndex: newCorrectIndex
+            };
+        }
+
+        function selectCategory(cat, btnElement) {
+            selectedCategory = cat;
+            const allBtns = document.querySelectorAll('.cat-choice-btn');
+            allBtns.forEach(b => {
+                b.className = "cat-choice-btn px-3 py-2 sm:p-2.5 rounded-xl border-2 border-slate-200 bg-white hover:bg-rose-50 text-slate-700 font-bold text-xs sm:text-sm flex items-center justify-between cursor-pointer transition-all";
+                if (b.dataset.fullWidth === "true") {
+                    b.classList.add('sm:col-span-2');
+                }
+                const badge = b.querySelector('span:last-child');
+                if (badge) {
+                    badge.className = "bg-slate-100 text-slate-600 px-2 py-0.5 rounded-md text-[11px] shrink-0 ml-1";
+                }
+            });
+
+            btnElement.className = "cat-choice-btn active-cat px-3 py-2 sm:p-2.5 rounded-xl border-2 border-rose-500 bg-rose-50 text-rose-900 font-bold text-xs sm:text-sm flex items-center justify-between cursor-pointer transition-all";
+            if (btnElement.dataset.fullWidth === "true") {
+                btnElement.classList.add('sm:col-span-2');
+            }
+            const activeBadge = btnElement.querySelector('span:last-child');
+            if (activeBadge) {
+                activeBadge.className = "bg-rose-600 text-white px-2 py-0.5 rounded-md text-[11px] shrink-0 ml-1";
+            }
+        }
+
+        function startQuiz() {
+            initAudio();
+            if (selectedCategory === 'ALL') {
+                activeQuestions = allQuizQuestions.map(prepareShuffledQuestion);
+            } else {
+                activeQuestions = allQuizQuestions
+                    .filter(q => q.category === selectedCategory)
+                    .map(prepareShuffledQuestion);
+            }
+
+            currentQuestionIndex = 0;
+            correctCount = 0;
+            isAnswered = false;
+            userAnswers = [];
+
+            document.getElementById('total-questions').textContent = activeQuestions.length;
+            document.getElementById('start-screen').classList.add('hidden');
+            document.getElementById('result-screen').classList.add('hidden');
+            document.getElementById('quiz-screen').classList.remove('hidden');
+
+            renderQuestion();
+        }
+
+        function renderQuestion() {
+            isAnswered = false;
+            const q = activeQuestions[currentQuestionIndex];
+
+            document.getElementById('question-number').textContent = currentQuestionIndex + 1;
+            const currentScore = Math.round((correctCount / activeQuestions.length) * 100);
+            document.getElementById('current-score').textContent = currentScore;
+
+            const meta = categoryMeta[q.category] || { icon: "📘", badgeClass: "bg-sky-100 text-sky-800 border-sky-200" };
+            const catBadge = document.getElementById('category-badge');
+            catBadge.textContent = `${meta.icon} ${q.category}`;
+            catBadge.className = `${meta.badgeClass} font-display font-bold px-2.5 py-1 rounded-xl border text-[11px] sm:text-xs truncate`;
+
+            const progressPercent = ((currentQuestionIndex + 1) / activeQuestions.length) * 100;
+            document.getElementById('progress-bar').style.width = `${progressPercent}%`;
+
+            document.getElementById('feedback-box').classList.add('hidden');
+            document.getElementById('next-btn').classList.add('hidden');
+
+            const optionsContainer = document.getElementById('options-container');
+            const clozeContainer = document.getElementById('cloze-container');
+            const qTextEl = document.getElementById('question-text');
+
+            if (q.type === 'cloze') {
+                optionsContainer.classList.add('hidden');
+                clozeContainer.classList.remove('hidden');
+                document.getElementById('check-cloze-btn').classList.add('hidden');
+
+                clozeUserSlots = new Array(q.answers.length).fill(null);
+                const allWords = [...q.answers, ...q.distractors];
+                clozeBankItems = shuffleArray(allWords).map((word, idx) => ({
+                    id: idx,
+                    word: word,
+                    used: false
+                }));
+
+                renderClozeBoard();
+                return;
+            }
+
+            // Mode Pilihan Ganda
+            clozeContainer.classList.add('hidden');
+            optionsContainer.classList.remove('hidden');
+
+            qTextEl.textContent = q.question;
+            if (q.question.length > 155) {
+                qTextEl.className = "text-xs sm:text-base font-bold text-slate-800 leading-snug whitespace-pre-line";
+            } else {
+                qTextEl.className = "text-sm sm:text-lg font-bold text-slate-800 leading-snug sm:leading-relaxed whitespace-pre-line";
+            }
+
+            optionsContainer.innerHTML = '';
+
+            q.options.forEach((optionText, idx) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.onclick = () => selectAnswer(idx);
+                btn.id = `option-btn-${idx}`;
+                btn.className = `btn-3d w-full text-left px-2.5 py-2 sm:p-3 rounded-xl sm:rounded-2xl border-2 border-slate-200 bg-white hover:bg-sky-50 hover:border-sky-400 transition-all flex items-center gap-2.5 sm:gap-3 cursor-pointer group`;
+
+                btn.innerHTML = `
+                    <span id="badge-${idx}" class="w-7 h-7 sm:w-9 sm:h-9 rounded-lg sm:rounded-xl bg-sky-100 group-hover:bg-sky-500 group-hover:text-white text-sky-800 font-display font-bold text-xs sm:text-base flex items-center justify-center shrink-0 transition-colors">
+                        ${letters[idx]}
+                    </span>
+                    <span class="font-bold text-slate-700 text-xs sm:text-base leading-tight sm:leading-snug">
+                        ${optionText}
+                    </span>
+                `;
+                optionsContainer.appendChild(btn);
+            });
+        }
+
+        // --- FUNGSI PERMAINAN KALIMAT RUMPANG (TAP-TO-FILL) ---
+        function renderClozeBoard() {
+            const q = activeQuestions[currentQuestionIndex];
+            const qTextEl = document.getElementById('question-text');
+            qTextEl.className = "text-sm sm:text-lg font-bold text-slate-800 leading-relaxed sm:leading-loose";
+            qTextEl.innerHTML = '';
+
+            q.parts.forEach((partText, idx) => {
+                const spanText = document.createElement('span');
+                spanText.textContent = partText;
+                qTextEl.appendChild(spanText);
+
+                if (idx < q.answers.length) {
+                    const slotItem = clozeUserSlots[idx];
+                    const slotBtn = document.createElement('button');
+                    slotBtn.type = 'button';
+                    slotBtn.disabled = isAnswered;
+
+                    if (slotItem) {
+                        slotBtn.textContent = slotItem.word;
+                        if (isAnswered) {
+                            const isSlotRight = slotItem.word.toLowerCase() === q.answers[idx].toLowerCase();
+                            slotBtn.className = isSlotRight
+                                ? "inline-flex items-center justify-center min-w-[76px] px-2.5 py-0.5 mx-1 rounded-lg border-2 border-emerald-500 bg-emerald-100 text-emerald-900 font-display font-bold text-xs sm:text-base align-baseline"
+                                : "inline-flex items-center justify-center min-w-[76px] px-2.5 py-0.5 mx-1 rounded-lg border-2 border-rose-500 bg-rose-100 text-rose-900 font-display font-bold text-xs sm:text-base align-baseline line-through";
+                        } else {
+                            slotBtn.className = "inline-flex items-center justify-center min-w-[76px] px-2.5 py-0.5 mx-1 rounded-lg border-2 border-amber-500 bg-amber-100 hover:bg-rose-100 hover:border-rose-400 text-amber-950 font-display font-bold text-xs sm:text-base align-baseline cursor-pointer transition-all";
+                            slotBtn.onclick = () => removeWordFromSlot(idx);
+                        }
+                    } else {
+                        slotBtn.textContent = "........";
+                        slotBtn.className = "inline-flex items-center justify-center min-w-[76px] px-2.5 py-0.5 mx-1 rounded-lg border-2 border-dashed border-sky-400 bg-white text-sky-400 font-display font-bold text-xs sm:text-base align-baseline";
+                    }
+                    qTextEl.appendChild(slotBtn);
+                }
+            });
+
+            // Render bank kata
+            const wordBankEl = document.getElementById('word-bank');
+            wordBankEl.innerHTML = '';
+            clozeBankItems.forEach((item) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.textContent = item.word;
+                btn.disabled = item.used || isAnswered;
+                if (item.used) {
+                    btn.className = "px-3.5 py-2 rounded-xl border-2 border-slate-200 bg-slate-100 text-slate-400 font-display font-bold text-xs sm:text-base opacity-50 cursor-default";
+                } else {
+                    btn.className = "btn-3d px-3.5 py-2 rounded-xl border-2 border-amber-400 bg-amber-50 hover:bg-amber-200 text-amber-950 font-display font-bold text-xs sm:text-base cursor-pointer transition-all";
+                    btn.onclick = () => pickWordForSlot(item.id);
+                }
+                wordBankEl.appendChild(btn);
+            });
+
+            // Tampilkan tombol Cek Jawaban jika semua slot sudah terisi
+            const allFilled = clozeUserSlots.every(s => s !== null);
+            const checkBtn = document.getElementById('check-cloze-btn');
+            if (allFilled && !isAnswered) {
+                checkBtn.classList.remove('hidden');
+            } else {
+                checkBtn.classList.add('hidden');
+            }
+        }
+
+        function pickWordForSlot(bankItemId) {
+            if (isAnswered) return;
+            const emptySlotIndex = clozeUserSlots.findIndex(s => s === null);
+            if (emptySlotIndex === -1) return;
+
+            const item = clozeBankItems.find(b => b.id === bankItemId);
+            if (!item || item.used) return;
+
+            item.used = true;
+            clozeUserSlots[emptySlotIndex] = item;
+            renderClozeBoard();
+        }
+
+        function removeWordFromSlot(slotIndex) {
+            if (isAnswered) return;
+            const slotItem = clozeUserSlots[slotIndex];
+            if (!slotItem) return;
+
+            const bankItem = clozeBankItems.find(b => b.id === slotItem.id);
+            if (bankItem) bankItem.used = false;
+            clozeUserSlots[slotIndex] = null;
+            renderClozeBoard();
+        }
+
+        function checkClozeAnswer() {
+            if (isAnswered) return;
+            isAnswered = true;
+
+            const q = activeQuestions[currentQuestionIndex];
+            const isCorrect = clozeUserSlots.every((slot, idx) =>
+                slot && slot.word.toLowerCase() === q.answers[idx].toLowerCase()
+            );
+
+            // Susun teks kalimat lengkap untuk riwayat jawaban
+            let fullPrompt = "";
+            let userSentence = "";
+            let correctSentence = "";
+            q.parts.forEach((p, idx) => {
+                fullPrompt += p + (idx < q.answers.length ? "[___]" : "");
+                userSentence += p + (idx < q.answers.length ? (clozeUserSlots[idx]?.word || "") : "");
+                correctSentence += p + (idx < q.answers.length ? q.answers[idx] : "");
+            });
+
+            userAnswers.push({
+                category: q.category,
+                question: fullPrompt,
+                selected: clozeUserSlots.map(s => s.word).join(" - "),
+                correct: q.answers.join(" - "),
+                isCorrect: isCorrect,
+                explanation: q.explanation
+            });
+
+            renderClozeBoard();
+
+            const quizScreen = document.getElementById('quiz-screen');
+            const feedbackBox = document.getElementById('feedback-box');
+            const feedbackEmoji = document.getElementById('feedback-emoji');
+            const feedbackTitle = document.getElementById('feedback-title');
+            const feedbackExplanation = document.getElementById('feedback-explanation');
+
+            if (isCorrect) {
+                correctCount++;
+                const currentScore = Math.round((correctCount / activeQuestions.length) * 100);
+                document.getElementById('current-score').textContent = currentScore;
+
+                playCorrectSound();
+                if (typeof confetti === 'function') {
+                    confetti({ particleCount: 50, spread: 60, origin: { y: 0.7 } });
+                }
+
+                feedbackBox.className = "rounded-xl sm:rounded-2xl px-3 py-2 sm:p-3 mb-2 border-2 border-emerald-400 bg-emerald-50 text-emerald-900 animate-pop";
+                feedbackEmoji.textContent = "🎉";
+                feedbackTitle.textContent = "Hebat! Kalimatmu Tepat!";
+                feedbackTitle.className = "font-display text-xs sm:text-base font-bold text-emerald-700 leading-tight";
+            } else {
+                playWrongSound();
+                quizScreen.classList.remove('animate-shake');
+                void quizScreen.offsetWidth;
+                quizScreen.classList.add('animate-shake');
+
+                feedbackBox.className = "rounded-xl sm:rounded-2xl px-3 py-2 sm:p-3 mb-2 border-2 border-rose-400 bg-rose-50 text-rose-900 animate-pop";
+                feedbackEmoji.textContent = "🙊";
+                feedbackTitle.textContent = `Tet-tot! Kata tepat: ${q.answers.join(" • ")}`;
+                feedbackTitle.className = "font-display text-xs sm:text-base font-bold text-rose-700 leading-tight";
+            }
+
+            feedbackExplanation.textContent = q.explanation;
+            feedbackBox.classList.remove('hidden');
+
+            const nextBtn = document.getElementById('next-btn');
+            nextBtn.textContent = (currentQuestionIndex === activeQuestions.length - 1)
+                ? "🏆 Lihat Hasil Akhir"
+                : "Soal Berikutnya ➡️";
+            nextBtn.classList.remove('hidden');
+        }
+
+        function selectAnswer(selectedIndex) {
+            if (isAnswered) return;
+            isAnswered = true;
+
+            const q = activeQuestions[currentQuestionIndex];
+            const isCorrect = selectedIndex === q.correctIndex;
+            const quizScreen = document.getElementById('quiz-screen');
+            const feedbackBox = document.getElementById('feedback-box');
+            const feedbackEmoji = document.getElementById('feedback-emoji');
+            const feedbackTitle = document.getElementById('feedback-title');
+            const feedbackExplanation = document.getElementById('feedback-explanation');
+
+            userAnswers.push({
+                category: q.category,
+                question: q.question,
+                selected: q.options[selectedIndex],
+                correct: q.options[q.correctIndex],
+                isCorrect: isCorrect,
+                explanation: q.explanation
+            });
+
+            for (let i = 0; i < q.options.length; i++) {
+                const btn = document.getElementById(`option-btn-${i}`);
+                const badge = document.getElementById(`badge-${i}`);
+                btn.disabled = true;
+                btn.classList.remove('hover:bg-sky-50', 'hover:border-sky-400', 'cursor-pointer');
+                btn.classList.add('cursor-default');
+
+                if (i === q.correctIndex) {
+                    btn.classList.remove('border-slate-200', 'bg-white');
+                    btn.classList.add('border-emerald-500', 'bg-emerald-50');
+                    badge.classList.remove('bg-sky-100', 'text-sky-800');
+                    badge.classList.add('bg-emerald-500', 'text-white');
+                    badge.textContent = '✓';
+                } else if (i === selectedIndex && !isCorrect) {
+                    btn.classList.remove('border-slate-200', 'bg-white');
+                    btn.classList.add('border-rose-500', 'bg-rose-50');
+                    badge.classList.remove('bg-sky-100', 'text-sky-800');
+                    badge.classList.add('bg-rose-500', 'text-white');
+                    badge.textContent = '✗';
+                } else {
+                    btn.classList.add('opacity-50');
+                }
+            }
+
+            if (isCorrect) {
+                correctCount++;
+                const currentScore = Math.round((correctCount / activeQuestions.length) * 100);
+                document.getElementById('current-score').textContent = currentScore;
+
+                playCorrectSound();
+                if (typeof confetti === 'function') {
+                    confetti({
+                        particleCount: 50,
+                        spread: 60,
+                        origin: { y: 0.7 }
+                    });
+                }
+
+                feedbackBox.className = "rounded-xl sm:rounded-2xl px-3 py-2 sm:p-3 mb-2 border-2 border-emerald-400 bg-emerald-50 text-emerald-900 animate-pop";
+                feedbackEmoji.textContent = "🎉";
+                feedbackTitle.textContent = "Hebat! Jawabanmu Benar!";
+                feedbackTitle.className = "font-display text-xs sm:text-base font-bold text-emerald-700 leading-tight";
+            } else {
+                playWrongSound();
+
+                quizScreen.classList.remove('animate-shake');
+                void quizScreen.offsetWidth;
+                quizScreen.classList.add('animate-shake');
+
+                feedbackBox.className = "rounded-xl sm:rounded-2xl px-3 py-2 sm:p-3 mb-2 border-2 border-rose-400 bg-rose-50 text-rose-900 animate-pop";
+                feedbackEmoji.textContent = "🙊";
+                feedbackTitle.textContent = `Tet-tot! Jawaban tepat: ${letters[q.correctIndex]}`;
+                feedbackTitle.className = "font-display text-xs sm:text-base font-bold text-rose-700 leading-tight";
+            }
+
+            feedbackExplanation.textContent = q.explanation;
+            feedbackBox.classList.remove('hidden');
+
+            const nextBtn = document.getElementById('next-btn');
+            nextBtn.textContent = (currentQuestionIndex === activeQuestions.length - 1)
+                ? "🏆 Lihat Hasil Akhir"
+                : "Soal Berikutnya ➡️";
+            nextBtn.classList.remove('hidden');
+        }
+
+        function nextQuestion() {
+            currentQuestionIndex++;
+            if (currentQuestionIndex < activeQuestions.length) {
+                renderQuestion();
+            } else {
+                showResult();
+            }
+        }
+
+        function showResult() {
+            document.getElementById('quiz-screen').classList.add('hidden');
+            document.getElementById('result-screen').classList.remove('hidden');
+
+            const total = activeQuestions.length;
+            const wrongCount = total - correctCount;
+            const finalScore = Math.round((correctCount / total) * 100);
+
+            document.getElementById('final-score').textContent = finalScore;
+            document.getElementById('final-correct').textContent = correctCount;
+            document.getElementById('final-wrong').textContent = wrongCount;
+
+            const badge = document.getElementById('result-badge');
+            const stars = document.getElementById('stars-container');
+            const predicate = document.getElementById('result-predicate');
+
+            if (finalScore >= 90) {
+                badge.textContent = "🏆";
+                stars.textContent = "⭐⭐⭐";
+                predicate.textContent = "Luar Biasa! Pelajar Pancasila Teladan!";
+                playFinishFanfare();
+                if (typeof confetti === 'function') {
+                    confetti({ particleCount: 90, spread: 80, origin: { y: 0.6 } });
+                }
+            } else if (finalScore >= 70) {
+                badge.textContent = "🥇";
+                stars.textContent = "⭐⭐";
+                predicate.textContent = "Bagus Sekali! Terus Tingkatkan Belajarmu!";
+                playFinishFanfare();
+            } else {
+                badge.textContent = "📖";
+                stars.textContent = "⭐";
+                predicate.textContent = "Tetap Semangat! Ayo Coba Lagi!";
+                playCorrectSound();
+            }
+
+            const breakdownEl = document.getElementById('category-breakdown');
+            breakdownEl.innerHTML = '';
+            const categoriesInQuiz = [...new Set(activeQuestions.map(q => q.category))];
+
+            categoriesInQuiz.forEach(catName => {
+                const catTotal = userAnswers.filter(a => a.category === catName).length;
+                const catCorrect = userAnswers.filter(a => a.category === catName && a.isCorrect).length;
+                const meta = categoryMeta[catName] || { icon: "📘", cardClass: "bg-slate-50 border-slate-200 text-slate-800" };
+
+                const card = document.createElement('div');
+                card.className = `${meta.cardClass} border rounded-xl px-2 py-1.5 flex items-center justify-between gap-1.5 min-w-0`;
+                card.innerHTML = `
+                    <div class="flex items-center gap-1 text-left min-w-0">
+                        <span class="text-sm sm:text-base shrink-0">${meta.icon}</span>
+                        <p class="font-display font-bold text-slate-800 text-[10px] sm:text-xs truncate">${catName}</p>
+                    </div>
+                    <span class="font-display font-bold text-xs sm:text-sm bg-white px-1.5 py-0.5 rounded-lg border border-slate-200 shrink-0">
+                        ${catCorrect}/${catTotal}
+                    </span>
+                `;
+                breakdownEl.appendChild(card);
+            });
+
+            const reviewList = document.getElementById('review-list');
+            reviewList.innerHTML = '';
+
+            userAnswers.forEach((item, index) => {
+                const card = document.createElement('div');
+                card.className = `p-2.5 rounded-xl border ${item.isCorrect ? 'bg-emerald-50/70 border-emerald-200' : 'bg-rose-50/70 border-rose-200'}`;
+                card.innerHTML = `
+                    <div class="flex items-start justify-between gap-2 mb-1">
+                        <span class="font-bold text-xs text-slate-800">
+                            ${index + 1}. <span class="text-[10px] font-semibold text-slate-500">[${item.category}]</span> ${item.question.replace(/\n/g, ' ')}
+                        </span>
+                        <span class="shrink-0 text-[10px] font-bold px-2 py-0.5 rounded-md ${item.isCorrect ? 'bg-emerald-200 text-emerald-900' : 'bg-rose-200 text-rose-900'}">
+                            ${item.isCorrect ? '✓ Benar' : '✗ Salah'}
+                        </span>
+                    </div>
+                    <p class="text-[11px] text-slate-600">
+                        Jawabanmu: <strong class="${item.isCorrect ? 'text-emerald-700' : 'text-rose-700'}">${item.selected}</strong>
+                        ${!item.isCorrect ? ` | Tepat: <strong class="text-emerald-700">${item.correct}</strong>` : ''}
+                    </p>
+                    <p class="text-[11px] text-slate-500 mt-0.5 italic">💡 ${item.explanation}</p>
+                `;
+                reviewList.appendChild(card);
+            });
+        }
+
+        function restartQuiz() {
+            document.getElementById('result-screen').classList.add('hidden');
+            document.getElementById('start-screen').classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
