@@ -1,0 +1,1963 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kuis Bahasa Indonesia Kelas 3 SD (60 Soal Interaktif)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Fredoka & Nunito ramah anak -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Canvas Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <style>
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: linear-gradient(135deg, #DBEAFE 0%, #FEF3C7 50%, #DCFCE7 100%);
+            height: 100vh;
+            height: 100dvh;
+            overflow: hidden;
+        }
+
+        h1, h2, h3, .font-display {
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            15%, 45%, 75% { transform: translateX(-8px); }
+            30%, 60%, 90% { transform: translateX(8px); }
+        }
+        .animate-shake {
+            animation: shake 0.45s cubic-bezier(.36,.07,.19,.97) both;
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0.95); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .animate-pop {
+            animation: popIn 0.25s ease-out forwards;
+        }
+
+        .btn-3d {
+            transition: all 0.12s ease;
+            box-shadow: 0 3px 0 rgba(0, 0, 0, 0.12);
+        }
+        .btn-3d:active:not(:disabled) {
+            transform: translateY(2px);
+            box-shadow: 0 1px 0 rgba(0, 0, 0, 0.12);
+        }
+
+        .bg-pattern {
+            background-image: radial-gradient(#3B82F6 1.5px, transparent 1.5px), radial-gradient(#10B981 1.5px, #ffffff00 1.5px);
+            background-size: 42px 42px;
+            background-position: 0 0, 21px 21px;
+        }
+
+        .thin-scroll::-webkit-scrollbar {
+            width: 5px;
+        }
+        .thin-scroll::-webkit-scrollbar-thumb {
+            background-color: #cbd5e1;
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+<body class="bg-pattern text-slate-800 flex flex-col items-center justify-between p-2.5 sm:p-4 select-none">
+
+    <!-- Header Kompak (Dioptimalkan untuk Tablet & Mobile) -->
+    <header class="w-full max-w-4xl shrink-0 bg-white/95 backdrop-blur-md rounded-2xl sm:rounded-3xl shadow-md border-2 sm:border-4 border-blue-300 px-3 py-2 sm:p-3.5 mb-2 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+            <div class="w-9 h-9 sm:w-12 sm:h-12 shrink-0 rounded-xl sm:rounded-2xl bg-gradient-to-tr from-blue-500 to-emerald-500 flex items-center justify-center text-white text-lg sm:text-2xl shadow-sm">
+                📘
+            </div>
+            <div class="truncate">
+                <span class="block text-[10px] sm:text-xs font-extrabold uppercase tracking-wider text-blue-600 leading-none">Bahasa Indonesia • Kelas 3 SD</span>
+                <h1 class="text-sm sm:text-lg md:text-xl font-bold text-slate-800 truncate">Petualangan Membaca & Bermain (60 Soal)</h1>
+            </div>
+        </div>
+
+        <!-- Tombol Audio -->
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+            <button onclick="playCorrectSound()" title="Suara Benar" class="btn-3d bg-emerald-100 hover:bg-emerald-200 text-emerald-800 border-2 border-emerald-300 text-xs font-bold px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-xl flex items-center gap-1 cursor-pointer">
+                <span>🎵</span> <span class="hidden md:inline">Tes Benar</span>
+            </button>
+            <button onclick="playWrongSound()" title="Suara Salah" class="btn-3d bg-rose-100 hover:bg-rose-200 text-rose-800 border-2 border-rose-300 text-xs font-bold px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-xl flex items-center gap-1 cursor-pointer">
+                <span>📢</span> <span class="hidden md:inline">Tes Salah</span>
+            </button>
+            <button id="mute-btn" onclick="toggleMute()" class="btn-3d bg-amber-300 hover:bg-amber-400 text-amber-950 border-2 border-amber-500 text-xs font-bold px-2.5 py-1.5 sm:px-3.5 sm:py-2 rounded-xl flex items-center gap-1 cursor-pointer">
+                <span id="mute-icon">🔊</span>
+                <span id="mute-text" class="hidden sm:inline">Aktif</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Kontainer Utama 1 Layar Penuh Tablet -->
+    <main id="app-container" class="w-full max-w-4xl flex-1 min-h-0 flex flex-col justify-center overflow-hidden">
+
+        <!-- 1. LAYAR MULAI -->
+        <section id="start-screen" class="w-full h-full max-h-full bg-white rounded-2xl sm:rounded-3xl shadow-xl border-2 sm:border-4 border-amber-300 p-4 sm:p-6 flex flex-col justify-between text-center animate-pop overflow-hidden">
+            <div class="shrink-0">
+                <div class="inline-flex items-center justify-center gap-2.5 px-5 h-12 sm:h-14 rounded-full bg-blue-100 border-2 sm:border-4 border-blue-300 text-xl sm:text-3xl mb-1.5 shadow-inner">
+                    <span>🪁</span>
+                    <span>🤝</span>
+                    <span>🔥</span>
+                    <span>😊</span>
+                </div>
+                <h2 class="text-lg sm:text-2xl md:text-3xl font-bold text-slate-800 leading-tight">
+                    Kuis Interaktif <span class="text-blue-600">Bahasa Indonesia Kelas 3</span>
+                </h2>
+                <p class="text-slate-600 text-xs sm:text-sm max-w-2xl mx-auto mt-1">
+                    Dilengkapi 4 permainan seru: <strong>Pilihan Ganda, Tarik Garis, Pilah Kartu, & Kalimat Rumpang</strong>!
+                </p>
+            </div>
+
+            <!-- Pilihan Bab / Mode -->
+            <div class="w-full max-w-3xl mx-auto my-auto py-1 text-left">
+                <div id="category-selector" class="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-2.5">
+                    <button type="button" data-full-width="true" onclick="selectMode('ALL', this)" class="cat-choice-btn active-cat sm:col-span-2 px-3.5 py-2.5 sm:p-3 rounded-xl border-2 border-blue-500 bg-blue-50 text-blue-900 font-bold text-xs sm:text-base flex items-center justify-between cursor-pointer transition-all">
+                        <span class="truncate">🌟 Semua Bab Lengkap (PG + Tarik Garis + Pilah Kartu + Rumpang)</span>
+                        <span class="bg-blue-600 text-white px-2.5 py-0.5 rounded-lg text-xs shrink-0 ml-2">60 Soal</span>
+                    </button>
+                    <button type="button" onclick="selectMode('Bab 1: Ayo Main!', this)" class="cat-choice-btn px-3.5 py-2.5 sm:p-3 rounded-xl border-2 border-slate-200 bg-white hover:bg-blue-50 text-slate-700 font-bold text-xs sm:text-sm flex items-center justify-between cursor-pointer transition-all">
+                        <span class="truncate">🪁 Bab 1: Ayo Main!</span>
+                        <span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded-md text-xs shrink-0 ml-1">15 Soal</span>
+                    </button>
+                    <button type="button" onclick="selectMode('Bab 2: Kawan Seiring', this)" class="cat-choice-btn px-3.5 py-2.5 sm:p-3 rounded-xl border-2 border-slate-200 bg-white hover:bg-blue-50 text-slate-700 font-bold text-xs sm:text-sm flex items-center justify-between cursor-pointer transition-all">
+                        <span class="truncate">🤝 Bab 2: Kawan Seiring</span>
+                        <span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded-md text-xs shrink-0 ml-1">15 Soal</span>
+                    </button>
+                    <button type="button" onclick="selectMode('Bab 3: Pengobar Semangat', this)" class="cat-choice-btn px-3.5 py-2.5 sm:p-3 rounded-xl border-2 border-slate-200 bg-white hover:bg-blue-50 text-slate-700 font-bold text-xs sm:text-sm flex items-center justify-between cursor-pointer transition-all">
+                        <span class="truncate">🔥 Bab 3: Pengobar Semangat</span>
+                        <span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded-md text-xs shrink-0 ml-1">15 Soal</span>
+                    </button>
+                    <button type="button" onclick="selectMode('Bab 4: Senyum di Sekitarku', this)" class="cat-choice-btn px-3.5 py-2.5 sm:p-3 rounded-xl border-2 border-slate-200 bg-white hover:bg-blue-50 text-slate-700 font-bold text-xs sm:text-sm flex items-center justify-between cursor-pointer transition-all">
+                        <span class="truncate">😊 Bab 4: Senyum di Sekitarku</span>
+                        <span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded-md text-xs shrink-0 ml-1">15 Soal</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="shrink-0 pt-1">
+                <button onclick="startQuiz()" class="btn-3d w-full sm:w-auto bg-gradient-to-r from-blue-500 to-emerald-500 hover:from-blue-600 hover:to-emerald-600 text-white font-display text-base sm:text-xl font-bold px-10 py-3 rounded-2xl border-b-4 border-blue-700 cursor-pointer">
+                    🚀 Mulai Petualangan!
+                </button>
+            </div>
+        </section>
+
+        <!-- 2A. LAYAR TARIK GARIS INTERAKTIF (10 SOAL / 2 RONDE) -->
+        <section id="matching-screen" class="hidden w-full h-full max-h-full bg-white rounded-2xl sm:rounded-3xl shadow-xl border-2 sm:border-4 border-amber-300 p-3.5 sm:p-5 flex flex-col justify-between transition-all overflow-hidden">
+            <div class="shrink-0">
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                    <div class="flex items-center gap-2 min-w-0">
+                        <span class="bg-amber-100 text-amber-900 font-display font-bold px-3 py-1 rounded-xl border border-amber-300 text-xs sm:text-sm shrink-0">
+                            Tarik Garis • Ronde <span id="match-round">1</span>/2
+                        </span>
+                        <span id="match-cat-badge" class="bg-blue-100 text-blue-800 font-display font-bold px-3 py-1 rounded-xl border border-blue-200 text-xs sm:text-sm truncate">
+                            🪁 Bab 1: Ayo Main!
+                        </span>
+                    </div>
+                    <div class="flex items-center gap-1.5 bg-emerald-100 text-emerald-900 font-display font-bold px-3 py-1 rounded-xl border border-emerald-300 text-xs sm:text-sm shrink-0">
+                        <span>⭐</span>
+                        <span id="match-score">0</span>
+                    </div>
+                </div>
+
+                <div class="bg-amber-50 border border-amber-200 rounded-xl px-3 py-1.5 text-center mb-1.5">
+                    <p id="match-instruction" class="text-xs sm:text-sm font-bold text-amber-900">
+                        Sentuh dan tarik garis dari kotak kiri ke pasangannya di kanan!
+                    </p>
+                </div>
+            </div>
+
+            <!-- Papan Tarik Garis -->
+            <div id="matching-board" class="relative flex-1 min-h-0 flex items-stretch justify-between gap-8 sm:gap-20 py-1 select-none touch-none">
+                <svg id="matching-svg" class="absolute inset-0 w-full h-full pointer-events-none z-10"></svg>
+                <div id="match-left-col" class="w-1/2 flex flex-col justify-around gap-2 z-20"></div>
+                <div id="match-right-col" class="w-1/2 flex flex-col justify-around gap-2 z-20"></div>
+            </div>
+
+            <div class="shrink-0 mt-2">
+                <button id="match-next-btn" onclick="nextMatchingRound()" class="hidden btn-3d w-full bg-emerald-500 hover:bg-emerald-600 text-white font-display text-base sm:text-lg font-bold py-2.5 sm:py-3 rounded-xl sm:rounded-2xl border-b-4 border-emerald-700 cursor-pointer animate-pop">
+                    Lanjut Berikutnya ➡️
+                </button>
+            </div>
+        </section>
+
+        <!-- 2B. LAYAR SOAL MULTI-FORMAT (PILIHAN GANDA, PILAH KARTU, KALIMAT RUMPANG) -->
+        <section id="quiz-screen" class="hidden w-full h-full max-h-full bg-white rounded-2xl sm:rounded-3xl shadow-xl border-2 sm:border-4 border-blue-300 p-3.5 sm:p-5 flex flex-col justify-between transition-all overflow-hidden">
+            <!-- Header Soal -->
+            <div class="shrink-0">
+                <div class="flex items-center justify-between gap-2 mb-2">
+                    <div class="flex items-center gap-2 min-w-0">
+                        <span class="bg-blue-100 text-blue-800 font-display font-bold px-3 py-1 rounded-xl border border-blue-200 text-xs sm:text-sm shrink-0">
+                            <span id="question-number">1</span>/<span id="total-questions">60</span>
+                        </span>
+                        <span id="category-badge" class="bg-emerald-100 text-emerald-800 font-display font-bold px-3 py-1 rounded-xl border border-emerald-200 text-xs sm:text-sm truncate">
+                            🪁 Bab 1: Ayo Main!
+                        </span>
+                        <span id="format-badge" class="hidden md:inline-block bg-purple-100 text-purple-800 font-display font-bold px-2.5 py-1 rounded-xl border border-purple-200 text-xs shrink-0">
+                            Pilihan Ganda
+                        </span>
+                    </div>
+                    <div class="flex items-center gap-1.5 bg-amber-100 text-amber-900 font-display font-bold px-3 py-1 rounded-xl border border-amber-300 text-xs sm:text-sm shrink-0">
+                        <span>⭐</span>
+                        <span id="current-score">0</span>
+                    </div>
+                </div>
+
+                <!-- Progress Bar -->
+                <div class="w-full h-2 sm:h-2.5 bg-slate-100 rounded-full overflow-hidden mb-2.5 border border-slate-200">
+                    <div id="progress-bar" class="h-full bg-gradient-to-r from-blue-400 via-amber-400 to-emerald-400 transition-all duration-500 rounded-full" style="width: 5%;"></div>
+                </div>
+            </div>
+
+            <!-- Area Tengah: Ilustrasi + Bacaan + Pertanyaan + Interaksi -->
+            <div class="flex-1 min-h-0 flex flex-col justify-center gap-2.5 sm:gap-3 overflow-hidden">
+                <!-- Kotak Ilustrasi & Pertanyaan -->
+                <div class="bg-blue-50/90 border-2 border-blue-200 rounded-2xl px-3.5 py-2.5 sm:p-4 shrink-0 flex items-center gap-3 sm:gap-4">
+                    <div id="question-visual" class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-white border-2 border-blue-200 flex items-center justify-center text-4xl sm:text-5xl shrink-0 shadow-sm">
+                        🪁
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <div id="reading-passage" class="hidden text-xs sm:text-sm font-semibold text-slate-700 bg-amber-50 border border-amber-300 rounded-xl px-3 py-1.5 mb-1.5 leading-snug"></div>
+                        <div id="question-text" class="text-sm sm:text-lg font-bold text-slate-800 leading-snug">
+                            Memuat pertanyaan...
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FORMAT 1: PILIHAN GANDA (Grid 2 kolom di tablet landscape agar lega) -->
+                <div id="options-container" class="grid grid-cols-1 md:grid-cols-2 gap-2 sm:gap-2.5"></div>
+
+                <!-- FORMAT 2: PILAH KARTU / KELOMPOKKAN (2 Tombol Kategori Besar) -->
+                <div id="sorting-container" class="hidden grid grid-cols-2 gap-3 sm:gap-4 py-1"></div>
+
+                <!-- FORMAT 3: LENGKAPI KALIMAT RUMPANG (Tap-to-Fill) -->
+                <div id="cloze-container" class="hidden flex flex-col items-center gap-2.5 sm:gap-3">
+                    <p class="text-xs font-bold text-slate-500 text-center">
+                        Ketuk kotak kata di bawah untuk mengisi bagian yang kosong (ketuk kata di kalimat untuk membatalkan):
+                    </p>
+                    <div id="word-bank" class="flex flex-wrap items-center justify-center gap-2 w-full"></div>
+                    <button id="check-cloze-btn" onclick="checkClozeAnswer()" class="hidden btn-3d bg-emerald-500 hover:bg-emerald-600 text-white font-display text-sm sm:text-base font-bold px-7 py-2 rounded-xl border-b-4 border-emerald-700 cursor-pointer animate-pop">
+                        ✅ Cek Jawaban
+                    </button>
+                </div>
+            </div>
+
+            <!-- Umpan Balik & Tombol Lanjut -->
+            <div class="shrink-0 mt-2">
+                <div id="feedback-box" class="hidden rounded-xl sm:rounded-2xl px-3.5 py-2 sm:p-3 mb-2 border-2 transition-all">
+                    <div class="flex items-start gap-2.5">
+                        <div id="feedback-emoji" class="text-xl sm:text-2xl select-none shrink-0">🎉</div>
+                        <div class="flex-1 min-w-0">
+                            <h3 id="feedback-title" class="font-display text-xs sm:text-base font-bold leading-tight">Hebat! Jawabanmu Benar!</h3>
+                            <p id="feedback-explanation" class="text-xs sm:text-sm leading-snug mt-0.5 line-clamp-2"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <button id="next-btn" onclick="nextQuestion()" class="hidden btn-3d w-full bg-blue-500 hover:bg-blue-600 text-white font-display text-base sm:text-lg font-bold py-2.5 sm:py-3 rounded-xl sm:rounded-2xl border-b-4 border-blue-700 cursor-pointer">
+                    Soal Berikutnya ➡️
+                </button>
+            </div>
+        </section>
+
+        <!-- 3. LAYAR HASIL AKHIR -->
+        <section id="result-screen" class="hidden w-full h-full max-h-full bg-white rounded-2xl sm:rounded-3xl shadow-xl border-2 sm:border-4 border-emerald-300 p-4 sm:p-6 flex flex-col justify-between text-center animate-pop overflow-hidden">
+            <div class="shrink-0">
+                <div class="flex items-center justify-center gap-2 mb-1">
+                    <span id="result-badge" class="text-3xl sm:text-4xl">🏆</span>
+                    <h2 class="text-xl sm:text-2xl font-bold text-slate-800">Petualangan Selesai!</h2>
+                    <span id="stars-container" class="text-xl sm:text-2xl">⭐⭐⭐</span>
+                </div>
+                <p id="result-predicate" class="text-xs sm:text-base font-display font-bold text-emerald-600 mb-2">
+                    Luar Biasa! Siswa Kelas 3 Hebat Berbahasa Indonesia!
+                </p>
+
+                <!-- Kartu Skor -->
+                <div class="grid grid-cols-3 gap-2.5 max-w-lg mx-auto mb-2">
+                    <div class="bg-blue-50 border border-blue-200 rounded-xl p-2">
+                        <p class="text-[10px] font-bold text-blue-600 uppercase">Nilai Akhir</p>
+                        <p id="final-score" class="font-display text-xl sm:text-2xl font-bold text-blue-800 leading-tight">100</p>
+                    </div>
+                    <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-2">
+                        <p class="text-[10px] font-bold text-emerald-600 uppercase">Benar</p>
+                        <p id="final-correct" class="font-display text-xl sm:text-2xl font-bold text-emerald-800 leading-tight">60</p>
+                    </div>
+                    <div class="bg-rose-50 border border-rose-200 rounded-xl p-2">
+                        <p class="text-[10px] font-bold text-rose-600 uppercase">Salah</p>
+                        <p id="final-wrong" class="font-display text-xl sm:text-2xl font-bold text-rose-800 leading-tight">0</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Rincian Bab & Daftar Jawaban -->
+            <div class="flex-1 min-h-0 flex flex-col gap-2 my-1 overflow-hidden">
+                <div id="category-breakdown" class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 shrink-0"></div>
+
+                <div class="flex-1 min-h-0 text-left bg-slate-50 border border-slate-200 rounded-xl p-3 overflow-y-auto thin-scroll">
+                    <h3 class="font-display text-xs sm:text-sm font-bold text-slate-700 mb-2 flex items-center gap-1.5">
+                        <span>📖</span> Ringkasan Jawaban & Pembahasan
+                    </h3>
+                    <div id="review-list" class="space-y-2"></div>
+                </div>
+            </div>
+
+            <div class="shrink-0 pt-1">
+                <button onclick="restartQuiz()" class="btn-3d w-full sm:w-auto bg-gradient-to-r from-blue-500 to-emerald-500 hover:from-blue-600 hover:to-emerald-600 text-white font-display text-base sm:text-lg font-bold px-10 py-2.5 rounded-xl sm:rounded-2xl border-b-4 border-blue-700 cursor-pointer">
+                    🔄 Main Lagi
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="w-full max-w-4xl shrink-0 text-center text-[10px] sm:text-xs text-slate-500 mt-1.5 truncate">
+        Bahasa Indonesia Kelas 3 SD • Rajin Membaca, Santun Berbicara 📚✨
+    </footer>
+
+    <script>
+        // ==========================================
+        // 1. SISTEM EFEK SUARA (WEB AUDIO API)
+        // ==========================================
+        let audioCtx = null;
+        let isMuted = false;
+
+        function initAudio() {
+            if (!audioCtx) {
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                audioCtx = new AudioContextClass();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        function toggleMute() {
+            isMuted = !isMuted;
+            const icon = document.getElementById('mute-icon');
+            const text = document.getElementById('mute-text');
+            const btn = document.getElementById('mute-btn');
+
+            if (isMuted) {
+                icon.textContent = '🔇';
+                text.textContent = 'Mati';
+                btn.classList.remove('bg-amber-300', 'hover:bg-amber-400', 'border-amber-500');
+                btn.classList.add('bg-slate-200', 'hover:bg-slate-300', 'border-slate-400');
+            } else {
+                icon.textContent = '🔊';
+                text.textContent = 'Aktif';
+                btn.classList.remove('bg-slate-200', 'hover:bg-slate-300', 'border-slate-400');
+                btn.classList.add('bg-amber-300', 'hover:bg-amber-400', 'border-amber-500');
+                initAudio();
+            }
+        }
+
+        function playCorrectSound() {
+            if (isMuted) return;
+            initAudio();
+            const now = audioCtx.currentTime;
+            const notes = [523.25, 659.25, 783.99, 1046.50];
+            notes.forEach((freq, i) => {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(freq, now + i * 0.09);
+
+                gain.gain.setValueAtTime(0.001, now + i * 0.09);
+                gain.gain.linearRampToValueAtTime(0.28, now + i * 0.09 + 0.02);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.09 + 0.35);
+
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(now + i * 0.09);
+                osc.stop(now + i * 0.09 + 0.36);
+            });
+        }
+
+        function playWrongSound() {
+            if (isMuted) return;
+            initAudio();
+            const now = audioCtx.currentTime;
+
+            const buzzerNotes = [
+                { freq: 145, start: 0, dur: 0.16 },
+                { freq: 112, start: 0.19, dur: 0.32 }
+            ];
+
+            buzzerNotes.forEach(item => {
+                const osc1 = audioCtx.createOscillator();
+                const osc2 = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+
+                osc1.type = 'sawtooth';
+                osc2.type = 'square';
+                osc1.frequency.setValueAtTime(item.freq, now + item.start);
+                osc2.frequency.setValueAtTime(item.freq * 1.07, now + item.start);
+                osc1.frequency.linearRampToValueAtTime(item.freq * 0.85, now + item.start + item.dur);
+
+                gain.gain.setValueAtTime(0.24, now + item.start);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + item.start + item.dur);
+
+                osc1.connect(gain);
+                osc2.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                osc1.start(now + item.start);
+                osc2.start(now + item.start);
+                osc1.stop(now + item.start + item.dur + 0.02);
+                osc2.stop(now + item.start + item.dur + 0.02);
+            });
+
+            const wahNotes = [
+                { f1: 311.13, f2: 293.66, start: 0.54, dur: 0.2 },
+                { f1: 293.66, f2: 277.18, start: 0.76, dur: 0.2 },
+                { f1: 277.18, f2: 261.63, start: 0.98, dur: 0.2 },
+                { f1: 261.63, f2: 220.00, start: 1.20, dur: 0.48 }
+            ];
+
+            wahNotes.forEach(w => {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(w.f1, now + w.start);
+                osc.frequency.linearRampToValueAtTime(w.f2, now + w.start + w.dur);
+
+                gain.gain.setValueAtTime(0.16, now + w.start);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + w.start + w.dur);
+
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(now + w.start);
+                osc.stop(now + w.start + w.dur + 0.02);
+            });
+        }
+
+        function playFinishFanfare() {
+            if (isMuted) return;
+            initAudio();
+            const now = audioCtx.currentTime;
+            const melody = [
+                { f: 523.25, t: 0, d: 0.14 },
+                { f: 523.25, t: 0.15, d: 0.14 },
+                { f: 523.25, t: 0.30, d: 0.14 },
+                { f: 659.25, t: 0.45, d: 0.30 },
+                { f: 587.33, t: 0.78, d: 0.25 },
+                { f: 659.25, t: 1.05, d: 0.25 },
+                { f: 783.99, t: 1.32, d: 0.55 }
+            ];
+
+            melody.forEach(m => {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(m.f, now + m.t);
+
+                gain.gain.setValueAtTime(0.25, now + m.t);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + m.t + m.d);
+
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(now + m.t);
+                osc.stop(now + m.t + m.d + 0.02);
+            });
+        }
+
+        // ==========================================
+        // 2. DATA 60 SOAL BAHASA INDONESIA KELAS 3 SD
+        // (15 Soal per Bab dengan 4 Format Interaktif)
+        // ==========================================
+        const categoryMeta = {
+            "Bab 1: Ayo Main!": {
+                icon: "🪁",
+                badgeClass: "bg-sky-100 text-sky-800 border-sky-200",
+                cardClass: "bg-sky-50 border-sky-200 text-sky-800"
+            },
+            "Bab 2: Kawan Seiring": {
+                icon: "🤝",
+                badgeClass: "bg-emerald-100 text-emerald-800 border-emerald-200",
+                cardClass: "bg-emerald-50 border-emerald-200 text-emerald-800"
+            },
+            "Bab 3: Pengobar Semangat": {
+                icon: "🔥",
+                badgeClass: "bg-amber-100 text-amber-800 border-amber-200",
+                cardClass: "bg-amber-50 border-amber-200 text-amber-800"
+            },
+            "Bab 4: Senyum di Sekitarku": {
+                icon: "😊",
+                badgeClass: "bg-rose-100 text-rose-800 border-rose-200",
+                cardClass: "bg-rose-50 border-rose-200 text-rose-800"
+            }
+        };
+
+        // 10 Soal Format Tarik Garis (5 dari Bab 1 + 5 dari Bab 4)
+        const matchingRoundsData = [
+            // Ronde 1 (5 Soal Bab 1: Alat Permainan & Tanda Baca)
+            {
+                title: "🪁 Bab 1: Alat Permainan & Tanda Baca",
+                category: "Bab 1: Ayo Main!",
+                pairs: [
+                    { id: 1, emoji: "❓", left: "Tanda tanya (?)", right: "Akhir kalimat pertanyaan" },
+                    { id: 2, emoji: "❗", left: "Tanda seru (!)", right: "Kalimat perintah atau seruan" },
+                    { id: 3, emoji: "🛑", left: "Tanda titik (.)", right: "Akhir kalimat berita" },
+                    { id: 4, emoji: "🪁", left: "Layang-layang", right: "Dimainkan di tanah lapang" },
+                    { id: 5, emoji: "♟️", left: "Catur & congklak", right: "Permainan di dalam ruangan" }
+                ]
+            },
+            // Ronde 2 (5 Soal Bab 4: Mengenal Lingkungan & Profesi Sekitar)
+            {
+                title: "😊 Bab 4: Profesi & Lingkungan Sekitarku",
+                category: "Bab 4: Senyum di Sekitarku",
+                pairs: [
+                    { id: 6, emoji: "📮", left: "Pak Pos", right: "Mengantarkan surat dan paket" },
+                    { id: 7, emoji: "🩺", left: "Dokter & Perawat", right: "Merawat orang sakit di puskesmas" },
+                    { id: 8, emoji: "🚒", left: "Pemadam Kebakaran", right: "Memadamkan api saat kebakaran" },
+                    { id: 9, emoji: "🌾", left: "Petani", right: "Menanam padi di sawah" },
+                    { id: 10, emoji: "🧹", left: "Petugas Kebersihan", right: "Menjaga jalan dan taman tetap bersih" }
+                ]
+            }
+        ];
+
+        // 50 Soal lainnya (Pilihan Ganda, Pilah Kartu, dan Lengkapi Kalimat Rumpang)
+        const mainQuestionsData = [
+            // ==========================================
+            // BAB 1: AYO MAIN! (10 Soal di sini + 5 Tarik Garis = 15 Soal)
+            // ==========================================
+            {
+                type: "mcq",
+                category: "Bab 1: Ayo Main!",
+                visual: "🤸‍♀️🪨",
+                question: "Permainan tradisional yang dimainkan dengan cara melompati kotak-kotak gambar di tanah menggunakan satu kaki sambil melempar gaco disebut ....",
+                options: ["Engklek", "Petak umpet", "Ular naga", "Bola bekel"],
+                correctIndex: 0,
+                explanation: "Engklek adalah permainan tradisional melompati petak-petak gambar dengan satu kaki secara bergantian."
+            },
+            {
+                type: "mcq",
+                category: "Bab 1: Ayo Main!",
+                visual: "🙈🌳",
+                question: "Dalam permainan petak umpet, tugas utama pemain yang mendapat giliran jaga adalah ....",
+                options: [
+                    "Menutup mata sambil berhitung lalu mencari teman yang bersembunyi",
+                    "Ikut bersembunyi di balik pohon bersama teman lain",
+                    "Melompati tali karet yang dipegang dua teman",
+                    "Memindahkan biji kerang ke dalam lubang papan"
+                ],
+                correctIndex: 0,
+                explanation: "Aturan main petak umpet: penjaga menutup mata sambil berhitung, lalu mencari teman yang bersembunyi."
+            },
+            {
+                type: "mcq",
+                category: "Bab 1: Ayo Main!",
+                visual: "✍️🔤",
+                question: "Manakah penulisan kalimat di bawah ini yang menggunakan huruf kapital dan tanda baca dengan tepat?",
+                options: [
+                    "Beni dan Edo bermain layang-layang di lapangan.",
+                    "beni dan edo bermain layang-layang di lapangan",
+                    "Beni dan edo bermain Layang-Layang di Lapangan?",
+                    "beni dan Edo bermain layang-layang di lapangan!"
+                ],
+                correctIndex: 0,
+                explanation: "Huruf kapital digunakan pada awal kalimat dan nama orang (Beni, Edo), serta diakhiri tanda titik (.)."
+            },
+            {
+                type: "mcq",
+                category: "Bab 1: Ayo Main!",
+                visual: "❓💬",
+                question: "Perhatikan kalimat berikut: \"Di mana kamu menyimpan bola basket itu___\" Tanda baca yang tepat untuk melengkapi kalimat tersebut adalah ....",
+                options: ["Tanda tanya (?)", "Tanda seru (!)", "Tanda titik (.)", "Tanda koma (,)"],
+                correctIndex: 0,
+                explanation: "Kalimat yang menanyakan tempat ('Di mana') merupakan kalimat tanya sehingga diakhiri tanda tanya (?)."
+            },
+            {
+                type: "mcq",
+                category: "Bab 1: Ayo Main!",
+                visual: "📏📝",
+                question: "Perhatikan tulisan tanpa spasi berikut: \"Sitimengajaktamanbermainlompatali.\" Penulisan dengan spasi yang benar adalah ....",
+                options: [
+                    "Siti mengajak teman bermain lompat tali.",
+                    "Siti mengajakteman bermainlompat tali.",
+                    "Sitimengajak teman bermain lompat tali.",
+                    "Siti mengajak temanbermain lompat tali."
+                ],
+                correctIndex: 0,
+                explanation: "Spasi berfungsi memberi jarak antarkata agar tulisan mudah dibaca dan jelas maknanya."
+            },
+            {
+                type: "mcq",
+                category: "Bab 1: Ayo Main!",
+                visual: "📋🏃",
+                passage: "Instruksi Bermain Balap Karung:\n(1) Masuklah ke dalam karung hingga sebatas pinggang.\n(2) Pegang ujung karung dengan kedua tangan.\n(3) Melompatlah menuju garis finis setelah peluit berbunyi.",
+                question: "Berdasarkan instruksi di atas, kapan peserta mulai melompat menuju garis finis?",
+                options: [
+                    "Setelah peluit berbunyi",
+                    "Sebelum masuk ke dalam karung",
+                    "Saat panitia membagikan karung",
+                    "Setelah sampai di garis finis"
+                ],
+                correctIndex: 0,
+                explanation: "Pada langkah ke-3 tertulis jelas bahwa peserta melompat setelah peluit berbunyi."
+            },
+            {
+                type: "sorting",
+                category: "Bab 1: Ayo Main!",
+                visual: "⚽🏠",
+                question: "Kelompokkan benda permainan berikut! Ke manakah tempat yang paling aman untuk memainkan **Bola Sepak**?",
+                buckets: [
+                    { label: "🏞️ Luar Ruangan (Lapangan)", value: "luar" },
+                    { label: "🏠 Dalam Ruangan (Kamar)", value: "dalam" }
+                ],
+                correctValue: "luar",
+                explanation: "Bola sepak dimainkan di luar ruangan seperti lapangan agar luas dan tidak memecahkan barang di rumah."
+            },
+            {
+                type: "sorting",
+                category: "Bab 1: Ayo Main!",
+                visual: "🧩🎲",
+                question: "Kelompokkan benda permainan berikut! Di manakah tempat yang paling cocok untuk menyusun **Papan Puzzle & Ular Tangga**?",
+                buckets: [
+                    { label: "🏞️ Luar Ruangan (Lapangan)", value: "luar" },
+                    { label: "🏠 Dalam Ruangan (Rumah)", value: "dalam" }
+                ],
+                correctValue: "dalam",
+                explanation: "Puzzle dan ular tangga cocok dimainkan di dalam ruangan karena kepingannya kecil agar tidak tertiup angin."
+            },
+            {
+                type: "cloze",
+                category: "Bab 1: Ayo Main!",
+                visual: "✍️🔠",
+                parts: ["Huruf ", " digunakan pada huruf pertama awal kalimat dan awal nama ", "."],
+                answers: ["kapital", "orang"],
+                distractors: ["kecil", "benda", "angka"],
+                explanation: "Huruf kapital (huruf besar) wajib dipakai pada awal kalimat dan nama orang."
+            },
+            {
+                type: "cloze",
+                category: "Bab 1: Ayo Main!",
+                visual: "📢⚠️",
+                parts: ["Kalimat perintah seperti \"Hati-hati saat melompat", "\" diakhiri dengan tanda ", "."],
+                answers: ["!", "seru"],
+                distractors: ["?", "tanya", "titik"],
+                explanation: "Kalimat perintah atau seruan peringatan diakhiri dengan tanda seru (!)."
+            },
+
+            // ==========================================
+            // BAB 2: KAWAN SEIRING (15 Soal)
+            // ==========================================
+            {
+                type: "mcq",
+                category: "Bab 2: Kawan Seiring",
+                visual: "🤝😊",
+                question: "Judul Bab 2 adalah \"Kawan Seiring\". Makna dari ungkapan \"kawan seiring\" adalah ....",
+                options: [
+                    "Sahabat yang selalu bersama dalam suka maupun duka",
+                    "Teman yang hanya mau bermain saat menang",
+                    "Orang asing yang baru ditemui di jalan",
+                    "Lawan bertanding dalam perlombaan"
+                ],
+                correctIndex: 0,
+                explanation: "Kawan seiring berarti sahabat karib yang rukun, saling mendukung, dan berjalan bersama dalam kebaikan."
+            },
+            {
+                type: "mcq",
+                category: "Bab 2: Kawan Seiring",
+                visual: "🩹🚲",
+                passage: "Saat bersepeda bersama di taman, ban sepeda Rani tergelincir batu kerikil hingga ia terjatuh. Lani yang berada di belakangnya segera menghentikan sepedanya dan membantu Rani berdiri.",
+                question: "Sikap Lani dalam cerita pendek tersebut menunjukkan sifat ....",
+                options: [
+                    "Peduli dan suka menolong sahabat",
+                    "Sombong karena sepedanya lebih bagus",
+                    "Acuh tak acuh terhadap teman",
+                    "Terburu-buru ingin pulang ke rumah"
+                ],
+                correctIndex: 0,
+                explanation: "Lani langsung menolong Rani yang terjatuh sebagai bukti kepedulian antarsahabat."
+            },
+            {
+                type: "mcq",
+                category: "Bab 2: Kawan Seiring",
+                visual: "👂💬",
+                question: "Ketika teman sedang menceritakan pengalaman liburannya di depan kelas, sikap menyimak yang baik adalah ....",
+                options: [
+                    "Menatap teman dengan ramah dan mendengarkan hingga selesai",
+                    "Memotong ceritanya dengan cerita milik kita sendiri",
+                    "Mengobrol berbisik-bisik dengan teman sebangku",
+                    "Menertawakan suara teman saat bercerita"
+                ],
+                correctIndex: 0,
+                explanation: "Menyimak dengan tenang hingga pembicara selesai adalah wujud menghargai teman."
+            },
+            {
+                type: "mcq",
+                category: "Bab 2: Kawan Seiring",
+                visual: "🥪🎒",
+                passage: "Waktu istirahat tiba. Udin tampak murung di bangkunya karena kotak bekalnya tertinggal di rumah. Edo melihat hal itu lalu membagi roti lapis miliknya kepada Udin.",
+                question: "Mengapa Udin tampak murung saat waktu istirahat tiba?",
+                options: [
+                    "Karena kotak bekalnya tertinggal di rumah",
+                    "Karena buku gambarnya hilang di kelas",
+                    "Karena ia dimarahi oleh Edo",
+                    "Karena hujan turun sangat deras"
+                ],
+                correctIndex: 0,
+                explanation: "Dalam bacaan disebutkan Udin murung karena kotak bekalnya tertinggal di rumah."
+            },
+            {
+                type: "mcq",
+                category: "Bab 2: Kawan Seiring",
+                visual: "🥪🎒",
+                passage: "Waktu istirahat tiba. Udin tampak murung di bangkunya karena kotak bekalnya tertinggal di rumah. Edo melihat hal itu lalu membagi roti lapis miliknya kepada Udin.",
+                question: "Pesan baik yang dapat kita teladani dari tokoh Edo pada cerita di atas adalah ....",
+                options: [
+                    "Saling berbagi dengan teman yang sedang kesulitan",
+                    "Membawa bekal yang banyak setiap hari",
+                    "Makan di dalam kelas saat pelajaran berlangsung",
+                    "Menyimpan makanan sendiri agar tidak diminta teman"
+                ],
+                correctIndex: 0,
+                explanation: "Edo mencontohkan sikap dermawan dan rela berbagi bekal dengan sahabatnya."
+            },
+            {
+                type: "mcq",
+                category: "Bab 2: Kawan Seiring",
+                visual: "🗣️📖",
+                question: "Saat menceritakan pengalaman pribadi di depan teman-teman, sebaiknya kita menggunakan kalimat yang ....",
+                options: [
+                    "Jelas, runtut, dan santun",
+                    "Sangat pelan seperti berbisik",
+                    "Berbelit-belit dan tergesa-gesa",
+                    "Kasar dan membanggakan diri"
+                ],
+                correctIndex: 0,
+                explanation: "Cerita pengalaman akan menarik dan mudah dipahami pendengar jika disampaikan secara runtut dan santun."
+            },
+            {
+                type: "mcq",
+                category: "Bab 2: Kawan Seiring",
+                visual: "🎨🖌️",
+                passage: "Tugas membuat poster kelompok hampir selesai. Beni bertugas menggambar, Siti mewarnai, dan Dayu menulis judul poster. Pekerjaan mereka pun selesai tepat waktu dengan hasil yang indah.",
+                question: "Mengapa tugas kelompok Beni, Siti, dan Dayu dapat selesai tepat waktu dengan hasil indah?",
+                options: [
+                    "Karena mereka bekerja sama dan membagi tugas dengan adil",
+                    "Karena hanya Dayu yang mengerjakan semua tugas",
+                    "Karena mereka menyontek hasil karya kelompok lain",
+                    "Karena tugasnya dikerjakan oleh kakak di rumah"
+                ],
+                correctIndex: 0,
+                explanation: "Kerja sama dan pembagian tugas yang adil membuat pekerjaan berat terasa ringan dan cepat selesai."
+            },
+            {
+                type: "mcq",
+                category: "Bab 2: Kawan Seiring",
+                visual: "🙏💔",
+                question: "Apabila kita tidak sengaja merusak pensil warna milik teman, kalimat permintaan maaf yang paling santun adalah ....",
+                options: [
+                    "\"Maafkan aku ya, aku tidak sengaja mematahkan pensil warnamu.\"",
+                    "\"Salahmu sendiri menaruh pensil warna di pinggir meja!\"",
+                    "\"Biarkan saja, nanti juga bisa diraut lagi.\"",
+                    "\"Aku tidak mau ganti, itu cuma pensil warna murah.\""
+                ],
+                correctIndex: 0,
+                explanation: "Mengakui kesalahan dengan tulus dan mengucapkan maaf dengan lembut menjaga persahabatan tetap rukun."
+            },
+            {
+                type: "mcq",
+                category: "Bab 2: Kawan Seiring",
+                visual: "📚🏫",
+                passage: "Setiap hari Sabtu, Riko dan Budi pergi ke perpustakaan sekolah. Mereka gemar membaca buku cerita rakyat Nusantara sebelum bel masuk berbunyi.",
+                question: "Kapan Riko dan Budi pergi membaca buku di perpustakaan sekolah?",
+                options: [
+                    "Setiap hari Sabtu sebelum bel masuk berbunyi",
+                    "Setiap hari Minggu siang hari",
+                    "Saat jam pelajaran olahraga berlangsung",
+                    "Setelah bel pulang sekolah berbunyi"
+                ],
+                correctIndex: 0,
+                explanation: "Informasi waktu pada teks menyebutkan kegiatan itu dilakukan setiap hari Sabtu sebelum bel masuk."
+            },
+            {
+                type: "mcq",
+                category: "Bab 2: Kawan Seiring",
+                visual: "🌟👫",
+                question: "Berikut ini yang merupakan manfaat memiliki banyak sahabat yang baik di sekolah adalah ....",
+                options: [
+                    "Belajar dan bermain terasa lebih gembira serta saling membantu",
+                    "Bisa menyuruh teman mengerjakan semua PR kita",
+                    "Boleh bercanda terus saat guru menjelaskan",
+                    "Tidak perlu mematuhi aturan sekolah"
+                ],
+                correctIndex: 0,
+                explanation: "Sahabat yang baik membuat suasana belajar menyenangkan dan saling mengingatkan dalam kebaikan."
+            },
+            {
+                type: "sorting",
+                category: "Bab 2: Kawan Seiring",
+                visual: "🤗🗣️",
+                question: "Pilah Sikap Pertemanan! Termasuk sikap apakah **\"Mendengarkan cerita teman tanpa menyela pembicaraannya\"**?",
+                buckets: [
+                    { label: "💖 Sikap Sahabat Baik", value: "baik" },
+                    { label: "🚫 Sikap Kurang Baik", value: "buruk" }
+                ],
+                correctValue: "baik",
+                explanation: "Mendengarkan cerita teman hingga selesai menunjukkan rasa hormat dan empati dalam berteman."
+            },
+            {
+                type: "sorting",
+                category: "Bab 2: Kawan Seiring",
+                visual: "😤💢",
+                question: "Pilah Sikap Pertemanan! Termasuk sikap apakah **\"Mengejek teman yang kalah saat bermain bersama\"**?",
+                buckets: [
+                    { label: "💖 Sikap Sahabat Baik", value: "baik" },
+                    { label: "🚫 Sikap Kurang Baik", value: "buruk" }
+                ],
+                correctValue: "buruk",
+                explanation: "Mengejek teman yang kalah dapat melukai perasaan dan merusak kerukunan."
+            },
+            {
+                type: "cloze",
+                category: "Bab 2: Kawan Seiring",
+                visual: "🤝✨",
+                parts: ["Pekerjaan kelompok yang berat akan terasa ", " jika dikerjakan dengan ", " sama."],
+                answers: ["ringan", "kerja"],
+                distractors: ["berat", "malas", "sendiri"],
+                explanation: "Sesuai peribahasa: berat sama dipikul, ringan sama dijinjing melalui kerja sama."
+            },
+            {
+                type: "cloze",
+                category: "Bab 2: Kawan Seiring",
+                visual: "🙏😊",
+                parts: ["Ketika teman telah menolong kita, kita sebaiknya mengucapkan ", " ", " dengan tulus."],
+                answers: ["terima", "kasih"],
+                distractors: ["maaf", "tolong", "permisi"],
+                explanation: "Mengucapkan terima kasih adalah bentuk penghargaan atas kebaikan teman."
+            },
+            {
+                type: "cloze",
+                category: "Bab 2: Kawan Seiring",
+                visual: "📖👂",
+                parts: ["Saat teman bercerita di depan kelas, kita harus ", " dengan tenang dan tidak ", "."],
+                answers: ["menyimak", "mengobrol"],
+                distractors: ["berteriak", "tidur", "berlari"],
+                explanation: "Menyimak dengan tenang membantu kita memahami isi cerita teman dengan baik."
+            },
+
+            // ==========================================
+            // BAB 3: PENGOBAR SEMANGAT (15 Soal)
+            // ==========================================
+            {
+                type: "mcq",
+                category: "Bab 3: Pengobar Semangat",
+                visual: "🔥🏃‍♂️",
+                question: "Apa arti dari ungkapan \"pengobar semangat\" dalam kehidupan sehari-hari?",
+                options: [
+                    "Orang atau hal yang membangkitkan keberanian dan tekad untuk terus berusaha",
+                    "Orang yang suka menyalakan api unggun di hutan",
+                    "Seseorang yang mudah menyerah saat gagal",
+                    "Anak yang selalu mengeluh ketika diberi tugas"
+                ],
+                correctIndex: 0,
+                explanation: "Pengobar semangat berarti pendorong atau penyemangat agar kita tidak mudah putus asa."
+            },
+            {
+                type: "mcq",
+                category: "Bab 3: Pengobar Semangat",
+                visual: "🏊‍♂️🏅",
+                passage: "Awalnya, Dimas merasa takut belajar berenang karena pernah tersedak air kolam. Namun, pelatihnya terus memberi dukungan dan melatihnya langkah demi langkah. Akhirnya, Dimas berhasil berenang melintasi kolam dengan percaya diri.",
+                question: "Gagasan pokok atau informasi utama dari paragraf di atas adalah ....",
+                options: [
+                    "Dimas berhasil mengatasi rasa takut berenang berkat latihan dan dukungan pelatih",
+                    "Kolam renang tempat Dimas berlatih sangat dalam dan luas",
+                    "Dimas tidak suka berolahraga di air",
+                    "Pelatih renang memarahi Dimas karena takut air"
+                ],
+                correctIndex: 0,
+                explanation: "Gagasan pokok merangkum inti keseluruhan paragraf, yakni keberhasilan Dimas berenang karena dukungan dan latihan."
+            },
+            {
+                type: "mcq",
+                category: "Bab 3: Pengobar Semangat",
+                visual: "📖💡",
+                question: "Dalam teks bacaan sering terdapat kata \"tekun\". Arti kosakata \"tekun\" yang paling tepat adalah ....",
+                options: [
+                    "Rajin, keras hati, dan bersungguh-sungguh dalam berusaha",
+                    "Cepat bosan dan suka menunda pekerjaan",
+                    "Bekerja sambil bermain-main",
+                    "Suka pamer kepada teman-teman"
+                ],
+                correctIndex: 0,
+                explanation: "Tekun berarti rajin dan bersungguh-sungguh melakukan sesuatu hingga berhasil."
+            },
+            {
+                type: "mcq",
+                category: "Bab 3: Pengobar Semangat",
+                visual: "🐢🐇",
+                question: "Kosakata \"pantang menyerah\" memiliki makna yang sama dengan ....",
+                options: [
+                    "Tidak mudah putus asa meskipun mengalami kegagalan",
+                    "Langsung berhenti saat menemui kesulitan",
+                    "Selalu bergantung pada bantuan orang lain",
+                    "Takut mencoba hal yang baru"
+                ],
+                correctIndex: 0,
+                explanation: "Pantang menyerah adalah sikap terus berjuang dan bangkit kembali meskipun pernah gagal."
+            },
+            {
+                type: "mcq",
+                category: "Bab 3: Pengobar Semangat",
+                visual: "💬🙋‍♀️",
+                question: "Temanmu merasa sedih karena gagal memenangkan lomba membaca puisi di sekolah. Tanggapan atau kalimat penyemangat yang paling tepat kamu sampaikan adalah ....",
+                options: [
+                    "\"Jangan sedih ya, penampilanmu tadi sudah bagus. Ayo kita berlatih lagi untuk lomba berikutnya!\"",
+                    "\"Memang suaramu tadi terlalu pelan, pantas saja kamu kalah.\"",
+                    "\"Sudahlah, kamu memang tidak berbakat membaca puisi.\"",
+                    "\"Untung aku tidak ikut lomba seperti kamu.\""
+                ],
+                correctIndex: 0,
+                explanation: "Tanggapan yang baik bersifat membangun, menghargai usaha teman, dan memberi semangat."
+            },
+            {
+                type: "mcq",
+                category: "Bab 3: Pengobar Semangat",
+                visual: "🚲💪",
+                passage: "Tia berlatih naik sepeda roda dua setiap sore di halaman rumah. Tiga kali ia terjatuh, tetapi Tia selalu bangkit lagi. Pada hari kelima, Tia sudah lancar mengayuh sepedanya mengelilingi taman.",
+                question: "Berapa hari waktu yang dibutuhkan Tia hingga lancar mengayuh sepeda roda dua?",
+                options: ["Lima hari", "Tiga hari", "Satu minggu", "Dua hari"],
+                correctIndex: 0,
+                explanation: "Pada kalimat terakhir tertulis: 'Pada hari kelima, Tia sudah lancar mengayuh sepedanya.'"
+            },
+            {
+                type: "mcq",
+                category: "Bab 3: Pengobar Semangat",
+                visual: "💡🗣️",
+                question: "Saat menyampaikan gagasan atau pendapat dalam diskusi kelas, sikap yang harus kita hindari adalah ....",
+                options: [
+                    "Memaksakan pendapat sendiri dan mengejek pendapat teman",
+                    "Berbicara dengan suara yang jelas dan sopan",
+                    "Mengacungkan tangan sebelum menyampaikan pendapat",
+                    "Menghargai perbedaan pendapat antaranggota kelompok"
+                ],
+                correctIndex: 0,
+                explanation: "Dalam diskusi, kita harus santun dan tidak boleh memaksakan kehendak kepada orang lain."
+            },
+            {
+                type: "mcq",
+                category: "Bab 3: Pengobar Semangat",
+                visual: "🌱🌳",
+                question: "Peribahasa \"Berakit-rakit ke hulu, berenang-renang ke tepian\" mengajarkan kita bahwa ....",
+                options: [
+                    "Bersusah payah belajar dahulu agar meraih keberhasilan di kemudian hari",
+                    "Kita harus sering berenang di sungai yang deras",
+                    "Bersenang-senang dahulu baru belajar kemudian",
+                    "Membuat rakit dari bambu lebih mudah daripada berenang"
+                ],
+                correctIndex: 0,
+                explanation: "Peribahasa ini menjadi pengobar semangat agar siswa tekun belajar demi kesuksesan masa depan."
+            },
+            {
+                type: "mcq",
+                category: "Bab 3: Pengobar Semangat",
+                visual: "🏆📚",
+                question: "Kosakata \"antusias\" sering muncul dalam cerita perlombaan. Arti kata \"antusias\" adalah ....",
+                options: [
+                    "Bersemangat dan bergairah melakukan suatu kegiatan",
+                    "Mengantuk dan tidak bersemangat",
+                    "Ragu-ragu dan takut tampil",
+                    "Marah karena kalah bertanding"
+                ],
+                correctIndex: 0,
+                explanation: "Antusias artinya penuh semangat dan minat yang besar terhadap suatu hal."
+            },
+            {
+                type: "mcq",
+                category: "Bab 3: Pengobar Semangat",
+                visual: "✍️📰",
+                question: "Langkah pertama yang harus dilakukan agar dapat menemukan informasi penting dari sebuah teks bacaan adalah ....",
+                options: [
+                    "Membaca seluruh isi teks dengan cermat dan saksama",
+                    "Hanya melihat gambar sampul bukunya saja",
+                    "Membaca kalimat terakhirnya saja secara cepat",
+                    "Menebak isi cerita tanpa membacanya"
+                ],
+                correctIndex: 0,
+                explanation: "Membaca dengan cermat dari awal hingga akhir membantu kita menangkap setiap informasi penting dalam teks."
+            },
+            {
+                type: "sorting",
+                category: "Bab 3: Pengobar Semangat",
+                visual: "💬🌟",
+                question: "Pilah Kalimat Tanggapan! Termasuk jenis apakah kalimat: **\"Wah, gambarmu rapi sekali! Kalau diberi warna langit, pasti makin indah.\"**?",
+                buckets: [
+                    { label: "👍 Tanggapan Membangun", value: "membangun" },
+                    { label: "👎 Tanggapan Menjatuhkan", value: "menjatuhkan" }
+                ],
+                correctValue: "membangun",
+                explanation: "Kalimat tersebut memuji kelebihan karya teman sekaligus memberi saran perbaikan secara santun."
+            },
+            {
+                type: "sorting",
+                category: "Bab 3: Pengobar Semangat",
+                visual: "😒💬",
+                question: "Pilah Kalimat Tanggapan! Termasuk jenis apakah kalimat: **\"Tulisanmu jelek sekali, aku malas membacanya!\"**?",
+                buckets: [
+                    { label: "👍 Tanggapan Membangun", value: "membangun" },
+                    { label: "👎 Tanggapan Menjatuhkan", value: "menjatuhkan" }
+                ],
+                correctValue: "menjatuhkan",
+                explanation: "Kalimat tersebut bersifat mengejek dan dapat mematahkan semangat teman."
+            },
+            {
+                type: "cloze",
+                category: "Bab 3: Pengobar Semangat",
+                visual: "🔥💪",
+                parts: ["Kegagalan bukanlah akhir segalanya, melainkan ", " yang berharga agar kita menjadi lebih ", "."],
+                answers: ["pengalaman", "baik"],
+                distractors: ["hukuman", "malas", "takut"],
+                explanation: "Dari pengalaman gagal, kita belajar memperbaiki kesalahan agar berhasil di kesempatan berikutnya."
+            },
+            {
+                type: "cloze",
+                category: "Bab 3: Pengobar Semangat",
+                visual: "🗣️🙋",
+                parts: ["Saat menyampaikan gagasan di depan kelas, kita harus berbicara dengan percaya ", " dan bahasa yang ", "."],
+                answers: ["diri", "santun"],
+                distractors: ["malu", "kasar", "pelan"],
+                explanation: "Rasa percaya diri dan bahasa yang santun membuat gagasan kita dihargai pendengar."
+            },
+            {
+                type: "cloze",
+                category: "Bab 3: Pengobar Semangat",
+                visual: "📚🎯",
+                parts: ["Anak yang rajin dan bersungguh-sungguh dalam belajar disebut anak yang ", "."],
+                answers: ["tekun"],
+                distractors: ["ceroboh", "lengah", "ragu"],
+                explanation: "Tekun adalah sifat rajin, ulet, dan sungguh-sungguh dalam mencapai cita-cita."
+            },
+
+            // ==========================================
+            // BAB 4: SENYUM DI SEKITARKU (10 Soal di sini + 5 Tarik Garis = 15 Soal)
+            // ==========================================
+            {
+                type: "mcq",
+                category: "Bab 4: Senyum di Sekitarku",
+                visual: "🏞️🌸",
+                passage: "Taman kota di dekat rumahku sangat asri. Rumputnya hijau terawat, bunga warna-warni bermekaran, dan tersedia bangku kayu yang bersih untuk pengunjung beristirahat.",
+                question: "Berdasarkan teks deskripsi di atas, bagaimana keadaan taman kota tersebut?",
+                options: [
+                    "Asri, hijau terawat, penuh bunga, dan bersih",
+                    "Gersang, berdebu, dan penuh tumpukan sampah",
+                    "Gelap, sempit, dan tidak ada tempat duduk",
+                    "Ramai kendaraan bermotor yang melintas"
+                ],
+                correctIndex: 0,
+                explanation: "Teks deskripsi menggambarkan keadaan objek secara rinci sehingga pembaca seolah dapat melihatnya langsung."
+            },
+            {
+                type: "mcq",
+                category: "Bab 4: Senyum di Sekitarku",
+                visual: "🍉🍍",
+                question: "Perhatikan ciri-ciri buah berikut: \"Bentuknya lonjong besar, kulitnya berwarna hijau bergaris-garis, daging buahnya berwarna merah cerah, berair banyak, dan rasanya manis segar.\" Buah yang dideskripsikan adalah ....",
+                options: ["Semangka", "Durian", "Salak", "Pisang"],
+                correctIndex: 0,
+                explanation: "Kulit hijau bergaris dengan daging merah berair dan manis adalah ciri khas buah semangka."
+            },
+            {
+                type: "mcq",
+                category: "Bab 4: Senyum di Sekitarku",
+                visual: "🏪🛒",
+                passage: "Setiap pagi, Pasar Tradisional Melati sudah ramai. Para pedagang menata sayuran segar, buah-buahan, dan ikan dengan rapi. Pembeli dan pedagang saling tersenyum ramah saat tawar-menawar.",
+                question: "Suasana yang tergambar di Pasar Tradisional Melati pada pagi hari adalah ....",
+                options: [
+                    "Ramai, tertata rapi, dan penuh keramahan",
+                    "Sepi karena belum ada pedagang yang datang",
+                    "Kotor dan bau karena sampah berserakan",
+                    "Tegangnya suasana pertengkaran pembeli"
+                ],
+                correctIndex: 0,
+                explanation: "Teks menggambarkan suasana pasar yang ramai namun tertata rapi dan warganya ramah."
+            },
+            {
+                type: "mcq",
+                category: "Bab 4: Senyum di Sekitarku",
+                visual: "🚦👮‍♂️",
+                question: "Di persimpangan jalan depan sekolah, tampak seorang polisi lalu lintas berdiri tegap sambil meniup peluit dan melambaikan tangan. Tugas yang sedang dilakukan polisi tersebut adalah ....",
+                options: [
+                    "Mengatur kelancaran lalu lintas dan membantu siswa menyeberang jalan",
+                    "Menjual tiket bus antarprovinsi",
+                    "Memperbaiki lampu jalan yang rusak",
+                    "Menyiram tanaman di pinggir jalan raya"
+                ],
+                correctIndex: 0,
+                explanation: "Polisi lalu lintas bertugas menjaga ketertiban jalan raya dan keselamatan penyeberang jalan."
+            },
+            {
+                type: "mcq",
+                category: "Bab 4: Senyum di Sekitarku",
+                visual: "🐱🧶",
+                question: "Kalimat deskripsi yang paling tepat untuk menggambarkan seekor anak kucing yang lucu adalah ....",
+                options: [
+                    "Bulunya putih halus seperti kapas, matanya bulat biru, dan ekornya panjang melambai.",
+                    "Kucing adalah hewan peliharaan yang banyak disukai orang.",
+                    "Kemarin aku memberi makan kucing di halaman rumah.",
+                    "Jangan mengganggu kucing yang sedang tidur di kursi!"
+                ],
+                correctIndex: 0,
+                explanation: "Kalimat deskripsi merinci ciri fisik objek (warna bulu, bentuk mata, dan ekor) secara jelas."
+            },
+            {
+                type: "mcq",
+                category: "Bab 4: Senyum di Sekitarku",
+                visual: "😊👋",
+                question: "Mengapa judul Bab 4 adalah \"Senyum di Sekitarku\"? Sikap ramah yang dapat kita lakukan kepada tetangga dan orang-orang di sekitar kita adalah ....",
+                options: [
+                    "Tersenyum ramah dan menyapa saat berpapasan",
+                    "Membuang muka agar tidak diajak berbicara",
+                    "Berteriak keras saat melewati rumah tetangga",
+                    "Hanya menyapa orang yang memberi hadiah"
+                ],
+                correctIndex: 0,
+                explanation: "Senyum dan sapaan hangat menciptakan lingkungan sekitar yang rukun dan penuh kebahagiaan."
+            },
+            {
+                type: "sorting",
+                category: "Bab 4: Senyum di Sekitarku",
+                visual: "🌳♻️",
+                question: "Amati Lingkungan Sekitar! Termasuk keadaan lingkungan apakah: **\"Air sungai jernih, ikan kecil berenang lincah, dan tepi sungai ditanami pohon rindang\"**?",
+                buckets: [
+                    { label: "🌿 Lingkungan Sehat & Asri", value: "sehat" },
+                    { label: "⚠️ Lingkungan Tercemar", value: "tercemar" }
+                ],
+                correctValue: "sehat",
+                explanation: "Air yang jernih dan pepohonan rindang adalah ciri lingkungan yang sehat dan terjaga."
+            },
+            {
+                type: "sorting",
+                category: "Bab 4: Senyum di Sekitarku",
+                visual: "🗑️🦟",
+                question: "Amati Lingkungan Sekitar! Termasuk keadaan lingkungan apakah: **\"Selokan tersumbat sampah plastik, airnya keruh berbau, dan banyak nyamuk\"**?",
+                buckets: [
+                    { label: "🌿 Lingkungan Sehat & Asri", value: "sehat" },
+                    { label: "⚠️ Lingkungan Tercemar", value: "tercemar" }
+                ],
+                correctValue: "tercemar",
+                explanation: "Selokan yang tersumbat sampah menyebabkan bau tidak sedap, sarang nyamuk, dan banjir."
+            },
+            {
+                type: "cloze",
+                category: "Bab 4: Senyum di Sekitarku",
+                visual: "📝🔍",
+                parts: ["Karangan yang menggambarkan ciri-ciri suatu benda, tempat, atau suasana secara rinci disebut teks ", "."],
+                answers: ["deskripsi"],
+                distractors: ["pantun", "dongeng", "pengumuman"],
+                explanation: "Teks deskripsi bertujuan menggambarkan objek secara rinci agar pembaca seolah melihat dan merasakannya."
+            },
+            {
+                type: "cloze",
+                category: "Bab 4: Senyum di Sekitarku",
+                visual: "🩺🏥",
+                parts: ["Orang yang bertugas memeriksa dan mengobati pasien di rumah sakit atau puskesmas adalah ", "."],
+                answers: ["dokter"],
+                distractors: ["nelayan", "masinis", "arsitek"],
+                explanation: "Dokter berjasa membantu menjaga kesehatan dan mengobati masyarakat yang sakit."
+            }
+        ];
+
+        // ==========================================
+        // 3. STATE & LOGIKA PERMAINAN MULTI-FORMAT
+        // ==========================================
+        let selectedMode = 'ALL';
+        let totalQuestionsInSession = 60;
+        let correctCount = 0;
+        let userAnswers = [];
+
+        // State Tarik Garis
+        const lineColors = ['#10B981', '#3B82F6', '#F59E0B', '#8B5CF6', '#EC4899'];
+        let activeMatchingRounds = [];
+        let currentMatchRound = 0;
+        let matchedPairsCount = 0;
+        let roundConnections = [];
+        let activeDrag = null;
+        let selectedLeftId = null;
+
+        // State Soal Utama (PG, Pilah Kartu, Kalimat Rumpang)
+        let activeMainQuestions = [];
+        let currentQuestionIndex = 0;
+        let isAnswered = false;
+        let clozeUserSlots = [];
+        let clozeBankItems = [];
+
+        const letters = ['A', 'B', 'C', 'D'];
+
+        function shuffleArray(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        function prepareShuffledQuestion(rawQuestion) {
+            if (rawQuestion.type !== 'mcq') return { ...rawQuestion };
+            const correctOptionText = rawQuestion.options[rawQuestion.correctIndex];
+            const shuffledOptions = shuffleArray(rawQuestion.options);
+            return {
+                ...rawQuestion,
+                options: shuffledOptions,
+                correctIndex: shuffledOptions.indexOf(correctOptionText)
+            };
+        }
+
+        function selectMode(mode, btnElement) {
+            selectedMode = mode;
+            const allBtns = document.querySelectorAll('.cat-choice-btn');
+            allBtns.forEach(b => {
+                b.className = "cat-choice-btn px-3.5 py-2.5 sm:p-3 rounded-xl border-2 border-slate-200 bg-white hover:bg-blue-50 text-slate-700 font-bold text-xs sm:text-sm flex items-center justify-between cursor-pointer transition-all";
+                if (b.dataset.fullWidth === "true") b.classList.add('sm:col-span-2');
+                const badge = b.querySelector('span:last-child');
+                if (badge) badge.className = "bg-slate-100 text-slate-600 px-2 py-0.5 rounded-md text-xs shrink-0 ml-1";
+            });
+
+            btnElement.className = "cat-choice-btn active-cat px-3.5 py-2.5 sm:p-3 rounded-xl border-2 border-blue-500 bg-blue-50 text-blue-900 font-bold text-xs sm:text-base flex items-center justify-between cursor-pointer transition-all";
+            if (btnElement.dataset.fullWidth === "true") btnElement.classList.add('sm:col-span-2');
+            const activeBadge = btnElement.querySelector('span:last-child');
+            if (activeBadge) activeBadge.className = "bg-blue-600 text-white px-2.5 py-0.5 rounded-lg text-xs shrink-0 ml-2";
+        }
+
+        function startQuiz() {
+            initAudio();
+            correctCount = 0;
+            userAnswers = [];
+            currentMatchRound = 0;
+            currentQuestionIndex = 0;
+
+            document.getElementById('start-screen').classList.add('hidden');
+            document.getElementById('result-screen').classList.add('hidden');
+
+            if (selectedMode === 'ALL') {
+                activeMatchingRounds = [...matchingRoundsData]; // 10 soal (2 ronde)
+                activeMainQuestions = mainQuestionsData.map(prepareShuffledQuestion); // 50 soal
+                totalQuestionsInSession = 60;
+            } else {
+                activeMatchingRounds = matchingRoundsData.filter(r => r.category === selectedMode);
+                activeMainQuestions = mainQuestionsData
+                    .filter(q => q.category === selectedMode)
+                    .map(prepareShuffledQuestion);
+                const matchCount = activeMatchingRounds.reduce((sum, r) => sum + r.pairs.length, 0);
+                totalQuestionsInSession = matchCount + activeMainQuestions.length;
+            }
+
+            if (activeMatchingRounds.length > 0) {
+                document.getElementById('quiz-screen').classList.add('hidden');
+                document.getElementById('matching-screen').classList.remove('hidden');
+                renderMatchingRound();
+            } else {
+                document.getElementById('matching-screen').classList.add('hidden');
+                document.getElementById('quiz-screen').classList.remove('hidden');
+                renderMainQuestion();
+            }
+        }
+
+        // ==========================================
+        // 4. LOGIKA PERMAINAN TARIK GARIS
+        // ==========================================
+        function renderMatchingRound() {
+            matchedPairsCount = 0;
+            roundConnections = [];
+            selectedLeftId = null;
+            activeDrag = null;
+
+            const roundObj = activeMatchingRounds[currentMatchRound];
+            const pairs = roundObj.pairs;
+            const shuffledRight = shuffleArray(pairs);
+
+            document.getElementById('match-round').textContent = `${currentMatchRound + 1}/${activeMatchingRounds.length}`;
+            document.getElementById('match-cat-badge').textContent = roundObj.title;
+            document.getElementById('match-score').textContent = Math.round((correctCount / totalQuestionsInSession) * 100);
+            document.getElementById('match-next-btn').classList.add('hidden');
+
+            const startNum = currentMatchRound * 5 + 1;
+            const endNum = startNum + pairs.length - 1;
+            document.getElementById('match-instruction').textContent = `Soal ${startNum}–${endNum}: Tarik garis dari kotak kiri ke pasangannya di kanan!`;
+
+            const leftCol = document.getElementById('match-left-col');
+            const rightCol = document.getElementById('match-right-col');
+            leftCol.innerHTML = '';
+            rightCol.innerHTML = '';
+
+            pairs.forEach((item, index) => {
+                const leftEl = document.createElement('div');
+                leftEl.id = `match-left-${item.id}`;
+                leftEl.dataset.id = item.id;
+                leftEl.dataset.color = lineColors[index % lineColors.length];
+                leftEl.className = "match-left-item relative bg-blue-50 hover:bg-blue-100 border-2 border-blue-300 rounded-xl sm:rounded-2xl px-3 py-2 sm:p-3 flex items-center justify-between gap-2 cursor-grab active:cursor-grabbing shadow-sm transition-all";
+                leftEl.innerHTML = `
+                    <div class="flex items-center gap-2 min-w-0">
+                        <span class="text-xl sm:text-2xl shrink-0">${item.emoji}</span>
+                        <span class="font-bold text-slate-800 text-xs sm:text-sm leading-tight">${item.left}</span>
+                    </div>
+                    <span id="dot-left-${item.id}" class="w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-blue-500 border-2 border-white shadow shrink-0"></span>
+                `;
+                leftEl.addEventListener('pointerdown', (e) => handleLeftPointerDown(e, item.id));
+                leftCol.appendChild(leftEl);
+            });
+
+            shuffledRight.forEach((item) => {
+                const rightEl = document.createElement('div');
+                rightEl.id = `match-right-${item.id}`;
+                rightEl.dataset.id = item.id;
+                rightEl.className = "match-right-item relative bg-amber-50 hover:bg-amber-100 border-2 border-amber-300 rounded-xl sm:rounded-2xl px-3 py-2 sm:p-3 flex items-center gap-2 cursor-pointer shadow-sm transition-all";
+                rightEl.innerHTML = `
+                    <span id="dot-right-${item.id}" class="w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-amber-500 border-2 border-white shadow shrink-0"></span>
+                    <span class="font-bold text-slate-800 text-xs sm:text-sm leading-tight">${item.right}</span>
+                `;
+                rightEl.addEventListener('click', () => handleRightClickFallback(item.id));
+                rightCol.appendChild(rightEl);
+            });
+
+            redrawMatchingLines();
+        }
+
+        function getDotCenter(dotEl) {
+            const boardRect = document.getElementById('matching-board').getBoundingClientRect();
+            const dotRect = dotEl.getBoundingClientRect();
+            return {
+                x: dotRect.left + dotRect.width / 2 - boardRect.left,
+                y: dotRect.top + dotRect.height / 2 - boardRect.top
+            };
+        }
+
+        function handleLeftPointerDown(e, leftId) {
+            const leftEl = document.getElementById(`match-left-${leftId}`);
+            if (!leftEl || leftEl.dataset.matched === "true") return;
+
+            initAudio();
+            e.preventDefault();
+
+            document.querySelectorAll('.match-left-item').forEach(el => {
+                if (el.dataset.matched !== "true") el.classList.remove('ring-4', 'ring-blue-300');
+            });
+            leftEl.classList.add('ring-4', 'ring-blue-300');
+            selectedLeftId = leftId;
+
+            const dotEl = document.getElementById(`dot-left-${leftId}`);
+            const startPos = getDotCenter(dotEl);
+            activeDrag = {
+                leftId: leftId,
+                startX: startPos.x,
+                startY: startPos.y,
+                currX: startPos.x,
+                currY: startPos.y,
+                color: leftEl.dataset.color
+            };
+
+            window.addEventListener('pointermove', handleWindowPointerMove);
+            window.addEventListener('pointerup', handleWindowPointerUp);
+            redrawMatchingLines();
+        }
+
+        function handleWindowPointerMove(e) {
+            if (!activeDrag) return;
+            const boardRect = document.getElementById('matching-board').getBoundingClientRect();
+            activeDrag.currX = e.clientX - boardRect.left;
+            activeDrag.currY = e.clientY - boardRect.top;
+            redrawMatchingLines();
+        }
+
+        function handleWindowPointerUp(e) {
+            if (!activeDrag) return;
+            window.removeEventListener('pointermove', handleWindowPointerMove);
+            window.removeEventListener('pointerup', handleWindowPointerUp);
+
+            const targetEl = document.elementFromPoint(e.clientX, e.clientY);
+            const rightCard = targetEl ? targetEl.closest('.match-right-item') : null;
+
+            if (rightCard && rightCard.dataset.matched !== "true") {
+                const rightId = parseInt(rightCard.dataset.id, 10);
+                evaluateMatchPair(activeDrag.leftId, rightId, activeDrag.color);
+            }
+
+            activeDrag = null;
+            redrawMatchingLines();
+        }
+
+        function handleRightClickFallback(rightId) {
+            if (selectedLeftId === null) return;
+            const rightCard = document.getElementById(`match-right-${rightId}`);
+            const leftCard = document.getElementById(`match-left-${selectedLeftId}`);
+            if (!rightCard || !leftCard || rightCard.dataset.matched === "true" || leftCard.dataset.matched === "true") return;
+            evaluateMatchPair(selectedLeftId, rightId, leftCard.dataset.color);
+        }
+
+        function evaluateMatchPair(leftId, rightId, color) {
+            const leftCard = document.getElementById(`match-left-${leftId}`);
+            const rightCard = document.getElementById(`match-right-${rightId}`);
+
+            if (leftId === rightId) {
+                leftCard.dataset.matched = "true";
+                rightCard.dataset.matched = "true";
+                selectedLeftId = null;
+
+                leftCard.className = "match-left-item relative bg-emerald-50 border-2 border-emerald-500 rounded-xl sm:rounded-2xl px-3 py-2 sm:p-3 flex items-center justify-between gap-2 opacity-90";
+                rightCard.className = "match-right-item relative bg-emerald-50 border-2 border-emerald-500 rounded-xl sm:rounded-2xl px-3 py-2 sm:p-3 flex items-center gap-2 opacity-90";
+
+                const dotL = document.getElementById(`dot-left-${leftId}`);
+                const dotR = document.getElementById(`dot-right-${rightId}`);
+                dotL.className = "w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-emerald-500 border-2 border-white shadow shrink-0";
+                dotR.className = "w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-emerald-500 border-2 border-white shadow shrink-0";
+
+                roundConnections.push({ leftId, rightId, color });
+                matchedPairsCount++;
+                correctCount++;
+                document.getElementById('match-score').textContent = Math.round((correctCount / totalQuestionsInSession) * 100);
+
+                const roundObj = activeMatchingRounds[currentMatchRound];
+                const pairObj = roundObj.pairs.find(p => p.id === leftId);
+                if (pairObj) {
+                    userAnswers.push({
+                        category: roundObj.category,
+                        question: `${pairObj.emoji} ${pairObj.left}`,
+                        selected: pairObj.right,
+                        correct: pairObj.right,
+                        isCorrect: true,
+                        explanation: `${pairObj.left} berpasangan tepat dengan "${pairObj.right}".`
+                    });
+                }
+
+                playCorrectSound();
+                if (typeof confetti === 'function') {
+                    confetti({ particleCount: 30, spread: 45, origin: { y: 0.7 } });
+                }
+
+                if (matchedPairsCount === roundObj.pairs.length) {
+                    document.getElementById('match-instruction').textContent = "🎉 Hebat! Semua pasangan garis sudah cocok!";
+                    const nextBtn = document.getElementById('match-next-btn');
+                    if (currentMatchRound < activeMatchingRounds.length - 1) {
+                        nextBtn.textContent = `Lanjut Ronde ${currentMatchRound + 2} ➡️`;
+                    } else if (activeMainQuestions.length > 0) {
+                        nextBtn.textContent = "📝 Lanjut Soal Berikutnya ➡️";
+                    } else {
+                        nextBtn.textContent = "🏆 Lihat Hasil Akhir";
+                    }
+                    nextBtn.classList.remove('hidden');
+                }
+            } else {
+                playWrongSound();
+                const board = document.getElementById('matching-board');
+                board.classList.remove('animate-shake');
+                void board.offsetWidth;
+                board.classList.add('animate-shake');
+
+                rightCard.classList.add('border-rose-500', 'bg-rose-50');
+                setTimeout(() => {
+                    if (rightCard.dataset.matched !== "true") {
+                        rightCard.classList.remove('border-rose-500', 'bg-rose-50');
+                    }
+                }, 500);
+            }
+
+            redrawMatchingLines();
+        }
+
+        function redrawMatchingLines() {
+            const svg = document.getElementById('matching-svg');
+            if (!svg) return;
+            svg.innerHTML = '';
+
+            roundConnections.forEach(conn => {
+                const dotL = document.getElementById(`dot-left-${conn.leftId}`);
+                const dotR = document.getElementById(`dot-right-${conn.rightId}`);
+                if (dotL && dotR) {
+                    const p1 = getDotCenter(dotL);
+                    const p2 = getDotCenter(dotR);
+                    const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+                    const midX = (p1.x + p2.x) / 2;
+                    path.setAttribute('d', `M ${p1.x} ${p1.y} C ${midX} ${p1.y}, ${midX} ${p2.y}, ${p2.x} ${p2.y}`);
+                    path.setAttribute('stroke', conn.color);
+                    path.setAttribute('stroke-width', '4');
+                    path.setAttribute('stroke-linecap', 'round');
+                    path.setAttribute('fill', 'none');
+                    svg.appendChild(path);
+                }
+            });
+
+            if (activeDrag) {
+                const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+                const midX = (activeDrag.startX + activeDrag.currX) / 2;
+                path.setAttribute('d', `M ${activeDrag.startX} ${activeDrag.startY} C ${midX} ${activeDrag.startY}, ${midX} ${activeDrag.currY}, ${activeDrag.currX} ${activeDrag.currY}`);
+                path.setAttribute('stroke', activeDrag.color);
+                path.setAttribute('stroke-width', '4');
+                path.setAttribute('stroke-dasharray', '6,4');
+                path.setAttribute('stroke-linecap', 'round');
+                path.setAttribute('fill', 'none');
+                svg.appendChild(path);
+            }
+        }
+
+        function nextMatchingRound() {
+            currentMatchRound++;
+            if (currentMatchRound < activeMatchingRounds.length) {
+                renderMatchingRound();
+            } else if (activeMainQuestions.length > 0) {
+                document.getElementById('matching-screen').classList.add('hidden');
+                document.getElementById('quiz-screen').classList.remove('hidden');
+                currentQuestionIndex = 0;
+                renderMainQuestion();
+            } else {
+                showResult();
+            }
+        }
+
+        // ==========================================
+        // 5. LOGIKA SOAL MULTI-FORMAT (PG, PILAH KARTU, RUMPANG)
+        // ==========================================
+        function renderMainQuestion() {
+            isAnswered = false;
+            const q = activeMainQuestions[currentQuestionIndex];
+            const matchOffset = activeMatchingRounds.reduce((sum, r) => sum + r.pairs.length, 0);
+            const globalNum = matchOffset + currentQuestionIndex + 1;
+
+            document.getElementById('question-number').textContent = globalNum;
+            document.getElementById('total-questions').textContent = totalQuestionsInSession;
+            document.getElementById('current-score').textContent = Math.round((correctCount / totalQuestionsInSession) * 100);
+
+            const meta = categoryMeta[q.category] || { icon: "📘", badgeClass: "bg-blue-100 text-blue-800 border-blue-200" };
+            const catBadge = document.getElementById('category-badge');
+            catBadge.textContent = `${meta.icon} ${q.category}`;
+            catBadge.className = `${meta.badgeClass} font-display font-bold px-3 py-1 rounded-xl border text-xs sm:text-sm truncate`;
+
+            const formatNames = {
+                mcq: "Pilihan Ganda",
+                sorting: "🗂️ Pilah Kartu",
+                cloze: "🧩 Kalimat Rumpang"
+            };
+            document.getElementById('format-badge').textContent = formatNames[q.type] || "Kuis";
+
+            const progressPercent = (globalNum / totalQuestionsInSession) * 100;
+            document.getElementById('progress-bar').style.width = `${progressPercent}%`;
+
+            // Render Visual & Bacaan Singkat
+            document.getElementById('question-visual').textContent = q.visual || "📘";
+            const passageEl = document.getElementById('reading-passage');
+            if (q.passage) {
+                passageEl.textContent = q.passage;
+                passageEl.classList.remove('hidden');
+            } else {
+                passageEl.classList.add('hidden');
+            }
+
+            document.getElementById('feedback-box').classList.add('hidden');
+            document.getElementById('next-btn').classList.add('hidden');
+
+            const optionsContainer = document.getElementById('options-container');
+            const sortingContainer = document.getElementById('sorting-container');
+            const clozeContainer = document.getElementById('cloze-container');
+            const qTextEl = document.getElementById('question-text');
+
+            optionsContainer.classList.add('hidden');
+            sortingContainer.classList.add('hidden');
+            clozeContainer.classList.add('hidden');
+
+            if (q.type === 'mcq') {
+                optionsContainer.classList.remove('hidden');
+                qTextEl.className = q.passage
+                    ? "text-xs sm:text-base font-bold text-slate-800 leading-snug"
+                    : "text-sm sm:text-lg font-bold text-slate-800 leading-snug";
+                qTextEl.textContent = q.question;
+                optionsContainer.innerHTML = '';
+
+                q.options.forEach((optionText, idx) => {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.onclick = () => selectMcqAnswer(idx);
+                    btn.id = `option-btn-${idx}`;
+                    btn.className = `btn-3d w-full text-left px-3 py-2.5 sm:p-3 rounded-xl sm:rounded-2xl border-2 border-slate-200 bg-white hover:bg-blue-50 hover:border-blue-400 transition-all flex items-center gap-2.5 sm:gap-3 cursor-pointer group`;
+
+                    btn.innerHTML = `
+                        <span id="badge-${idx}" class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-blue-100 group-hover:bg-blue-500 group-hover:text-white text-blue-800 font-display font-bold text-sm sm:text-base flex items-center justify-center shrink-0 transition-colors">
+                            ${letters[idx]}
+                        </span>
+                        <span class="font-bold text-slate-700 text-xs sm:text-base leading-snug">
+                            ${optionText}
+                        </span>
+                    `;
+                    optionsContainer.appendChild(btn);
+                });
+            } else if (q.type === 'sorting') {
+                sortingContainer.classList.remove('hidden');
+                qTextEl.className = "text-sm sm:text-lg font-bold text-slate-800 leading-snug";
+                qTextEl.innerHTML = q.question.replace(/\*\*(.*?)\*\*/g, '<span class="text-blue-700 underline decoration-amber-400 decoration-2">$1</span>');
+                sortingContainer.innerHTML = '';
+
+                q.buckets.forEach((bucket, idx) => {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.id = `sort-btn-${idx}`;
+                    btn.onclick = () => selectSortingBucket(bucket.value, idx);
+                    btn.className = "btn-3d bg-white hover:bg-amber-50 border-2 sm:border-4 border-slate-200 hover:border-amber-400 rounded-2xl p-3.5 sm:p-5 flex flex-col items-center justify-center gap-1.5 text-center cursor-pointer transition-all";
+                    btn.innerHTML = `
+                        <span class="font-display font-bold text-sm sm:text-lg text-slate-800 leading-snug">${bucket.label}</span>
+                        <span class="text-[11px] font-bold text-slate-400">Ketuk untuk memilih</span>
+                    `;
+                    sortingContainer.appendChild(btn);
+                });
+            } else if (q.type === 'cloze') {
+                clozeContainer.classList.remove('hidden');
+                document.getElementById('check-cloze-btn').classList.add('hidden');
+
+                clozeUserSlots = new Array(q.answers.length).fill(null);
+                const allWords = [...q.answers, ...q.distractors];
+                clozeBankItems = shuffleArray(allWords).map((word, idx) => ({
+                    id: idx,
+                    word: word,
+                    used: false
+                }));
+                renderClozeBoard();
+            }
+        }
+
+        // --- HANDLER PILIHAN GANDA ---
+        function selectMcqAnswer(selectedIndex) {
+            if (isAnswered) return;
+            isAnswered = true;
+
+            const q = activeMainQuestions[currentQuestionIndex];
+            const isCorrect = selectedIndex === q.correctIndex;
+
+            userAnswers.push({
+                category: q.category,
+                question: q.question,
+                selected: q.options[selectedIndex],
+                correct: q.options[q.correctIndex],
+                isCorrect: isCorrect,
+                explanation: q.explanation
+            });
+
+            for (let i = 0; i < q.options.length; i++) {
+                const btn = document.getElementById(`option-btn-${i}`);
+                const badge = document.getElementById(`badge-${i}`);
+                btn.disabled = true;
+                btn.classList.remove('hover:bg-blue-50', 'hover:border-blue-400', 'cursor-pointer');
+
+                if (i === q.correctIndex) {
+                    btn.classList.remove('border-slate-200', 'bg-white');
+                    btn.classList.add('border-emerald-500', 'bg-emerald-50');
+                    badge.classList.remove('bg-blue-100', 'text-blue-800');
+                    badge.classList.add('bg-emerald-500', 'text-white');
+                    badge.textContent = '✓';
+                } else if (i === selectedIndex && !isCorrect) {
+                    btn.classList.remove('border-slate-200', 'bg-white');
+                    btn.classList.add('border-rose-500', 'bg-rose-50');
+                    badge.classList.remove('bg-blue-100', 'text-blue-800');
+                    badge.classList.add('bg-rose-500', 'text-white');
+                    badge.textContent = '✗';
+                } else {
+                    btn.classList.add('opacity-50');
+                }
+            }
+
+            finalizeQuestionFeedback(isCorrect, `Jawaban tepat: ${letters[q.correctIndex]} (${q.options[q.correctIndex]})`, q.explanation);
+        }
+
+        // --- HANDLER PILAH KARTU ---
+        function selectSortingBucket(chosenValue, chosenIdx) {
+            if (isAnswered) return;
+            isAnswered = true;
+
+            const q = activeMainQuestions[currentQuestionIndex];
+            const isCorrect = chosenValue === q.correctValue;
+            const correctBucket = q.buckets.find(b => b.value === q.correctValue);
+
+            userAnswers.push({
+                category: q.category,
+                question: q.question.replace(/\*\*/g, ''),
+                selected: q.buckets[chosenIdx].label,
+                correct: correctBucket ? correctBucket.label : q.correctValue,
+                isCorrect: isCorrect,
+                explanation: q.explanation
+            });
+
+            q.buckets.forEach((b, idx) => {
+                const btn = document.getElementById(`sort-btn-${idx}`);
+                btn.disabled = true;
+                if (b.value === q.correctValue) {
+                    btn.className = "bg-emerald-50 border-2 sm:border-4 border-emerald-500 rounded-2xl p-3.5 sm:p-5 flex flex-col items-center justify-center gap-1.5 text-center";
+                } else if (idx === chosenIdx && !isCorrect) {
+                    btn.className = "bg-rose-50 border-2 sm:border-4 border-rose-500 rounded-2xl p-3.5 sm:p-5 flex flex-col items-center justify-center gap-1.5 text-center";
+                } else {
+                    btn.classList.add('opacity-50');
+                }
+            });
+
+            finalizeQuestionFeedback(isCorrect, `Kelompok tepat: ${correctBucket.label}`, q.explanation);
+        }
+
+        // --- HANDLER KALIMAT RUMPANG ---
+        function renderClozeBoard() {
+            const q = activeMainQuestions[currentQuestionIndex];
+            const qTextEl = document.getElementById('question-text');
+            qTextEl.className = "text-sm sm:text-lg font-bold text-slate-800 leading-relaxed sm:leading-loose";
+            qTextEl.innerHTML = '';
+
+            q.parts.forEach((partText, idx) => {
+                const spanText = document.createElement('span');
+                spanText.textContent = partText;
+                qTextEl.appendChild(spanText);
+
+                if (idx < q.answers.length) {
+                    const slotItem = clozeUserSlots[idx];
+                    const slotBtn = document.createElement('button');
+                    slotBtn.type = 'button';
+                    slotBtn.disabled = isAnswered;
+
+                    if (slotItem) {
+                        slotBtn.textContent = slotItem.word;
+                        if (isAnswered) {
+                            const isSlotRight = slotItem.word.toLowerCase() === q.answers[idx].toLowerCase();
+                            slotBtn.className = isSlotRight
+                                ? "inline-flex items-center justify-center min-w-[76px] px-2.5 py-0.5 mx-1 rounded-lg border-2 border-emerald-500 bg-emerald-100 text-emerald-900 font-display font-bold text-xs sm:text-base align-baseline"
+                                : "inline-flex items-center justify-center min-w-[76px] px-2.5 py-0.5 mx-1 rounded-lg border-2 border-rose-500 bg-rose-100 text-rose-900 font-display font-bold text-xs sm:text-base align-baseline line-through";
+                        } else {
+                            slotBtn.className = "inline-flex items-center justify-center min-w-[76px] px-2.5 py-0.5 mx-1 rounded-lg border-2 border-amber-500 bg-amber-100 hover:bg-rose-100 hover:border-rose-400 text-amber-950 font-display font-bold text-xs sm:text-base align-baseline cursor-pointer transition-all";
+                            slotBtn.onclick = () => removeWordFromSlot(idx);
+                        }
+                    } else {
+                        slotBtn.textContent = "........";
+                        slotBtn.className = "inline-flex items-center justify-center min-w-[76px] px-2.5 py-0.5 mx-1 rounded-lg border-2 border-dashed border-blue-400 bg-white text-blue-400 font-display font-bold text-xs sm:text-base align-baseline";
+                    }
+                    qTextEl.appendChild(slotBtn);
+                }
+            });
+
+            const wordBankEl = document.getElementById('word-bank');
+            wordBankEl.innerHTML = '';
+            clozeBankItems.forEach((item) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.textContent = item.word;
+                btn.disabled = item.used || isAnswered;
+                if (item.used) {
+                    btn.className = "px-4 py-2 rounded-xl border-2 border-slate-200 bg-slate-100 text-slate-400 font-display font-bold text-xs sm:text-base opacity-50 cursor-default";
+                } else {
+                    btn.className = "btn-3d px-4 py-2 rounded-xl border-2 border-amber-400 bg-amber-50 hover:bg-amber-200 text-amber-950 font-display font-bold text-xs sm:text-base cursor-pointer transition-all";
+                    btn.onclick = () => pickWordForSlot(item.id);
+                }
+                wordBankEl.appendChild(btn);
+            });
+
+            const allFilled = clozeUserSlots.every(s => s !== null);
+            const checkBtn = document.getElementById('check-cloze-btn');
+            if (allFilled && !isAnswered) {
+                checkBtn.classList.remove('hidden');
+            } else {
+                checkBtn.classList.add('hidden');
+            }
+        }
+
+        function pickWordForSlot(bankItemId) {
+            if (isAnswered) return;
+            const emptySlotIndex = clozeUserSlots.findIndex(s => s === null);
+            if (emptySlotIndex === -1) return;
+
+            const item = clozeBankItems.find(b => b.id === bankItemId);
+            if (!item || item.used) return;
+
+            item.used = true;
+            clozeUserSlots[emptySlotIndex] = item;
+            renderClozeBoard();
+        }
+
+        function removeWordFromSlot(slotIndex) {
+            if (isAnswered) return;
+            const slotItem = clozeUserSlots[slotIndex];
+            if (!slotItem) return;
+
+            const bankItem = clozeBankItems.find(b => b.id === slotItem.id);
+            if (bankItem) bankItem.used = false;
+            clozeUserSlots[slotIndex] = null;
+            renderClozeBoard();
+        }
+
+        function checkClozeAnswer() {
+            if (isAnswered) return;
+            isAnswered = true;
+
+            const q = activeMainQuestions[currentQuestionIndex];
+            const isCorrect = clozeUserSlots.every((slot, idx) =>
+                slot && slot.word.toLowerCase() === q.answers[idx].toLowerCase()
+            );
+
+            let fullPrompt = "";
+            q.parts.forEach((p, idx) => {
+                fullPrompt += p + (idx < q.answers.length ? "[___]" : "");
+            });
+
+            userAnswers.push({
+                category: q.category,
+                question: fullPrompt,
+                selected: clozeUserSlots.map(s => s.word).join(" • "),
+                correct: q.answers.join(" • "),
+                isCorrect: isCorrect,
+                explanation: q.explanation
+            });
+
+            renderClozeBoard();
+            finalizeQuestionFeedback(isCorrect, `Kata tepat: ${q.answers.join(" • ")}`, q.explanation);
+        }
+
+        // --- UMPAN BALIK UMUM ---
+        function finalizeQuestionFeedback(isCorrect, wrongTitle, explanation) {
+            const quizScreen = document.getElementById('quiz-screen');
+            const feedbackBox = document.getElementById('feedback-box');
+            const feedbackEmoji = document.getElementById('feedback-emoji');
+            const feedbackTitle = document.getElementById('feedback-title');
+            const feedbackExplanation = document.getElementById('feedback-explanation');
+
+            if (isCorrect) {
+                correctCount++;
+                document.getElementById('current-score').textContent = Math.round((correctCount / totalQuestionsInSession) * 100);
+
+                playCorrectSound();
+                if (typeof confetti === 'function') {
+                    confetti({ particleCount: 50, spread: 60, origin: { y: 0.7 } });
+                }
+
+                feedbackBox.className = "rounded-xl sm:rounded-2xl px-3.5 py-2 sm:p-3 mb-2 border-2 border-emerald-400 bg-emerald-50 text-emerald-900 animate-pop";
+                feedbackEmoji.textContent = "🎉";
+                feedbackTitle.textContent = "Hebat! Jawabanmu Benar!";
+                feedbackTitle.className = "font-display text-xs sm:text-base font-bold text-emerald-700 leading-tight";
+            } else {
+                playWrongSound();
+                quizScreen.classList.remove('animate-shake');
+                void quizScreen.offsetWidth;
+                quizScreen.classList.add('animate-shake');
+
+                feedbackBox.className = "rounded-xl sm:rounded-2xl px-3.5 py-2 sm:p-3 mb-2 border-2 border-rose-400 bg-rose-50 text-rose-900 animate-pop";
+                feedbackEmoji.textContent = "🙊";
+                feedbackTitle.textContent = `Tet-tot! ${wrongTitle}`;
+                feedbackTitle.className = "font-display text-xs sm:text-base font-bold text-rose-700 leading-tight";
+            }
+
+            feedbackExplanation.textContent = explanation;
+            feedbackBox.classList.remove('hidden');
+
+            const nextBtn = document.getElementById('next-btn');
+            nextBtn.textContent = (currentQuestionIndex === activeMainQuestions.length - 1)
+                ? "🏆 Lihat Hasil Akhir"
+                : "Soal Berikutnya ➡️";
+            nextBtn.classList.remove('hidden');
+        }
+
+        function nextQuestion() {
+            currentQuestionIndex++;
+            if (currentQuestionIndex < activeMainQuestions.length) {
+                renderMainQuestion();
+            } else {
+                showResult();
+            }
+        }
+
+        // ==========================================
+        // 6. LAYAR HASIL AKHIR
+        // ==========================================
+        function showResult() {
+            document.getElementById('matching-screen').classList.add('hidden');
+            document.getElementById('quiz-screen').classList.add('hidden');
+            document.getElementById('result-screen').classList.remove('hidden');
+
+            const wrongCount = totalQuestionsInSession - correctCount;
+            const finalScore = Math.round((correctCount / totalQuestionsInSession) * 100);
+
+            document.getElementById('final-score').textContent = finalScore;
+            document.getElementById('final-correct').textContent = correctCount;
+            document.getElementById('final-wrong').textContent = wrongCount;
+
+            const badge = document.getElementById('result-badge');
+            const stars = document.getElementById('stars-container');
+            const predicate = document.getElementById('result-predicate');
+
+            if (finalScore >= 90) {
+                badge.textContent = "🏆";
+                stars.textContent = "⭐⭐⭐";
+                predicate.textContent = "Luar Biasa! Bintang Bahasa Indonesia Kelas 3!";
+                playFinishFanfare();
+                if (typeof confetti === 'function') {
+                    confetti({ particleCount: 90, spread: 80, origin: { y: 0.6 } });
+                }
+            } else if (finalScore >= 70) {
+                badge.textContent = "🥇";
+                stars.textContent = "⭐⭐";
+                predicate.textContent = "Bagus Sekali! Terus Rajin Membaca Ya!";
+                playFinishFanfare();
+            } else {
+                badge.textContent = "📖";
+                stars.textContent = "⭐";
+                predicate.textContent = "Semangat! Ayo Coba Lagi!";
+                playCorrectSound();
+            }
+
+            const breakdownEl = document.getElementById('category-breakdown');
+            breakdownEl.innerHTML = '';
+            const categoriesInSession = [...new Set(userAnswers.map(a => a.category))];
+
+            categoriesInSession.forEach(catName => {
+                const catTotal = userAnswers.filter(a => a.category === catName).length;
+                const catCorrect = userAnswers.filter(a => a.category === catName && a.isCorrect).length;
+                const meta = categoryMeta[catName] || { icon: "📘", cardClass: "bg-slate-50 border-slate-200 text-slate-800" };
+
+                const card = document.createElement('div');
+                card.className = `${meta.cardClass} border rounded-xl px-2.5 py-1.5 flex items-center justify-between gap-1.5 min-w-0`;
+                card.innerHTML = `
+                    <div class="flex items-center gap-1.5 text-left min-w-0">
+                        <span class="text-sm sm:text-base shrink-0">${meta.icon}</span>
+                        <p class="font-display font-bold text-slate-800 text-[10px] sm:text-xs truncate">${catName}</p>
+                    </div>
+                    <span class="font-display font-bold text-xs sm:text-sm bg-white px-2 py-0.5 rounded-lg border border-slate-200 shrink-0">
+                        ${catCorrect}/${catTotal}
+                    </span>
+                `;
+                breakdownEl.appendChild(card);
+            });
+
+            const reviewList = document.getElementById('review-list');
+            reviewList.innerHTML = '';
+
+            userAnswers.forEach((item, index) => {
+                const card = document.createElement('div');
+                card.className = `p-2.5 rounded-xl border ${item.isCorrect ? 'bg-emerald-50/70 border-emerald-200' : 'bg-rose-50/70 border-rose-200'}`;
+                card.innerHTML = `
+                    <div class="flex items-start justify-between gap-2 mb-1">
+                        <span class="font-bold text-xs text-slate-800">
+                            ${index + 1}. <span class="text-[10px] text-slate-500">[${item.category}]</span> ${item.question}
+                        </span>
+                        <span class="shrink-0 text-[10px] font-bold px-2 py-0.5 rounded-md ${item.isCorrect ? 'bg-emerald-200 text-emerald-900' : 'bg-rose-200 text-rose-900'}">
+                            ${item.isCorrect ? '✓ Benar' : '✗ Salah'}
+                        </span>
+                    </div>
+                    <p class="text-[11px] text-slate-600">
+                        Jawabanmu: <strong class="${item.isCorrect ? 'text-emerald-700' : 'text-rose-700'}">${item.selected}</strong>
+                        ${!item.isCorrect ? ` | Benar: <strong class="text-emerald-700">${item.correct}</strong>` : ''}
+                    </p>
+                    <p class="text-[11px] text-slate-500 mt-0.5 italic">💡 ${item.explanation}</p>
+                `;
+                reviewList.appendChild(card);
+            });
+        }
+
+        function restartQuiz() {
+            document.getElementById('result-screen').classList.add('hidden');
+            document.getElementById('matching-screen').classList.add('hidden');
+            document.getElementById('quiz-screen').classList.add('hidden');
+            document.getElementById('start-screen').classList.remove('hidden');
+        }
+
+        window.addEventListener('resize', () => {
+            if (!document.getElementById('matching-screen').classList.contains('hidden')) {
+                redrawMatchingLines();
+            }
+        });
+    </script>
+</body>
+</html>
