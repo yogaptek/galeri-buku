@@ -1,0 +1,1479 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kuis Bahasa Indonesia Kelas 1 SD (50 Soal)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Fredoka & Nunito ramah anak -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@700;800&display=swap" rel="stylesheet">
+    <!-- Canvas Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <style>
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: linear-gradient(135deg, #E0F2FE 0%, #FEF3C7 50%, #FCE7F3 100%);
+            height: 100vh;
+            height: 100dvh;
+            overflow: hidden;
+        }
+
+        h1, h2, h3, .font-display {
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            15%, 45%, 75% { transform: translateX(-8px); }
+            30%, 60%, 90% { transform: translateX(8px); }
+        }
+        .animate-shake {
+            animation: shake 0.45s cubic-bezier(.36,.07,.19,.97) both;
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0.95); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .animate-pop {
+            animation: popIn 0.25s ease-out forwards;
+        }
+
+        .btn-3d {
+            transition: all 0.12s ease;
+            box-shadow: 0 3px 0 rgba(0, 0, 0, 0.12);
+        }
+        .btn-3d:active:not(:disabled) {
+            transform: translateY(2px);
+            box-shadow: 0 1px 0 rgba(0, 0, 0, 0.12);
+        }
+
+        .bg-pattern {
+            background-image: radial-gradient(#38BDF8 1.5px, transparent 1.5px), radial-gradient(#F472B6 1.5px, #ffffff00 1.5px);
+            background-size: 40px 40px;
+            background-position: 0 0, 20px 20px;
+        }
+
+        .thin-scroll::-webkit-scrollbar {
+            width: 5px;
+        }
+        .thin-scroll::-webkit-scrollbar-thumb {
+            background-color: #cbd5e1;
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+<body class="bg-pattern text-slate-800 flex flex-col items-center justify-between p-2 sm:p-4 select-none">
+
+    <!-- Header Kompak -->
+    <header class="w-full max-w-3xl shrink-0 bg-white/95 backdrop-blur-md rounded-2xl sm:rounded-3xl shadow-md border-2 sm:border-4 border-sky-300 px-2.5 py-2 sm:p-3.5 mb-2 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2 sm:gap-3 min-w-0">
+            <div class="w-9 h-9 sm:w-11 sm:h-11 shrink-0 rounded-xl sm:rounded-2xl bg-gradient-to-tr from-sky-500 to-pink-500 flex items-center justify-center text-white text-lg sm:text-2xl shadow-sm">
+                📚
+            </div>
+            <div class="truncate">
+                <span class="block text-[10px] sm:text-xs font-extrabold uppercase tracking-wider text-sky-600 leading-none">Bahasa Indonesia • Kelas 1 SD</span>
+                <h1 class="text-sm sm:text-lg font-bold text-slate-800 truncate">Bunyi, Benda, Ciri Teman & Cerita (50 Soal)</h1>
+            </div>
+        </div>
+
+        <!-- Tombol Audio -->
+        <div class="flex items-center gap-1 sm:gap-2 shrink-0">
+            <button onclick="playCorrectSound()" title="Suara Benar" class="btn-3d bg-emerald-100 hover:bg-emerald-200 text-emerald-800 border-2 border-emerald-300 text-xs font-bold px-2 py-1.5 sm:px-2.5 sm:py-2 rounded-xl flex items-center gap-1">
+                <span>🎵</span> <span class="hidden md:inline">Tes Benar</span>
+            </button>
+            <button onclick="playWrongSound()" title="Suara Salah" class="btn-3d bg-rose-100 hover:bg-rose-200 text-rose-800 border-2 border-rose-300 text-xs font-bold px-2 py-1.5 sm:px-2.5 sm:py-2 rounded-xl flex items-center gap-1">
+                <span>📢</span> <span class="hidden md:inline">Tes Salah</span>
+            </button>
+            <button id="mute-btn" onclick="toggleMute()" class="btn-3d bg-amber-300 hover:bg-amber-400 text-amber-950 border-2 border-amber-500 text-xs font-bold px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-xl flex items-center gap-1">
+                <span id="mute-icon">🔊</span>
+                <span id="mute-text" class="hidden sm:inline">Aktif</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Kontainer Utama 1 Layar Penuh -->
+    <main id="app-container" class="w-full max-w-3xl flex-1 min-h-0 flex flex-col justify-center overflow-hidden">
+
+        <!-- 1. LAYAR MULAI -->
+        <section id="start-screen" class="w-full h-full max-h-full bg-white rounded-2xl sm:rounded-3xl shadow-xl border-2 sm:border-4 border-amber-300 p-3.5 sm:p-6 flex flex-col justify-between text-center animate-pop overflow-hidden">
+            <div class="shrink-0">
+                <div class="inline-flex items-center justify-center gap-2 px-4 h-11 sm:h-14 rounded-full bg-sky-100 border-2 sm:border-4 border-sky-300 text-xl sm:text-3xl mb-1.5 shadow-inner">
+                    <span>🐱</span>
+                    <span>🔔</span>
+                    <span>✏️</span>
+                </div>
+                <h2 class="text-lg sm:text-2xl font-bold text-slate-800 leading-tight">
+                    Belajar Seru <span class="text-sky-600">Bahasa Indonesia Kelas 1</span>
+                </h2>
+                <p class="text-slate-600 text-xs sm:text-sm max-w-lg mx-auto mt-0.5">
+                    Pilih bagian latihan atau kerjakan <strong>Semua Lengkap (50 Soal)</strong>:
+                </p>
+            </div>
+
+            <!-- Pilihan Menu Latihan -->
+            <div class="w-full max-w-2xl mx-auto my-auto py-1 text-left">
+                <div id="category-selector" class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 sm:gap-2">
+                    <button type="button" data-full-width="true" onclick="selectMode('ALL', this)" class="cat-choice-btn active-cat sm:col-span-2 px-3 py-2 sm:p-2.5 rounded-xl border-2 border-sky-500 bg-sky-50 text-sky-900 font-bold text-xs sm:text-sm flex items-center justify-between cursor-pointer transition-all">
+                        <span class="truncate">🌟 Semua Lengkap (Garis + PG + Menulis)</span>
+                        <span class="bg-sky-600 text-white px-2 py-0.5 rounded-md text-[11px] shrink-0 ml-1">50 Soal</span>
+                    </button>
+                    <button type="button" onclick="selectMode('MATCH_ALL', this)" class="cat-choice-btn px-3 py-2 sm:p-2.5 rounded-xl border-2 border-slate-200 bg-white hover:bg-sky-50 text-slate-700 font-bold text-xs sm:text-sm flex items-center justify-between cursor-pointer transition-all">
+                        <span class="truncate">✏️ Tarik Garis: Bunyi & Benda</span>
+                        <span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded-md text-[11px] shrink-0 ml-1">30 Soal</span>
+                    </button>
+                    <button type="button" onclick="selectMode('CIRI_TEMAN', this)" class="cat-choice-btn px-3 py-2 sm:p-2.5 rounded-xl border-2 border-slate-200 bg-white hover:bg-sky-50 text-slate-700 font-bold text-xs sm:text-sm flex items-center justify-between cursor-pointer transition-all">
+                        <span class="truncate">🧒 PG: Ciri Khas Temanku</span>
+                        <span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded-md text-[11px] shrink-0 ml-1">10 Soal</span>
+                    </button>
+                    <button type="button" onclick="selectMode('SUKU_KATA', this)" class="cat-choice-btn px-3 py-2 sm:p-2.5 rounded-xl border-2 border-slate-200 bg-white hover:bg-sky-50 text-slate-700 font-bold text-xs sm:text-sm flex items-center justify-between cursor-pointer transition-all">
+                        <span class="truncate">🔤 Tulis: Lengkapi Suku Kata</span>
+                        <span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded-md text-[11px] shrink-0 ml-1">5 Soal</span>
+                    </button>
+                    <button type="button" onclick="selectMode('CERITA', this)" class="cat-choice-btn px-3 py-2 sm:p-2.5 rounded-xl border-2 border-slate-200 bg-white hover:bg-sky-50 text-slate-700 font-bold text-xs sm:text-sm flex items-center justify-between cursor-pointer transition-all">
+                        <span class="truncate">📖 Tulis: Baca Cerita Pendek</span>
+                        <span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded-md text-[11px] shrink-0 ml-1">5 Soal</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="shrink-0 pt-1">
+                <button onclick="startGame()" class="btn-3d w-full sm:w-auto bg-gradient-to-r from-sky-500 to-pink-500 hover:from-sky-600 hover:to-pink-600 text-white font-display text-base sm:text-xl font-bold px-8 py-3 rounded-2xl border-b-4 border-sky-700 cursor-pointer">
+                    🚀 Mulai Bermain!
+                </button>
+            </div>
+        </section>
+
+        <!-- 2A. LAYAR TARIK GARIS BERGAMBAR (SOAL 1 - 30) -->
+        <section id="matching-screen" class="hidden w-full h-full max-h-full bg-white rounded-2xl sm:rounded-3xl shadow-xl border-2 sm:border-4 border-amber-300 p-3 sm:p-5 flex flex-col justify-between transition-all overflow-hidden">
+            <div class="shrink-0">
+                <div class="flex items-center justify-between gap-1.5 mb-1.5">
+                    <div class="flex items-center gap-1.5 min-w-0">
+                        <span class="bg-amber-100 text-amber-900 font-display font-bold px-2.5 py-1 rounded-xl border border-amber-300 text-xs sm:text-sm shrink-0">
+                            Ronde <span id="match-round">1</span>/6
+                        </span>
+                        <span id="match-cat-badge" class="bg-sky-100 text-sky-800 font-display font-bold px-2.5 py-1 rounded-xl border border-sky-200 text-[11px] sm:text-xs truncate">
+                            🐾 Bunyi Binatang
+                        </span>
+                    </div>
+                    <div class="flex items-center gap-1 bg-emerald-100 text-emerald-900 font-display font-bold px-2.5 py-1 rounded-xl border border-emerald-300 text-xs sm:text-sm shrink-0">
+                        <span>⭐</span>
+                        <span id="match-score">0</span>
+                    </div>
+                </div>
+
+                <div class="bg-amber-50 border border-amber-200 rounded-xl px-3 py-1 text-center mb-1.5">
+                    <p id="match-instruction" class="text-xs sm:text-sm font-bold text-amber-900">
+                        Soal 1–5: Tarik garis dari gambar kiri ke pasangannya di kanan!
+                    </p>
+                </div>
+            </div>
+
+            <!-- Papan Tarik Garis -->
+            <div id="matching-board" class="relative flex-1 min-h-0 flex items-stretch justify-between gap-6 sm:gap-16 py-1 select-none touch-none">
+                <svg id="matching-svg" class="absolute inset-0 w-full h-full pointer-events-none z-10"></svg>
+                <div id="match-left-col" class="w-1/2 flex flex-col justify-around gap-1.5 z-20"></div>
+                <div id="match-right-col" class="w-1/2 flex flex-col justify-around gap-1.5 z-20"></div>
+            </div>
+
+            <div class="shrink-0 mt-1.5">
+                <button id="match-next-btn" onclick="nextMatchingRound()" class="hidden btn-3d w-full bg-emerald-500 hover:bg-emerald-600 text-white font-display text-base sm:text-lg font-bold py-2.5 sm:py-3 rounded-xl sm:rounded-2xl border-b-4 border-emerald-700 cursor-pointer animate-pop">
+                    Lanjut Ronde Berikutnya ➡️
+                </button>
+            </div>
+        </section>
+
+        <!-- 2B. LAYAR SOAL PILIHAN GANDA & MENULIS (SOAL 31 - 50) -->
+        <section id="quiz-screen" class="hidden w-full h-full max-h-full bg-white rounded-2xl sm:rounded-3xl shadow-xl border-2 sm:border-4 border-sky-300 p-3 sm:p-5 flex flex-col justify-between transition-all overflow-hidden">
+            <!-- Header Soal -->
+            <div class="shrink-0">
+                <div class="flex items-center justify-between gap-1.5 mb-2">
+                    <div class="flex items-center gap-1.5 min-w-0">
+                        <span class="bg-sky-100 text-sky-800 font-display font-bold px-2.5 py-1 rounded-xl border border-sky-200 text-xs sm:text-sm shrink-0">
+                            <span id="question-number">31</span>/<span id="total-questions">50</span>
+                        </span>
+                        <span id="category-badge" class="bg-pink-100 text-pink-800 font-display font-bold px-2.5 py-1 rounded-xl border border-pink-200 text-[11px] sm:text-xs truncate">
+                            🧒 Ciri Khas Temanku
+                        </span>
+                    </div>
+                    <div class="flex items-center gap-1 bg-amber-100 text-amber-900 font-display font-bold px-2.5 py-1 rounded-xl border border-amber-300 text-xs sm:text-sm shrink-0">
+                        <span>⭐</span>
+                        <span id="current-score">0</span>
+                    </div>
+                </div>
+
+                <!-- Progress Bar -->
+                <div class="w-full h-2 sm:h-2.5 bg-slate-100 rounded-full overflow-hidden mb-2 border border-slate-200">
+                    <div id="progress-bar" class="h-full bg-gradient-to-r from-sky-400 via-pink-400 to-emerald-400 transition-all duration-500 rounded-full" style="width: 10%;"></div>
+                </div>
+            </div>
+
+            <!-- Area Pertanyaan + Ilustrasi Visual -->
+            <div class="flex-1 min-h-0 flex flex-col justify-center gap-2 sm:gap-3 overflow-hidden">
+                <!-- Kotak Ilustrasi & Pertanyaan -->
+                <div id="prompt-card" class="bg-sky-50/90 border-2 border-sky-200 rounded-2xl px-3 py-2.5 sm:p-3.5 shrink-0 flex items-center gap-3">
+                    <div id="question-visual" class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-white border-2 border-sky-200 flex items-center justify-center text-4xl sm:text-5xl shrink-0 shadow-sm">
+                        🧒
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <p id="story-box" class="hidden text-xs sm:text-sm font-bold text-amber-900 bg-amber-100/80 border border-amber-300 rounded-xl px-2.5 py-1.5 mb-1.5 leading-snug"></p>
+                        <p id="question-text" class="text-sm sm:text-lg font-bold text-slate-800 leading-snug">
+                            Memuat soal...
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Container Pilihan Ganda (A, B, C, D) -->
+                <div id="options-container" class="grid grid-cols-1 gap-1.5 sm:gap-2"></div>
+
+                <!-- Container Menulis (Lengkapi Suku Kata & Jawaban Cerita Pendek) -->
+                <div id="writing-container" class="hidden flex flex-col items-center gap-2.5 bg-amber-50/70 border-2 border-amber-200 rounded-2xl p-3 sm:p-4">
+                    <div id="syllable-display" class="hidden flex items-center justify-center gap-1.5 text-xl sm:text-3xl font-display font-bold text-slate-800">
+                        <span id="syllable-prefix" class="bg-white px-3 py-1.5 rounded-xl border-2 border-sky-300 text-sky-800">bo</span>
+                        <span class="text-slate-400">-</span>
+                        <span id="syllable-blank" class="bg-amber-100 px-3 py-1.5 rounded-xl border-2 border-dashed border-amber-500 text-amber-700">?</span>
+                    </div>
+
+                    <div class="w-full max-w-md flex items-center gap-2">
+                        <input id="writing-input" type="text" autocomplete="off" autocapitalize="none" placeholder="Ketik jawabanmu di sini..."
+                            class="w-full px-3.5 py-2.5 rounded-xl border-2 border-sky-400 bg-white text-center font-display text-base sm:text-xl font-bold text-slate-800 focus:outline-none focus:ring-4 focus:ring-sky-200" />
+                        <button id="submit-writing-btn" type="button" onclick="submitWritingAnswer()"
+                            class="btn-3d shrink-0 bg-emerald-500 hover:bg-emerald-600 text-white font-display text-sm sm:text-base font-bold px-4 py-2.5 rounded-xl border-b-4 border-emerald-700 cursor-pointer">
+                            ✅ Cek
+                        </button>
+                    </div>
+                    <p id="writing-hint" class="text-[11px] sm:text-xs font-bold text-slate-500">
+                        Tulis huruf dengan rapi lalu tekan tombol Cek!
+                    </p>
+                </div>
+            </div>
+
+            <!-- Umpan Balik & Tombol Lanjut -->
+            <div class="shrink-0 mt-2">
+                <div id="feedback-box" class="hidden rounded-xl sm:rounded-2xl px-3 py-2 sm:p-2.5 mb-2 border-2 transition-all">
+                    <div class="flex items-start gap-2">
+                        <div id="feedback-emoji" class="text-xl sm:text-2xl select-none shrink-0">🎉</div>
+                        <div class="flex-1 min-w-0">
+                            <h3 id="feedback-title" class="font-display text-xs sm:text-base font-bold leading-tight">Hebat! Benar!</h3>
+                            <p id="feedback-explanation" class="text-xs sm:text-sm leading-snug mt-0.5 line-clamp-2"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <button id="next-btn" onclick="nextQuestion()" class="hidden btn-3d w-full bg-sky-500 hover:bg-sky-600 text-white font-display text-base sm:text-lg font-bold py-2.5 sm:py-3 rounded-xl sm:rounded-2xl border-b-4 border-sky-700 cursor-pointer">
+                    Soal Berikutnya ➡️
+                </button>
+            </div>
+        </section>
+
+        <!-- 3. LAYAR HASIL AKHIR -->
+        <section id="result-screen" class="hidden w-full h-full max-h-full bg-white rounded-2xl sm:rounded-3xl shadow-xl border-2 sm:border-4 border-emerald-300 p-3.5 sm:p-6 flex flex-col justify-between text-center animate-pop overflow-hidden">
+            <div class="shrink-0">
+                <div class="flex items-center justify-center gap-2 mb-1">
+                    <span id="result-badge" class="text-3xl sm:text-4xl">🏆</span>
+                    <h2 class="text-xl sm:text-2xl font-bold text-slate-800">Kuis Selesai!</h2>
+                    <span id="stars-container" class="text-xl sm:text-2xl">⭐⭐⭐</span>
+                </div>
+                <p id="result-predicate" class="text-xs sm:text-base font-display font-bold text-emerald-600 mb-2">
+                    Luar Biasa! Anak Kelas 1 Hebat Membaca & Menulis!
+                </p>
+
+                <!-- Kartu Skor -->
+                <div class="grid grid-cols-3 gap-2 max-w-md mx-auto mb-2">
+                    <div class="bg-sky-50 border border-sky-200 rounded-xl p-1.5 sm:p-2">
+                        <p class="text-[10px] font-bold text-sky-600 uppercase">Nilai</p>
+                        <p id="final-score" class="font-display text-lg sm:text-2xl font-bold text-sky-800 leading-tight">100</p>
+                    </div>
+                    <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-1.5 sm:p-2">
+                        <p class="text-[10px] font-bold text-emerald-600 uppercase">Benar</p>
+                        <p id="final-correct" class="font-display text-lg sm:text-2xl font-bold text-emerald-800 leading-tight">50</p>
+                    </div>
+                    <div class="bg-rose-50 border border-rose-200 rounded-xl p-1.5 sm:p-2">
+                        <p class="text-[10px] font-bold text-rose-600 uppercase">Salah</p>
+                        <p id="final-wrong" class="font-display text-lg sm:text-2xl font-bold text-rose-800 leading-tight">0</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Rincian Kategori & Rekap Jawaban -->
+            <div class="flex-1 min-h-0 flex flex-col gap-2 my-1 overflow-hidden">
+                <div id="category-breakdown" class="grid grid-cols-2 sm:grid-cols-3 gap-1.5 shrink-0"></div>
+
+                <div class="flex-1 min-h-0 text-left bg-slate-50 border border-slate-200 rounded-xl p-2.5 sm:p-3 overflow-y-auto thin-scroll">
+                    <h3 class="font-display text-xs sm:text-sm font-bold text-slate-700 mb-2 flex items-center gap-1.5">
+                        <span>📖</span> Ringkasan Jawaban
+                    </h3>
+                    <div id="review-list" class="space-y-2"></div>
+                </div>
+            </div>
+
+            <div class="shrink-0 pt-1">
+                <button onclick="restartGame()" class="btn-3d w-full sm:w-auto bg-gradient-to-r from-sky-500 to-pink-500 hover:from-sky-600 hover:to-pink-600 text-white font-display text-base sm:text-lg font-bold px-8 py-2.5 rounded-xl sm:rounded-2xl border-b-4 border-sky-700 cursor-pointer">
+                    🔄 Main Lagi
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="w-full max-w-3xl shrink-0 text-center text-[10px] sm:text-xs text-slate-500 mt-1.5 truncate">
+        Bahasa Indonesia Kelas 1 SD • Aku Bisa Membaca dan Menulis 📚✨
+    </footer>
+
+    <script>
+        // ==========================================
+        // 1. EFEK SUARA (WEB AUDIO API)
+        // ==========================================
+        let audioCtx = null;
+        let isMuted = false;
+
+        function initAudio() {
+            if (!audioCtx) {
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                audioCtx = new AudioContextClass();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        function toggleMute() {
+            isMuted = !isMuted;
+            const icon = document.getElementById('mute-icon');
+            const text = document.getElementById('mute-text');
+            const btn = document.getElementById('mute-btn');
+
+            if (isMuted) {
+                icon.textContent = '🔇';
+                text.textContent = 'Mati';
+                btn.classList.remove('bg-amber-300', 'hover:bg-amber-400', 'border-amber-500');
+                btn.classList.add('bg-slate-200', 'hover:bg-slate-300', 'border-slate-400');
+            } else {
+                icon.textContent = '🔊';
+                text.textContent = 'Aktif';
+                btn.classList.remove('bg-slate-200', 'hover:bg-slate-300', 'border-slate-400');
+                btn.classList.add('bg-amber-300', 'hover:bg-amber-400', 'border-amber-500');
+                initAudio();
+            }
+        }
+
+        function playCorrectSound() {
+            if (isMuted) return;
+            initAudio();
+            const now = audioCtx.currentTime;
+            const notes = [523.25, 659.25, 783.99, 1046.50];
+            notes.forEach((freq, i) => {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(freq, now + i * 0.09);
+
+                gain.gain.setValueAtTime(0.001, now + i * 0.09);
+                gain.gain.linearRampToValueAtTime(0.28, now + i * 0.09 + 0.02);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.09 + 0.35);
+
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(now + i * 0.09);
+                osc.stop(now + i * 0.09 + 0.36);
+            });
+        }
+
+        function playWrongSound() {
+            if (isMuted) return;
+            initAudio();
+            const now = audioCtx.currentTime;
+
+            const buzzerNotes = [
+                { freq: 145, start: 0, dur: 0.16 },
+                { freq: 112, start: 0.19, dur: 0.32 }
+            ];
+
+            buzzerNotes.forEach(item => {
+                const osc1 = audioCtx.createOscillator();
+                const osc2 = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+
+                osc1.type = 'sawtooth';
+                osc2.type = 'square';
+                osc1.frequency.setValueAtTime(item.freq, now + item.start);
+                osc2.frequency.setValueAtTime(item.freq * 1.07, now + item.start);
+                osc1.frequency.linearRampToValueAtTime(item.freq * 0.85, now + item.start + item.dur);
+
+                gain.gain.setValueAtTime(0.24, now + item.start);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + item.start + item.dur);
+
+                osc1.connect(gain);
+                osc2.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                osc1.start(now + item.start);
+                osc2.start(now + item.start);
+                osc1.stop(now + item.start + item.dur + 0.02);
+                osc2.stop(now + item.start + item.dur + 0.02);
+            });
+
+            const wahNotes = [
+                { f1: 311.13, f2: 293.66, start: 0.54, dur: 0.2 },
+                { f1: 293.66, f2: 277.18, start: 0.76, dur: 0.2 },
+                { f1: 277.18, f2: 261.63, start: 0.98, dur: 0.2 },
+                { f1: 261.63, f2: 220.00, start: 1.20, dur: 0.48 }
+            ];
+
+            wahNotes.forEach(w => {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(w.f1, now + w.start);
+                osc.frequency.linearRampToValueAtTime(w.f2, now + w.start + w.dur);
+
+                gain.gain.setValueAtTime(0.16, now + w.start);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + w.start + w.dur);
+
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(now + w.start);
+                osc.stop(now + w.start + w.dur + 0.02);
+            });
+        }
+
+        function playFinishFanfare() {
+            if (isMuted) return;
+            initAudio();
+            const now = audioCtx.currentTime;
+            const melody = [
+                { f: 523.25, t: 0, d: 0.14 },
+                { f: 523.25, t: 0.15, d: 0.14 },
+                { f: 523.25, t: 0.30, d: 0.14 },
+                { f: 659.25, t: 0.45, d: 0.30 },
+                { f: 587.33, t: 0.78, d: 0.25 },
+                { f: 659.25, t: 1.05, d: 0.25 },
+                { f: 783.99, t: 1.32, d: 0.55 }
+            ];
+
+            melody.forEach(m => {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(m.f, now + m.t);
+
+                gain.gain.setValueAtTime(0.25, now + m.t);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + m.t + m.d);
+
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(now + m.t);
+                osc.stop(now + m.t + m.d + 0.02);
+            });
+        }
+
+        // ==========================================
+        // 2. DATA 30 SOAL TARIK GARIS BERGAMBAR (6 RONDE x 5 PASANG)
+        // ==========================================
+        const matchingRoundsData = [
+            // Ronde 1 (Soal 1-5): Bunyi Binatang 1
+            {
+                title: "🐾 Bunyi Binatang (Bagian 1)",
+                category: "Bunyi Binatang",
+                pairs: [
+                    { id: 1, emoji: "🐱", label: "Kucing", right: "Meong... meong..." },
+                    { id: 2, emoji: "🐓", label: "Ayam jago", right: "Kukuruyuk..." },
+                    { id: 3, emoji: "🦆", label: "Bebek", right: "Kwek... kwek..." },
+                    { id: 4, emoji: "🐄", label: "Sapi", right: "Mooo... mooo..." },
+                    { id: 5, emoji: "🐶", label: "Anjing", right: "Guk... guk..." }
+                ]
+            },
+            // Ronde 2 (Soal 6-10): Bunyi Binatang 2
+            {
+                title: "🐾 Bunyi Binatang (Bagian 2)",
+                category: "Bunyi Binatang",
+                pairs: [
+                    { id: 6, emoji: "🐐", label: "Kambing", right: "Mbek... mbek..." },
+                    { id: 7, emoji: "🐸", label: "Katak", right: "Krok... krok..." },
+                    { id: 8, emoji: "🐦", label: "Burung", right: "Cuit... cuit..." },
+                    { id: 9, emoji: "🐍", label: "Ular", right: "Sssst... sssst..." },
+                    { id: 10, emoji: "🦁", label: "Singa", right: "Auuuum..." }
+                ]
+            },
+            // Ronde 3 (Soal 11-15): Bunyi Benda-Benda 1
+            {
+                title: "🔔 Bunyi Benda-Benda (Bagian 1)",
+                category: "Bunyi Benda",
+                pairs: [
+                    { id: 11, emoji: "🚲", label: "Bel sepeda", right: "Kring... kring..." },
+                    { id: 12, emoji: "🚪", label: "Pintu diketuk", right: "Tok... tok... tok..." },
+                    { id: 13, emoji: "⏰", label: "Jam dinding", right: "Tik... tok... tik... tok..." },
+                    { id: 14, emoji: "🥁", label: "Gendang dipukul", right: "Dung... dung... tak..." },
+                    { id: 15, emoji: "🚗", label: "Klakson mobil", right: "Tin... tin..." }
+                ]
+            },
+            // Ronde 4 (Soal 16-20): Bunyi Benda-Benda 2
+            {
+                title: "🔔 Bunyi Benda-Benda (Bagian 2)",
+                category: "Bunyi Benda",
+                pairs: [
+                    { id: 16, emoji: "🚂", label: "Peluit kereta api", right: "Tut... tut... tut..." },
+                    { id: 17, emoji: "🔔", label: "Lonceng sekolah", right: "Teng... teng... teng..." },
+                    { id: 18, emoji: "⛈️", label: "Suara petir", right: "Duar... geledek..." },
+                    { id: 19, emoji: "🌧️", label: "Air hujan turun", right: "Tik... tik... bunyi hujan" },
+                    { id: 20, emoji: "👏", label: "Tepuk tangan", right: "Prok... prok... prok..." }
+                ]
+            },
+            // Ronde 5 (Soal 21-25): Mencocokkan Gambar Benda & Namanya 1
+            {
+                title: "🧸 Gambar Benda & Namanya (1)",
+                category: "Gambar & Nama Benda",
+                pairs: [
+                    { id: 21, emoji: "⚽", label: "Gambar 1", right: "Bola" },
+                    { id: 22, emoji: "📖", label: "Gambar 2", right: "Buku" },
+                    { id: 23, emoji: "✏️", label: "Gambar 3", right: "Pensil" },
+                    { id: 24, emoji: "🎒", label: "Gambar 4", right: "Tas" },
+                    { id: 25, emoji: "🧢", label: "Gambar 5", right: "Topi" }
+                ]
+            },
+            // Ronde 6 (Soal 26-30): Mencocokkan Gambar Benda & Namanya 2
+            {
+                title: "🧸 Gambar Benda & Namanya (2)",
+                category: "Gambar & Nama Benda",
+                pairs: [
+                    { id: 26, emoji: "👟", label: "Gambar 1", right: "Sepatu" },
+                    { id: 27, emoji: "🪑", label: "Gambar 2", right: "Kursi" },
+                    { id: 28, emoji: "☂️", label: "Gambar 3", right: "Payung" },
+                    { id: 29, emoji: "🪥", label: "Gambar 4", right: "Sikat gigi" },
+                    { id: 30, emoji: "🥄", label: "Gambar 5", right: "Sendok" }
+                ]
+            }
+        ];
+
+        // ==========================================
+        // 3. DATA 20 SOAL LANJUTAN (10 PG CIRI TEMAN + 5 SUKU KATA + 5 CERITA PENDEK)
+        // ==========================================
+        const interactiveQuestionsData = [
+            // --- 10 SOAL PILIHAN GANDA: CIRI KHAS TEMANKU (Soal 31 - 40) ---
+            {
+                type: "mcq",
+                category: "Ciri Khas Temanku",
+                visual: "curly-hair",
+                question: "Lihat gambar di samping! Rambut Beni berbentuk gelombang rapat dan bulat-bulat. Jenis rambut Beni adalah ....",
+                options: ["Keriting", "Lurus", "Botak", "Panjang terurai"],
+                correctIndex: 0,
+                explanation: "Rambut yang bergelombang kecil dan rapat disebut rambut keriting."
+            },
+            {
+                type: "mcq",
+                category: "Ciri Khas Temanku",
+                visual: "straight-hair",
+                question: "Rambut Lani jatuh ke bawah dengan rapi dan tidak bergelombang. Rambut Lani berbentuk ....",
+                options: ["Lurus", "Keriting", "Ikal", "Kribo"],
+                correctIndex: 0,
+                explanation: "Rambut yang memanjang rata tanpa gelombang disebut rambut lurus."
+            },
+            {
+                type: "mcq",
+                category: "Ciri Khas Temanku",
+                visual: "wavy-hair",
+                question: "Rambut Edo sedikit bergelombang besar, tidak lurus dan tidak terlalu keriting. Jenis rambut Edo disebut ....",
+                options: ["Ikal", "Lurus", "Botak", "Dikepang dua"],
+                correctIndex: 0,
+                explanation: "Rambut yang bergelombang lembut di antara lurus dan keriting disebut rambut ikal."
+            },
+            {
+                type: "mcq",
+                category: "Ciri Khas Temanku",
+                visual: "👓👦",
+                question: "Udin memakai alat bantu di matanya agar dapat membaca tulisan di papan tulis dengan jelas. Ciri khas Udin adalah ....",
+                options: ["Memakai kacamata", "Memakai topi", "Memakai jam tangan", "Memakai syal"],
+                correctIndex: 0,
+                explanation: "Kacamata membantu mata melihat tulisan dan benda dengan lebih jelas."
+            },
+            {
+                type: "mcq",
+                category: "Ciri Khas Temanku",
+                visual: "🧕",
+                question: "Siti selalu menutup rambut dan kepalanya dengan rapi saat ke sekolah. Siti memakai ....",
+                options: ["Kerudung / jilbab", "Topi pantai", "Helm sepeda", "Mahkota"],
+                correctIndex: 0,
+                explanation: "Siti memakai kerudung atau jilbab dengan rapi sebagai ciri khasnya."
+            },
+            {
+                type: "mcq",
+                category: "Ciri Khas Temanku",
+                visual: "👧🏽👧🏻",
+                question: "Dayu berkulit sawo matang, sedangkan Mei berkulit putih. Walaupun warna kulit berbeda, kita harus saling ....",
+                options: ["Menghargai dan berteman", "Mengejek", "Memusuhi", "Menjauhi"],
+                correctIndex: 0,
+                explanation: "Setiap warna kulit itu indah. Kita harus berteman dengan siapa saja tanpa membeda-bedakan."
+            },
+            {
+                type: "mcq",
+                category: "Ciri Khas Temanku",
+                visual: "🦒🐜",
+                question: "Tubuh Riko lebih tinggi daripada tubuh Budi. Tinggi badan termasuk ciri khas ....",
+                options: ["Fisik tubuh", "Makanan kesukaan", "Nama panggilan", "Mainan"],
+                correctIndex: 0,
+                explanation: "Tinggi badan, bentuk rambut, dan warna kulit adalah ciri khas fisik setiap anak."
+            },
+            {
+                type: "mcq",
+                category: "Ciri Khas Temanku",
+                visual: "😊✨",
+                question: "Saat Rani tersenyum, terlihat lekukan kecil yang manis di pipinya. Ciri khas di pipi Rani disebut ....",
+                options: ["Lesung pipi", "Tahi lalat", "Alis tebal", "Kumis"],
+                correctIndex: 0,
+                explanation: "Lekukan kecil di pipi saat tersenyum disebut lesung pipi."
+            },
+            {
+                type: "mcq",
+                category: "Ciri Khas Temanku",
+                visual: "💇‍♂️",
+                question: "Rambut kepala Doni dicukur habis hingga licin dan bersih. Rambut Doni disebut ....",
+                options: ["Botak / plontos", "Keriting", "Ikal", "Panjang"],
+                correctIndex: 0,
+                explanation: "Kepala yang tidak berambut disebut botak atau plontos."
+            },
+            {
+                type: "mcq",
+                category: "Ciri Khas Temanku",
+                visual: "🤝❤️",
+                question: "Setiap teman memiliki ciri khas fisik yang berbeda-beda. Sikap anak kelas 1 yang baik adalah ....",
+                options: [
+                    "Tidak mengejek ciri fisik teman",
+                    "Menertawakan rambut teman",
+                    "Memilih teman yang mirip saja",
+                    "Memberi julukan buruk pada teman"
+                ],
+                correctIndex: 0,
+                explanation: "Tidak mengejek teman membuat kelas menjadi rukun dan penuh kasih sayang."
+            },
+
+            // --- 5 SOAL MENULIS: MELENGKAPI SUKU KATA BERGAMBAR (Soal 41 - 45) ---
+            {
+                type: "syllable",
+                category: "Lengkapi Suku Kata",
+                visual: "⚽",
+                question: "Lihat gambar di samping! Lengkapilah suku kata nama benda ini:",
+                prefix: "bo",
+                answer: "la",
+                fullWord: "bola",
+                explanation: "bo + la = bola."
+            },
+            {
+                type: "syllable",
+                category: "Lengkapi Suku Kata",
+                visual: "👕",
+                question: "Lihat gambar di samping! Lengkapilah suku kata nama benda ini:",
+                prefix: "ba",
+                answer: "ju",
+                fullWord: "baju",
+                explanation: "ba + ju = baju."
+            },
+            {
+                type: "syllable",
+                category: "Lengkapi Suku Kata",
+                visual: "🐴",
+                question: "Lihat gambar di samping! Lengkapilah suku kata nama hewan ini:",
+                prefix: "ku",
+                answer: "da",
+                fullWord: "kuda",
+                explanation: "ku + da = kuda."
+            },
+            {
+                type: "syllable",
+                category: "Lengkapi Suku Kata",
+                visual: "👀",
+                question: "Lihat gambar di samping! Lengkapilah suku kata anggota tubuh ini:",
+                prefix: "ma",
+                answer: "ta",
+                fullWord: "mata",
+                explanation: "ma + ta = mata."
+            },
+            {
+                type: "syllable",
+                category: "Lengkapi Suku Kata",
+                visual: "🧢",
+                question: "Lihat gambar di samping! Lengkapilah suku kata nama benda ini:",
+                prefix: "to",
+                answer: "pi",
+                fullWord: "topi",
+                explanation: "to + pi = topi."
+            },
+
+            // --- 5 SOAL MENULIS: MEMBACA CERITA PENDEK (Soal 46 - 50) ---
+            {
+                type: "story",
+                category: "Membaca Cerita Pendek",
+                visual: "🐱🥛",
+                story: "Ini kucing Budi. Namanya Mimi. Mimi suka minum susu setiap pagi.",
+                question: "Siapa nama kucing Budi? (Tulis 1 kata)",
+                acceptedAnswers: ["mimi"],
+                displayAnswer: "Mimi",
+                explanation: "Dalam cerita tertulis: 'Namanya Mimi.'"
+            },
+            {
+                type: "story",
+                category: "Membaca Cerita Pendek",
+                visual: "⚽🏟️",
+                story: "Hari Minggu pagi, Edo dan Udin pergi ke lapangan. Mereka bermain bola bersama.",
+                question: "Apa yang dimainkan Edo dan Udin di lapangan? (Tulis 1 kata)",
+                acceptedAnswers: ["bola", "sepak bola"],
+                displayAnswer: "bola",
+                explanation: "Dalam cerita tertulis: 'Mereka bermain bola bersama.'"
+            },
+            {
+                type: "story",
+                category: "Membaca Cerita Pendek",
+                visual: "🍎🧺",
+                story: "Ibu membeli buah di pasar. Ibu membeli lima buah apel merah yang manis.",
+                question: "Buah apa yang dibeli ibu di pasar? (Tulis 1 kata)",
+                acceptedAnswers: ["apel"],
+                displayAnswer: "apel",
+                explanation: "Dalam cerita tertulis: 'Ibu membeli lima buah apel merah yang manis.'"
+            },
+            {
+                type: "story",
+                category: "Membaca Cerita Pendek",
+                visual: "🚲🏫",
+                story: "Rani berangkat ke sekolah naik sepeda. Sepeda Rani berwarna biru.",
+                question: "Apa warna sepeda Rani? (Tulis 1 kata)",
+                acceptedAnswers: ["biru"],
+                displayAnswer: "biru",
+                explanation: "Dalam cerita tertulis: 'Sepeda Rani berwarna biru.'"
+            },
+            {
+                type: "story",
+                category: "Membaca Cerita Pendek",
+                visual: "🦆🏞️",
+                story: "Di kolam ada tiga ekor bebek. Bebek berenang sambil berbunyi kwek-kwek.",
+                question: "Hewan apa yang berenang di kolam? (Tulis 1 kata)",
+                acceptedAnswers: ["bebek"],
+                displayAnswer: "bebek",
+                explanation: "Dalam cerita tertulis: 'Di kolam ada tiga ekor bebek.'"
+            }
+        ];
+
+        // SVG khusus rambut keriting, lurus, ikal agar anak kelas 1 langsung paham visualnya
+        function renderVisualHtml(visualKey) {
+            if (visualKey === 'curly-hair') {
+                return `<svg viewBox="0 0 80 80" class="w-14 h-14 sm:w-16 sm:h-16">
+                    <circle cx="40" cy="44" r="20" fill="#FDE68A" stroke="#D97706" stroke-width="2"/>
+                    <circle cx="24" cy="28" r="8" fill="#1E293B"/><circle cx="34" cy="22" r="9" fill="#1E293B"/>
+                    <circle cx="46" cy="22" r="9" fill="#1E293B"/><circle cx="56" cy="28" r="8" fill="#1E293B"/>
+                    <circle cx="20" cy="38" r="7" fill="#1E293B"/><circle cx="60" cy="38" r="7" fill="#1E293B"/>
+                    <circle cx="33" cy="43" r="2.5" fill="#1E293B"/><circle cx="47" cy="43" r="2.5" fill="#1E293B"/>
+                    <path d="M34 51 Q40 57 46 51" stroke="#B45309" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                </svg>`;
+            }
+            if (visualKey === 'straight-hair') {
+                return `<svg viewBox="0 0 80 80" class="w-14 h-14 sm:w-16 sm:h-16">
+                    <path d="M20 58 L22 26 Q40 12 58 26 L60 58" fill="#1E293B"/>
+                    <circle cx="40" cy="42" r="18" fill="#FDE68A" stroke="#D97706" stroke-width="2"/>
+                    <path d="M23 34 L34 26 L46 26 L57 34" fill="#1E293B"/>
+                    <circle cx="34" cy="42" r="2.5" fill="#1E293B"/><circle cx="46" cy="42" r="2.5" fill="#1E293B"/>
+                    <path d="M34 49 Q40 55 46 49" stroke="#B45309" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                </svg>`;
+            }
+            if (visualKey === 'wavy-hair') {
+                return `<svg viewBox="0 0 80 80" class="w-14 h-14 sm:w-16 sm:h-16">
+                    <path d="M18 52 Q14 42 20 32 Q24 18 40 18 Q56 18 60 32 Q66 42 62 52" fill="#334155"/>
+                    <circle cx="40" cy="44" r="18" fill="#FDE68A" stroke="#D97706" stroke-width="2"/>
+                    <path d="M24 32 Q32 24 40 30 Q48 24 56 32" stroke="#334155" stroke-width="6" fill="none" stroke-linecap="round"/>
+                    <circle cx="34" cy="43" r="2.5" fill="#1E293B"/><circle cx="46" cy="43" r="2.5" fill="#1E293B"/>
+                    <path d="M34 50 Q40 56 46 50" stroke="#B45309" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                </svg>`;
+            }
+            return `<span>${visualKey}</span>`;
+        }
+
+        // ==========================================
+        // 4. STATE & LOGIKA PERMAINAN
+        // ==========================================
+        const categoryMeta = {
+            "Bunyi Binatang": { icon: "🐾", badgeClass: "bg-amber-100 text-amber-800 border-amber-200", cardClass: "bg-amber-50 border-amber-200 text-amber-800" },
+            "Bunyi Benda": { icon: "🔔", badgeClass: "bg-sky-100 text-sky-800 border-sky-200", cardClass: "bg-sky-50 border-sky-200 text-sky-800" },
+            "Gambar & Nama Benda": { icon: "🧸", badgeClass: "bg-emerald-100 text-emerald-800 border-emerald-200", cardClass: "bg-emerald-50 border-emerald-200 text-emerald-800" },
+            "Ciri Khas Temanku": { icon: "🧒", badgeClass: "bg-pink-100 text-pink-800 border-pink-200", cardClass: "bg-pink-50 border-pink-200 text-pink-800" },
+            "Lengkapi Suku Kata": { icon: "🔤", badgeClass: "bg-purple-100 text-purple-800 border-purple-200", cardClass: "bg-purple-50 border-purple-200 text-purple-800" },
+            "Membaca Cerita Pendek": { icon: "📖", badgeClass: "bg-indigo-100 text-indigo-800 border-indigo-200", cardClass: "bg-indigo-50 border-indigo-200 text-indigo-800" }
+        };
+
+        let selectedMode = 'ALL';
+        let totalQuestionsInSession = 50;
+        let correctCount = 0;
+        let userAnswers = [];
+
+        // State Tarik Garis
+        const lineColors = ['#10B981', '#0EA5E9', '#F59E0B', '#8B5CF6', '#EC4899'];
+        let currentMatchRound = 0;
+        let matchedPairsCount = 0;
+        let roundConnections = [];
+        let activeDrag = null;
+        let selectedLeftId = null;
+
+        // State Quiz (PG & Menulis)
+        let activeQuizQuestions = [];
+        let currentQuizIndex = 0;
+        let isAnswered = false;
+        const letters = ['A', 'B', 'C', 'D'];
+
+        function shuffleArray(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        function prepareShuffledQuestion(rawQuestion) {
+            if (rawQuestion.type !== 'mcq') return { ...rawQuestion };
+            const correctOptionText = rawQuestion.options[rawQuestion.correctIndex];
+            const shuffledOptions = shuffleArray(rawQuestion.options);
+            return {
+                ...rawQuestion,
+                options: shuffledOptions,
+                correctIndex: shuffledOptions.indexOf(correctOptionText)
+            };
+        }
+
+        function selectMode(mode, btnElement) {
+            selectedMode = mode;
+            const allBtns = document.querySelectorAll('.cat-choice-btn');
+            allBtns.forEach(b => {
+                b.className = "cat-choice-btn px-3 py-2 sm:p-2.5 rounded-xl border-2 border-slate-200 bg-white hover:bg-sky-50 text-slate-700 font-bold text-xs sm:text-sm flex items-center justify-between cursor-pointer transition-all";
+                if (b.dataset.fullWidth === "true") b.classList.add('sm:col-span-2');
+                const badge = b.querySelector('span:last-child');
+                if (badge) badge.className = "bg-slate-100 text-slate-600 px-2 py-0.5 rounded-md text-[11px] shrink-0 ml-1";
+            });
+
+            btnElement.className = "cat-choice-btn active-cat px-3 py-2 sm:p-2.5 rounded-xl border-2 border-sky-500 bg-sky-50 text-sky-900 font-bold text-xs sm:text-sm flex items-center justify-between cursor-pointer transition-all";
+            if (btnElement.dataset.fullWidth === "true") btnElement.classList.add('sm:col-span-2');
+            const activeBadge = btnElement.querySelector('span:last-child');
+            if (activeBadge) activeBadge.className = "bg-sky-600 text-white px-2 py-0.5 rounded-md text-[11px] shrink-0 ml-1";
+        }
+
+        function startGame() {
+            initAudio();
+            correctCount = 0;
+            userAnswers = [];
+            currentMatchRound = 0;
+            currentQuizIndex = 0;
+
+            document.getElementById('start-screen').classList.add('hidden');
+            document.getElementById('result-screen').classList.add('hidden');
+
+            if (selectedMode === 'ALL') {
+                totalQuestionsInSession = 50;
+                activeQuizQuestions = interactiveQuestionsData.map(prepareShuffledQuestion);
+                document.getElementById('quiz-screen').classList.add('hidden');
+                document.getElementById('matching-screen').classList.remove('hidden');
+                renderMatchingRound();
+            } else if (selectedMode === 'MATCH_ALL') {
+                totalQuestionsInSession = 30;
+                activeQuizQuestions = [];
+                document.getElementById('quiz-screen').classList.add('hidden');
+                document.getElementById('matching-screen').classList.remove('hidden');
+                renderMatchingRound();
+            } else {
+                const catMap = {
+                    'CIRI_TEMAN': 'Ciri Khas Temanku',
+                    'SUKU_KATA': 'Lengkapi Suku Kata',
+                    'CERITA': 'Membaca Cerita Pendek'
+                };
+                const targetCat = catMap[selectedMode];
+                activeQuizQuestions = interactiveQuestionsData
+                    .filter(q => q.category === targetCat)
+                    .map(prepareShuffledQuestion);
+                totalQuestionsInSession = activeQuizQuestions.length;
+
+                document.getElementById('matching-screen').classList.add('hidden');
+                document.getElementById('quiz-screen').classList.remove('hidden');
+                renderQuizQuestion();
+            }
+        }
+
+        // ==========================================
+        // 5. LOGIKA TARIK GARIS BERGAMBAR (SOAL 1 - 30)
+        // ==========================================
+        function renderMatchingRound() {
+            matchedPairsCount = 0;
+            roundConnections = [];
+            selectedLeftId = null;
+            activeDrag = null;
+
+            const roundObj = matchingRoundsData[currentMatchRound];
+            const pairs = roundObj.pairs;
+            const shuffledRight = shuffleArray(pairs);
+
+            document.getElementById('match-round').textContent = currentMatchRound + 1;
+            document.getElementById('match-cat-badge').textContent = roundObj.title;
+            document.getElementById('match-score').textContent = Math.round((correctCount / totalQuestionsInSession) * 100);
+            document.getElementById('match-next-btn').classList.add('hidden');
+
+            const startNum = currentMatchRound * 5 + 1;
+            const endNum = startNum + 4;
+            document.getElementById('match-instruction').textContent = `Soal ${startNum}–${endNum}: Tarik garis dari gambar kiri ke pasangannya!`;
+
+            const leftCol = document.getElementById('match-left-col');
+            const rightCol = document.getElementById('match-right-col');
+            leftCol.innerHTML = '';
+            rightCol.innerHTML = '';
+
+            pairs.forEach((item, index) => {
+                const leftEl = document.createElement('div');
+                leftEl.id = `match-left-${item.id}`;
+                leftEl.dataset.id = item.id;
+                leftEl.dataset.color = lineColors[index % lineColors.length];
+                leftEl.className = "match-left-item relative bg-sky-50 hover:bg-sky-100 border-2 border-sky-300 rounded-xl sm:rounded-2xl px-2.5 py-1.5 sm:p-2.5 flex items-center justify-between gap-2 cursor-grab active:cursor-grabbing shadow-sm transition-all";
+                leftEl.innerHTML = `
+                    <div class="flex items-center gap-2 min-w-0">
+                        <span class="text-2xl sm:text-3xl shrink-0">${item.emoji}</span>
+                        <span class="font-bold text-slate-800 text-xs sm:text-sm truncate">${item.label}</span>
+                    </div>
+                    <span id="dot-left-${item.id}" class="w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-sky-500 border-2 border-white shadow shrink-0"></span>
+                `;
+                leftEl.addEventListener('pointerdown', (e) => handleLeftPointerDown(e, item.id));
+                leftCol.appendChild(leftEl);
+            });
+
+            shuffledRight.forEach((item) => {
+                const rightEl = document.createElement('div');
+                rightEl.id = `match-right-${item.id}`;
+                rightEl.dataset.id = item.id;
+                rightEl.className = "match-right-item relative bg-amber-50 hover:bg-amber-100 border-2 border-amber-300 rounded-xl sm:rounded-2xl px-2.5 py-1.5 sm:p-2.5 flex items-center gap-2 cursor-pointer shadow-sm transition-all";
+                rightEl.innerHTML = `
+                    <span id="dot-right-${item.id}" class="w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-amber-500 border-2 border-white shadow shrink-0"></span>
+                    <span class="font-bold text-slate-800 text-xs sm:text-sm leading-tight">${item.right}</span>
+                `;
+                rightEl.addEventListener('click', () => handleRightClickFallback(item.id));
+                rightCol.appendChild(rightEl);
+            });
+
+            redrawMatchingLines();
+        }
+
+        function getDotCenter(dotEl) {
+            const boardRect = document.getElementById('matching-board').getBoundingClientRect();
+            const dotRect = dotEl.getBoundingClientRect();
+            return {
+                x: dotRect.left + dotRect.width / 2 - boardRect.left,
+                y: dotRect.top + dotRect.height / 2 - boardRect.top
+            };
+        }
+
+        function handleLeftPointerDown(e, leftId) {
+            const leftEl = document.getElementById(`match-left-${leftId}`);
+            if (!leftEl || leftEl.dataset.matched === "true") return;
+
+            initAudio();
+            e.preventDefault();
+
+            document.querySelectorAll('.match-left-item').forEach(el => {
+                if (el.dataset.matched !== "true") el.classList.remove('ring-4', 'ring-sky-300');
+            });
+            leftEl.classList.add('ring-4', 'ring-sky-300');
+            selectedLeftId = leftId;
+
+            const dotEl = document.getElementById(`dot-left-${leftId}`);
+            const startPos = getDotCenter(dotEl);
+            activeDrag = {
+                leftId: leftId,
+                startX: startPos.x,
+                startY: startPos.y,
+                currX: startPos.x,
+                currY: startPos.y,
+                color: leftEl.dataset.color
+            };
+
+            window.addEventListener('pointermove', handleWindowPointerMove);
+            window.addEventListener('pointerup', handleWindowPointerUp);
+            redrawMatchingLines();
+        }
+
+        function handleWindowPointerMove(e) {
+            if (!activeDrag) return;
+            const boardRect = document.getElementById('matching-board').getBoundingClientRect();
+            activeDrag.currX = e.clientX - boardRect.left;
+            activeDrag.currY = e.clientY - boardRect.top;
+            redrawMatchingLines();
+        }
+
+        function handleWindowPointerUp(e) {
+            if (!activeDrag) return;
+            window.removeEventListener('pointermove', handleWindowPointerMove);
+            window.removeEventListener('pointerup', handleWindowPointerUp);
+
+            const targetEl = document.elementFromPoint(e.clientX, e.clientY);
+            const rightCard = targetEl ? targetEl.closest('.match-right-item') : null;
+
+            if (rightCard && rightCard.dataset.matched !== "true") {
+                const rightId = parseInt(rightCard.dataset.id, 10);
+                evaluateMatchPair(activeDrag.leftId, rightId, activeDrag.color);
+            }
+
+            activeDrag = null;
+            redrawMatchingLines();
+        }
+
+        function handleRightClickFallback(rightId) {
+            if (selectedLeftId === null) return;
+            const rightCard = document.getElementById(`match-right-${rightId}`);
+            const leftCard = document.getElementById(`match-left-${selectedLeftId}`);
+            if (!rightCard || !leftCard || rightCard.dataset.matched === "true" || leftCard.dataset.matched === "true") return;
+            evaluateMatchPair(selectedLeftId, rightId, leftCard.dataset.color);
+        }
+
+        function evaluateMatchPair(leftId, rightId, color) {
+            const leftCard = document.getElementById(`match-left-${leftId}`);
+            const rightCard = document.getElementById(`match-right-${rightId}`);
+
+            if (leftId === rightId) {
+                leftCard.dataset.matched = "true";
+                rightCard.dataset.matched = "true";
+                selectedLeftId = null;
+
+                leftCard.className = "match-left-item relative bg-emerald-50 border-2 border-emerald-500 rounded-xl sm:rounded-2xl px-2.5 py-1.5 sm:p-2.5 flex items-center justify-between gap-2 opacity-90";
+                rightCard.className = "match-right-item relative bg-emerald-50 border-2 border-emerald-500 rounded-xl sm:rounded-2xl px-2.5 py-1.5 sm:p-2.5 flex items-center gap-2 opacity-90";
+
+                const dotL = document.getElementById(`dot-left-${leftId}`);
+                const dotR = document.getElementById(`dot-right-${rightId}`);
+                dotL.className = "w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-emerald-500 border-2 border-white shadow shrink-0";
+                dotR.className = "w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-emerald-500 border-2 border-white shadow shrink-0";
+
+                roundConnections.push({ leftId, rightId, color });
+                matchedPairsCount++;
+                correctCount++;
+                document.getElementById('match-score').textContent = Math.round((correctCount / totalQuestionsInSession) * 100);
+
+                const roundObj = matchingRoundsData[currentMatchRound];
+                const pairObj = roundObj.pairs.find(p => p.id === leftId);
+                if (pairObj) {
+                    userAnswers.push({
+                        category: roundObj.category,
+                        question: `${pairObj.emoji} ${pairObj.label}`,
+                        selected: pairObj.right,
+                        correct: pairObj.right,
+                        isCorrect: true
+                    });
+                }
+
+                playCorrectSound();
+                if (typeof confetti === 'function') {
+                    confetti({ particleCount: 30, spread: 45, origin: { y: 0.7 } });
+                }
+
+                if (matchedPairsCount === roundObj.pairs.length) {
+                    document.getElementById('match-instruction').textContent = "🎉 Hebat! Semua garis sudah cocok!";
+                    const nextBtn = document.getElementById('match-next-btn');
+                    if (currentMatchRound < matchingRoundsData.length - 1) {
+                        const nextStart = (currentMatchRound + 1) * 5 + 1;
+                        nextBtn.textContent = `Lanjut Ronde ${currentMatchRound + 2} (Soal ${nextStart}–${nextStart + 4}) ➡️`;
+                    } else if (selectedMode === 'ALL') {
+                        nextBtn.textContent = "🧒 Lanjut Soal 31–40 (Ciri Khas Temanku) ➡️";
+                    } else {
+                        nextBtn.textContent = "🏆 Lihat Nilai Akhir";
+                    }
+                    nextBtn.classList.remove('hidden');
+                }
+            } else {
+                playWrongSound();
+                const board = document.getElementById('matching-board');
+                board.classList.remove('animate-shake');
+                void board.offsetWidth;
+                board.classList.add('animate-shake');
+
+                rightCard.classList.add('border-rose-500', 'bg-rose-50');
+                setTimeout(() => {
+                    if (rightCard.dataset.matched !== "true") {
+                        rightCard.classList.remove('border-rose-500', 'bg-rose-50');
+                    }
+                }, 500);
+            }
+
+            redrawMatchingLines();
+        }
+
+        function redrawMatchingLines() {
+            const svg = document.getElementById('matching-svg');
+            if (!svg) return;
+            svg.innerHTML = '';
+
+            roundConnections.forEach(conn => {
+                const dotL = document.getElementById(`dot-left-${conn.leftId}`);
+                const dotR = document.getElementById(`dot-right-${conn.rightId}`);
+                if (dotL && dotR) {
+                    const p1 = getDotCenter(dotL);
+                    const p2 = getDotCenter(dotR);
+                    const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+                    const midX = (p1.x + p2.x) / 2;
+                    path.setAttribute('d', `M ${p1.x} ${p1.y} C ${midX} ${p1.y}, ${midX} ${p2.y}, ${p2.x} ${p2.y}`);
+                    path.setAttribute('stroke', conn.color);
+                    path.setAttribute('stroke-width', '4');
+                    path.setAttribute('stroke-linecap', 'round');
+                    path.setAttribute('fill', 'none');
+                    svg.appendChild(path);
+                }
+            });
+
+            if (activeDrag) {
+                const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+                const midX = (activeDrag.startX + activeDrag.currX) / 2;
+                path.setAttribute('d', `M ${activeDrag.startX} ${activeDrag.startY} C ${midX} ${activeDrag.startY}, ${midX} ${activeDrag.currY}, ${activeDrag.currX} ${activeDrag.currY}`);
+                path.setAttribute('stroke', activeDrag.color);
+                path.setAttribute('stroke-width', '4');
+                path.setAttribute('stroke-dasharray', '6,4');
+                path.setAttribute('stroke-linecap', 'round');
+                path.setAttribute('fill', 'none');
+                svg.appendChild(path);
+            }
+        }
+
+        function nextMatchingRound() {
+            currentMatchRound++;
+            if (currentMatchRound < matchingRoundsData.length) {
+                renderMatchingRound();
+            } else if (selectedMode === 'ALL') {
+                document.getElementById('matching-screen').classList.add('hidden');
+                document.getElementById('quiz-screen').classList.remove('hidden');
+                currentQuizIndex = 0;
+                renderQuizQuestion();
+            } else {
+                showResult();
+            }
+        }
+
+        // ==========================================
+        // 6. LOGIKA SOAL PG & MENULIS (SOAL 31 - 50)
+        // ==========================================
+        function renderQuizQuestion() {
+            isAnswered = false;
+            const q = activeQuizQuestions[currentQuizIndex];
+            const globalQuestionNumber = (selectedMode === 'ALL') ? (31 + currentQuizIndex) : (currentQuizIndex + 1);
+
+            document.getElementById('question-number').textContent = globalQuestionNumber;
+            document.getElementById('total-questions').textContent = totalQuestionsInSession;
+            document.getElementById('current-score').textContent = Math.round((correctCount / totalQuestionsInSession) * 100);
+
+            const meta = categoryMeta[q.category] || { icon: "📘", badgeClass: "bg-sky-100 text-sky-800 border-sky-200" };
+            const catBadge = document.getElementById('category-badge');
+            catBadge.textContent = `${meta.icon} ${q.category}`;
+            catBadge.className = `${meta.badgeClass} font-display font-bold px-2.5 py-1 rounded-xl border text-[11px] sm:text-xs truncate`;
+
+            const progressPercent = (globalQuestionNumber / totalQuestionsInSession) * 100;
+            document.getElementById('progress-bar').style.width = `${progressPercent}%`;
+
+            // Render Ilustrasi
+            document.getElementById('question-visual').innerHTML = renderVisualHtml(q.visual);
+
+            // Render Cerita jika tipe 'story'
+            const storyBox = document.getElementById('story-box');
+            if (q.type === 'story') {
+                storyBox.textContent = `📖 "${q.story}"`;
+                storyBox.classList.remove('hidden');
+            } else {
+                storyBox.classList.add('hidden');
+            }
+
+            document.getElementById('question-text').textContent = q.question;
+            document.getElementById('feedback-box').classList.add('hidden');
+            document.getElementById('next-btn').classList.add('hidden');
+
+            const optionsContainer = document.getElementById('options-container');
+            const writingContainer = document.getElementById('writing-container');
+            const syllableDisplay = document.getElementById('syllable-display');
+
+            if (q.type === 'mcq') {
+                writingContainer.classList.add('hidden');
+                optionsContainer.classList.remove('hidden');
+                optionsContainer.innerHTML = '';
+
+                q.options.forEach((optionText, idx) => {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.onclick = () => selectMcqAnswer(idx);
+                    btn.id = `option-btn-${idx}`;
+                    btn.className = `btn-3d w-full text-left px-3 py-2 sm:p-2.5 rounded-xl sm:rounded-2xl border-2 border-slate-200 bg-white hover:bg-sky-50 hover:border-sky-400 transition-all flex items-center gap-3 cursor-pointer group`;
+
+                    btn.innerHTML = `
+                        <span id="badge-${idx}" class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-sky-100 group-hover:bg-sky-500 group-hover:text-white text-sky-800 font-display font-bold text-sm sm:text-base flex items-center justify-center shrink-0 transition-colors">
+                            ${letters[idx]}
+                        </span>
+                        <span class="font-bold text-slate-700 text-sm sm:text-base leading-snug">
+                            ${optionText}
+                        </span>
+                    `;
+                    optionsContainer.appendChild(btn);
+                });
+            } else {
+                // Tipe 'syllable' atau 'story' (Anak menulis)
+                optionsContainer.classList.add('hidden');
+                writingContainer.classList.remove('hidden');
+
+                const inputEl = document.getElementById('writing-input');
+                const submitBtn = document.getElementById('submit-writing-btn');
+                inputEl.value = '';
+                inputEl.disabled = false;
+                submitBtn.disabled = false;
+
+                if (q.type === 'syllable') {
+                    syllableDisplay.classList.remove('hidden');
+                    document.getElementById('syllable-prefix').textContent = q.prefix;
+                    document.getElementById('syllable-blank').textContent = "?";
+                    inputEl.placeholder = "Tulis 2 huruf...";
+                    document.getElementById('writing-hint').textContent = `Ketik suku kata pelengkap dari "${q.prefix} - ..." lalu tekan Cek!`;
+                } else {
+                    syllableDisplay.classList.add('hidden');
+                    inputEl.placeholder = "Tulis jawabanmu...";
+                    document.getElementById('writing-hint').textContent = "Baca cerita di atas, lalu ketik jawabanmu dan tekan Cek!";
+                }
+
+                setTimeout(() => inputEl.focus(), 100);
+            }
+        }
+
+        // Tekan Enter di kotak input menulis
+        document.getElementById('writing-input').addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                submitWritingAnswer();
+            }
+        });
+
+        function selectMcqAnswer(selectedIndex) {
+            if (isAnswered) return;
+            isAnswered = true;
+
+            const q = activeQuizQuestions[currentQuizIndex];
+            const isCorrect = selectedIndex === q.correctIndex;
+
+            userAnswers.push({
+                category: q.category,
+                question: q.question,
+                selected: q.options[selectedIndex],
+                correct: q.options[q.correctIndex],
+                isCorrect: isCorrect
+            });
+
+            for (let i = 0; i < q.options.length; i++) {
+                const btn = document.getElementById(`option-btn-${i}`);
+                const badge = document.getElementById(`badge-${i}`);
+                btn.disabled = true;
+                btn.classList.remove('hover:bg-sky-50', 'hover:border-sky-400', 'cursor-pointer');
+
+                if (i === q.correctIndex) {
+                    btn.classList.remove('border-slate-200', 'bg-white');
+                    btn.classList.add('border-emerald-500', 'bg-emerald-50');
+                    badge.classList.remove('bg-sky-100', 'text-sky-800');
+                    badge.classList.add('bg-emerald-500', 'text-white');
+                    badge.textContent = '✓';
+                } else if (i === selectedIndex && !isCorrect) {
+                    btn.classList.remove('border-slate-200', 'bg-white');
+                    btn.classList.add('border-rose-500', 'bg-rose-50');
+                    badge.classList.remove('bg-sky-100', 'text-sky-800');
+                    badge.classList.add('bg-rose-500', 'text-white');
+                    badge.textContent = '✗';
+                } else {
+                    btn.classList.add('opacity-50');
+                }
+            }
+
+            finalizeQuestionFeedback(isCorrect, `Jawaban tepat: ${letters[q.correctIndex]} (${q.options[q.correctIndex]})`, q.explanation);
+        }
+
+        function submitWritingAnswer() {
+            if (isAnswered) return;
+            const inputEl = document.getElementById('writing-input');
+            const rawVal = inputEl.value.trim().toLowerCase().replace(/[^a-z\s]/g, '');
+
+            if (!rawVal) {
+                inputEl.classList.add('ring-4', 'ring-rose-300');
+                setTimeout(() => inputEl.classList.remove('ring-4', 'ring-rose-300'), 400);
+                inputEl.focus();
+                return;
+            }
+
+            isAnswered = true;
+            inputEl.disabled = true;
+            document.getElementById('submit-writing-btn').disabled = true;
+
+            const q = activeQuizQuestions[currentQuizIndex];
+            let isCorrect = false;
+            let correctText = "";
+
+            if (q.type === 'syllable') {
+                // Anak bisa mengetik suku katanya saja ("la") atau kata utuhnya ("bola")
+                isCorrect = (rawVal === q.answer.toLowerCase() || rawVal === q.fullWord.toLowerCase());
+                correctText = `${q.answer} (${q.fullWord})`;
+                document.getElementById('syllable-blank').textContent = q.answer;
+                document.getElementById('syllable-blank').className = isCorrect
+                    ? "bg-emerald-100 px-3 py-1.5 rounded-xl border-2 border-emerald-500 text-emerald-800"
+                    : "bg-rose-100 px-3 py-1.5 rounded-xl border-2 border-rose-500 text-rose-800";
+            } else {
+                isCorrect = q.acceptedAnswers.includes(rawVal);
+                correctText = q.displayAnswer;
+            }
+
+            userAnswers.push({
+                category: q.category,
+                question: q.type === 'syllable' ? `${q.prefix} - ___ (${q.visual})` : q.question,
+                selected: inputEl.value.trim(),
+                correct: correctText,
+                isCorrect: isCorrect
+            });
+
+            finalizeQuestionFeedback(isCorrect, `Jawaban tepat: ${correctText}`, q.explanation);
+        }
+
+        function finalizeQuestionFeedback(isCorrect, wrongTitle, explanation) {
+            const quizScreen = document.getElementById('quiz-screen');
+            const feedbackBox = document.getElementById('feedback-box');
+            const feedbackEmoji = document.getElementById('feedback-emoji');
+            const feedbackTitle = document.getElementById('feedback-title');
+            const feedbackExplanation = document.getElementById('feedback-explanation');
+
+            if (isCorrect) {
+                correctCount++;
+                document.getElementById('current-score').textContent = Math.round((correctCount / totalQuestionsInSession) * 100);
+
+                playCorrectSound();
+                if (typeof confetti === 'function') {
+                    confetti({ particleCount: 50, spread: 60, origin: { y: 0.7 } });
+                }
+
+                feedbackBox.className = "rounded-xl sm:rounded-2xl px-3 py-2 sm:p-2.5 mb-2 border-2 border-emerald-400 bg-emerald-50 text-emerald-900 animate-pop";
+                feedbackEmoji.textContent = "🎉";
+                feedbackTitle.textContent = "Hebat! Jawabanmu Benar!";
+                feedbackTitle.className = "font-display text-xs sm:text-base font-bold text-emerald-700 leading-tight";
+            } else {
+                playWrongSound();
+                quizScreen.classList.remove('animate-shake');
+                void quizScreen.offsetWidth;
+                quizScreen.classList.add('animate-shake');
+
+                feedbackBox.className = "rounded-xl sm:rounded-2xl px-3 py-2 sm:p-2.5 mb-2 border-2 border-rose-400 bg-rose-50 text-rose-900 animate-pop";
+                feedbackEmoji.textContent = "🙊";
+                feedbackTitle.textContent = `Tet-tot! ${wrongTitle}`;
+                feedbackTitle.className = "font-display text-xs sm:text-base font-bold text-rose-700 leading-tight";
+            }
+
+            feedbackExplanation.textContent = explanation;
+            feedbackBox.classList.remove('hidden');
+
+            const nextBtn = document.getElementById('next-btn');
+            nextBtn.textContent = (currentQuizIndex === activeQuizQuestions.length - 1)
+                ? "🏆 Lihat Nilai Akhir"
+                : "Lanjut ➡️";
+            nextBtn.classList.remove('hidden');
+        }
+
+        function nextQuestion() {
+            currentQuizIndex++;
+            if (currentQuizIndex < activeQuizQuestions.length) {
+                renderQuizQuestion();
+            } else {
+                showResult();
+            }
+        }
+
+        // ==========================================
+        // 7. LAYAR HASIL AKHIR (SKALA 0 - 100)
+        // ==========================================
+        function showResult() {
+            document.getElementById('matching-screen').classList.add('hidden');
+            document.getElementById('quiz-screen').classList.add('hidden');
+            document.getElementById('result-screen').classList.remove('hidden');
+
+            const wrongCount = totalQuestionsInSession - correctCount;
+            const finalScore = Math.round((correctCount / totalQuestionsInSession) * 100);
+
+            document.getElementById('final-score').textContent = finalScore;
+            document.getElementById('final-correct').textContent = correctCount;
+            document.getElementById('final-wrong').textContent = wrongCount;
+
+            const badge = document.getElementById('result-badge');
+            const stars = document.getElementById('stars-container');
+            const predicate = document.getElementById('result-predicate');
+
+            if (finalScore >= 90) {
+                badge.textContent = "🏆";
+                stars.textContent = "⭐⭐⭐";
+                predicate.textContent = "Luar Biasa! Anak Kelas 1 Pintar Membaca & Menulis!";
+                playFinishFanfare();
+                if (typeof confetti === 'function') {
+                    confetti({ particleCount: 90, spread: 80, origin: { y: 0.6 } });
+                }
+            } else if (finalScore >= 70) {
+                badge.textContent = "🥇";
+                stars.textContent = "⭐⭐";
+                predicate.textContent = "Bagus Sekali! Terus Berlatih Membaca & Menulis Ya!";
+                playFinishFanfare();
+            } else {
+                badge.textContent = "📖";
+                stars.textContent = "⭐";
+                predicate.textContent = "Semangat! Ayo Coba Lagi!";
+                playCorrectSound();
+            }
+
+            const breakdownEl = document.getElementById('category-breakdown');
+            breakdownEl.innerHTML = '';
+            const categoriesInSession = [...new Set(userAnswers.map(a => a.category))];
+
+            categoriesInSession.forEach(catName => {
+                const catTotal = userAnswers.filter(a => a.category === catName).length;
+                const catCorrect = userAnswers.filter(a => a.category === catName && a.isCorrect).length;
+                const meta = categoryMeta[catName] || { icon: "📘", cardClass: "bg-slate-50 border-slate-200 text-slate-800" };
+
+                const card = document.createElement('div');
+                card.className = `${meta.cardClass} border rounded-xl px-2 py-1.5 flex items-center justify-between gap-1.5 min-w-0`;
+                card.innerHTML = `
+                    <div class="flex items-center gap-1 text-left min-w-0">
+                        <span class="text-sm sm:text-base shrink-0">${meta.icon}</span>
+                        <p class="font-display font-bold text-slate-800 text-[10px] sm:text-xs truncate">${catName}</p>
+                    </div>
+                    <span class="font-display font-bold text-xs sm:text-sm bg-white px-1.5 py-0.5 rounded-lg border border-slate-200 shrink-0">
+                        ${catCorrect}/${catTotal}
+                    </span>
+                `;
+                breakdownEl.appendChild(card);
+            });
+
+            const reviewList = document.getElementById('review-list');
+            reviewList.innerHTML = '';
+
+            userAnswers.forEach((item, index) => {
+                const card = document.createElement('div');
+                card.className = `p-2.5 rounded-xl border ${item.isCorrect ? 'bg-emerald-50/70 border-emerald-200' : 'bg-rose-50/70 border-rose-200'}`;
+                card.innerHTML = `
+                    <div class="flex items-start justify-between gap-2 mb-1">
+                        <span class="font-bold text-xs text-slate-800">
+                            ${index + 1}. <span class="text-[10px] text-slate-500">[${item.category}]</span> ${item.question}
+                        </span>
+                        <span class="shrink-0 text-[10px] font-bold px-2 py-0.5 rounded-md ${item.isCorrect ? 'bg-emerald-200 text-emerald-900' : 'bg-rose-200 text-rose-900'}">
+                            ${item.isCorrect ? '✓ Benar' : '✗ Salah'}
+                        </span>
+                    </div>
+                    <p class="text-[11px] text-slate-600">
+                        Jawabanmu: <strong class="${item.isCorrect ? 'text-emerald-700' : 'text-rose-700'}">${item.selected}</strong>
+                        ${!item.isCorrect ? ` | Benar: <strong class="text-emerald-700">${item.correct}</strong>` : ''}
+                    </p>
+                `;
+                reviewList.appendChild(card);
+            });
+        }
+
+        function restartGame() {
+            document.getElementById('result-screen').classList.add('hidden');
+            document.getElementById('matching-screen').classList.add('hidden');
+            document.getElementById('quiz-screen').classList.add('hidden');
+            document.getElementById('start-screen').classList.remove('hidden');
+        }
+
+        window.addEventListener('resize', () => {
+            if (!document.getElementById('matching-screen').classList.contains('hidden')) {
+                redrawMatchingLines();
+            }
+        });
+    </script>
+</body>
+</html>
